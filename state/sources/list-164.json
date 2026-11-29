@@ -1,0 +1,380 @@
+{
+  "rows": [
+    {
+      "source": "forum",
+      "id": "forum:223681",
+      "title": "AM4 Firmware V3.00 Beta 4",
+      "url": "https://forum.fractalaudio.com/threads/am4-firmware-v3-00-beta-4.223681/",
+      "author": "Joe Rogers",
+      "forum": {
+        "id": 164,
+        "name": "AM4 Discussion"
+      },
+      "publishedAt": "2026-11-18T14:21:38.000Z",
+      "lastReplyAt": "2026-12-09T05:52:32.000Z",
+      "replies": 403,
+      "views": 48000,
+      "kind": "issue",
+      "sticky": true
+    },
+    {
+      "source": "forum",
+      "id": "forum:222434",
+      "title": "AM4 Firmware V2.02 Release",
+      "url": "https://forum.fractalaudio.com/threads/am4-firmware-v2-02-release.222434/",
+      "author": "Joe Rogers",
+      "forum": {
+        "id": 164,
+        "name": "AM4 Discussion"
+      },
+      "publishedAt": "2026-09-02T14:18:22.000Z",
+      "lastReplyAt": "2026-11-29T21:42:26.000Z",
+      "replies": 71,
+      "views": 11000,
+      "kind": "issue",
+      "sticky": true
+    },
+    {
+      "source": "forum",
+      "id": "forum:223989",
+      "title": "Wish: Plex delay block",
+      "url": "https://forum.fractalaudio.com/threads/wish-plex-delay-block.223989/",
+      "author": "nomoretubes",
+      "forum": {
+        "id": 164,
+        "name": "AM4 Discussion"
+      },
+      "publishedAt": "2026-12-07T20:02:26.000Z",
+      "lastReplyAt": "2026-12-09T05:22:53.000Z",
+      "replies": 1,
+      "views": 79,
+      "kind": "issue",
+      "sticky": false
+    },
+    {
+      "source": "forum",
+      "id": "forum:224007",
+      "title": "Split mode",
+      "url": "https://forum.fractalaudio.com/threads/split-mode.224007/",
+      "author": "Gtrsolo350",
+      "forum": {
+        "id": 164,
+        "name": "AM4 Discussion"
+      },
+      "publishedAt": "2026-12-08T19:33:13.000Z",
+      "lastReplyAt": "2026-12-09T02:32:29.000Z",
+      "replies": 2,
+      "views": 104,
+      "kind": "issue",
+      "sticky": false
+    },
+    {
+      "source": "forum",
+      "id": "forum:216967",
+      "title": "4 blocks are not enough? See this",
+      "url": "https://forum.fractalaudio.com/threads/4-blocks-are-not-enough-see-this.216967/",
+      "author": "DLC86",
+      "forum": {
+        "id": 164,
+        "name": "AM4 Discussion"
+      },
+      "publishedAt": "2025-11-25T18:17:34.000Z",
+      "lastReplyAt": "2026-12-08T15:16:05.000Z",
+      "replies": 69,
+      "views": 14000,
+      "kind": "issue",
+      "sticky": false
+    },
+    {
+      "source": "forum",
+      "id": "forum:224004",
+      "title": "H3000ish Pitch Block w/ Marshall 2203 tones",
+      "url": "https://forum.fractalaudio.com/threads/h3000ish-pitch-block-w-marshall-2203-tones.224004/",
+      "author": "hunter",
+      "forum": {
+        "id": 164,
+        "name": "AM4 Discussion"
+      },
+      "publishedAt": "2026-12-08T10:46:17.000Z",
+      "lastReplyAt": "2026-12-08T13:03:28.000Z",
+      "replies": 8,
+      "views": 204,
+      "kind": "issue",
+      "sticky": false
+    },
+    {
+      "source": "forum",
+      "id": "forum:223947",
+      "title": "Switching from FM3 to AM4?",
+      "url": "https://forum.fractalaudio.com/threads/switching-from-fm3-to-am4.223947/",
+      "author": "crdark",
+      "forum": {
+        "id": 164,
+        "name": "AM4 Discussion"
+      },
+      "publishedAt": "2026-12-05T09:58:35.000Z",
+      "lastReplyAt": "2026-12-08T06:21:46.000Z",
+      "replies": 28,
+      "views": 1000,
+      "kind": "issue",
+      "sticky": false
+    },
+    {
+      "source": "forum",
+      "id": "forum:223996",
+      "title": "AM4 output vs. studio monitor level",
+      "url": "https://forum.fractalaudio.com/threads/am4-output-vs-studio-monitor-level.223996/",
+      "author": "asospk",
+      "forum": {
+        "id": 164,
+        "name": "AM4 Discussion"
+      },
+      "publishedAt": "2026-12-07T22:37:26.000Z",
+      "lastReplyAt": "2026-12-08T04:12:11.000Z",
+      "replies": 4,
+      "views": 166,
+      "kind": "issue",
+      "sticky": false
+    },
+    {
+      "source": "forum",
+      "id": "forum:223951",
+      "title": "NAM Models will not save",
+      "url": "https://forum.fractalaudio.com/threads/nam-models-will-not-save.223951/",
+      "author": "rdamato",
+      "forum": {
+        "id": 164,
+        "name": "AM4 Discussion"
+      },
+      "publishedAt": "2026-12-05T13:29:36.000Z",
+      "lastReplyAt": "2026-12-08T00:25:06.000Z",
+      "replies": 3,
+      "views": 260,
+      "kind": "issue",
+      "sticky": false
+    },
+    {
+      "source": "forum",
+      "id": "forum:223997",
+      "title": "latest firmware will not load",
+      "url": "https://forum.fractalaudio.com/threads/latest-firmware-will-not-load.223997/",
+      "author": "josephyballew",
+      "forum": {
+        "id": 164,
+        "name": "AM4 Discussion"
+      },
+      "publishedAt": "2026-12-07T22:38:10.000Z",
+      "lastReplyAt": "2026-12-07T23:11:48.000Z",
+      "replies": 1,
+      "views": 82,
+      "kind": "issue",
+      "sticky": false
+    },
+    {
+      "source": "forum",
+      "id": "forum:223823",
+      "title": "Does buying VP4 have any advantages over AM4 now?",
+      "url": "https://forum.fractalaudio.com/threads/does-buying-vp4-have-any-advantages-over-am4-now.223823/",
+      "author": "dws2384",
+      "forum": {
+        "id": 164,
+        "name": "AM4 Discussion"
+      },
+      "publishedAt": "2026-11-26T12:24:27.000Z",
+      "lastReplyAt": "2026-12-07T21:16:38.000Z",
+      "replies": 27,
+      "views": 2000,
+      "kind": "issue",
+      "sticky": false
+    },
+    {
+      "source": "forum",
+      "id": "forum:223984",
+      "title": "Wish: Formant block on AM4",
+      "url": "https://forum.fractalaudio.com/threads/wish-formant-block-on-am4.223984/",
+      "author": "patvalley",
+      "forum": {
+        "id": 164,
+        "name": "AM4 Discussion"
+      },
+      "publishedAt": "2026-12-07T18:38:18.000Z",
+      "lastReplyAt": "2026-12-07T19:10:29.000Z",
+      "replies": 1,
+      "views": 91,
+      "kind": "issue",
+      "sticky": false
+    },
+    {
+      "source": "forum",
+      "id": "forum:223986",
+      "title": "Wish: Scene Controller for AM4",
+      "url": "https://forum.fractalaudio.com/threads/wish-scene-controller-for-am4.223986/",
+      "author": "patvalley",
+      "forum": {
+        "id": 164,
+        "name": "AM4 Discussion"
+      },
+      "publishedAt": "2026-12-07T18:50:10.000Z",
+      "lastReplyAt": "2026-12-07T18:50:10.000Z",
+      "replies": 0,
+      "views": 62,
+      "kind": "issue",
+      "sticky": false
+    },
+    {
+      "source": "forum",
+      "id": "forum:223985",
+      "title": "Wish: Formant Shift in new AM4 Virtual Capo",
+      "url": "https://forum.fractalaudio.com/threads/wish-formant-shift-in-new-am4-virtual-capo.223985/",
+      "author": "patvalley",
+      "forum": {
+        "id": 164,
+        "name": "AM4 Discussion"
+      },
+      "publishedAt": "2026-12-07T18:44:26.000Z",
+      "lastReplyAt": "2026-12-07T18:44:26.000Z",
+      "replies": 0,
+      "views": 66,
+      "kind": "issue",
+      "sticky": false
+    },
+    {
+      "source": "forum",
+      "id": "forum:223964",
+      "title": "How does the computing power of the AM4 compare to that of the FMx and Axe-Fx family?",
+      "url": "https://forum.fractalaudio.com/threads/how-does-the-computing-power-of-the-am4-compare-to-that-of-the-fmx-and-axe-fx-family.223964/",
+      "author": "Lolo-G",
+      "forum": {
+        "id": 164,
+        "name": "AM4 Discussion"
+      },
+      "publishedAt": "2026-12-06T07:29:59.000Z",
+      "lastReplyAt": "2026-12-07T16:34:00.000Z",
+      "replies": 4,
+      "views": 315,
+      "kind": "issue",
+      "sticky": false
+    },
+    {
+      "source": "forum",
+      "id": "forum:223979",
+      "title": "WISH: Modifier tracking",
+      "url": "https://forum.fractalaudio.com/threads/wish-modifier-tracking.223979/",
+      "author": "Sixstring",
+      "forum": {
+        "id": 164,
+        "name": "AM4 Discussion"
+      },
+      "publishedAt": "2026-12-07T15:30:50.000Z",
+      "lastReplyAt": "2026-12-07T15:30:50.000Z",
+      "replies": 0,
+      "views": 60,
+      "kind": "issue",
+      "sticky": false
+    },
+    {
+      "source": "forum",
+      "id": "forum:217317",
+      "title": "Show us your AM4 boards!",
+      "url": "https://forum.fractalaudio.com/threads/show-us-your-am4-boards.217317/",
+      "author": "20West Studio",
+      "forum": {
+        "id": 164,
+        "name": "AM4 Discussion"
+      },
+      "publishedAt": "2025-12-09T17:56:02.000Z",
+      "lastReplyAt": "2026-12-07T13:35:32.000Z",
+      "replies": 608,
+      "views": 71000,
+      "kind": "issue",
+      "sticky": false
+    },
+    {
+      "source": "forum",
+      "id": "forum:223977",
+      "title": "Wish: When using Tuner",
+      "url": "https://forum.fractalaudio.com/threads/wish-when-using-tuner.223977/",
+      "author": "Taro",
+      "forum": {
+        "id": 164,
+        "name": "AM4 Discussion"
+      },
+      "publishedAt": "2026-12-07T12:58:16.000Z",
+      "lastReplyAt": "2026-12-07T12:58:16.000Z",
+      "replies": 0,
+      "views": 95,
+      "kind": "issue",
+      "sticky": false
+    },
+    {
+      "source": "forum",
+      "id": "forum:223220",
+      "title": "AM4 no sound on start up",
+      "url": "https://forum.fractalaudio.com/threads/am4-no-sound-on-start-up.223220/",
+      "author": "Stuart S",
+      "forum": {
+        "id": 164,
+        "name": "AM4 Discussion"
+      },
+      "publishedAt": "2026-10-23T06:31:03.000Z",
+      "lastReplyAt": "2026-12-07T09:00:33.000Z",
+      "replies": 51,
+      "views": 2000,
+      "kind": "issue",
+      "sticky": false
+    },
+    {
+      "source": "forum",
+      "id": "forum:223875",
+      "title": "Exp Pedal: different parameters per block channel !",
+      "url": "https://forum.fractalaudio.com/threads/exp-pedal-different-parameters-per-block-channel.223875/",
+      "author": "Stratocato",
+      "forum": {
+        "id": 164,
+        "name": "AM4 Discussion"
+      },
+      "publishedAt": "2026-11-30T13:22:02.000Z",
+      "lastReplyAt": "2026-12-07T01:52:02.000Z",
+      "replies": 3,
+      "views": 228,
+      "kind": "issue",
+      "sticky": false
+    },
+    {
+      "source": "forum",
+      "id": "forum:223968",
+      "title": "AM4 Controller for Streamdeck +",
+      "url": "https://forum.fractalaudio.com/threads/am4-controller-for-streamdeck.223968/",
+      "author": "ibanman555",
+      "forum": {
+        "id": 164,
+        "name": "AM4 Discussion"
+      },
+      "publishedAt": "2026-12-06T14:30:00.000Z",
+      "lastReplyAt": "2026-12-06T20:28:54.000Z",
+      "replies": 13,
+      "views": 350,
+      "kind": "issue",
+      "sticky": false
+    },
+    {
+      "source": "forum",
+      "id": "forum:223972",
+      "title": "Help with Airstep - Tuner setup",
+      "url": "https://forum.fractalaudio.com/threads/help-with-airstep-tuner-setup.223972/",
+      "author": "TheRonnyJones",
+      "forum": {
+        "id": 164,
+        "name": "AM4 Discussion"
+      },
+      "publishedAt": "2026-12-06T15:35:58.000Z",
+      "lastReplyAt": "2026-12-06T16:43:51.000Z",
+      "replies": 3,
+      "views": 104,
+      "kind": "issue",
+      "sticky": false
+    }
+  ],
+  "raw": 22,
+  "okAt": "2026-12-09T06:02:29.318Z"
+}

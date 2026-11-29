@@ -1,0 +1,54 @@
+// 파일 상태 저장소: state/sources/<id>.json, state/robots.json, public/feed.json (+ public/.nojekyll)
+import { mkdir, readFile, writeFile } from 'node:fs/promises'
+import { dirname, join } from 'node:path'
+import type { Store } from './run.ts'
+import type { RobotsState, SourceState } from './types.ts'
+
+const readText = async (path: string): Promise<string | undefined> => {
+  try {
+    return await readFile(path, 'utf8')
+  } catch {
+    return undefined
+  }
+}
+
+const readJson = async <T>(path: string): Promise<T | undefined> => {
+  const text = await readText(path)
+  if (!text) return undefined
+  try {
+    return JSON.parse(text) as T
+  } catch {
+    return undefined // 깨진 파일은 없는 것으로 보고 새로 수집한다
+  }
+}
+
+const writeText = async (path: string, text: string) => {
+  await mkdir(dirname(path), { recursive: true })
+  await writeFile(path, text)
+}
+
+const json = (v: unknown) => `${JSON.stringify(v, null, 2)}\n`
+
+export function fileStore(root: string): Store {
+  const src = (id: string) => join(root, 'state', 'sources', `${id}.json`)
+  const robotsFile = join(root, 'state', 'robots.json')
+  const feedFile = join(root, 'public', 'feed.json')
+  return {
+    readSource: (id) => readJson<SourceState>(src(id)),
+    writeSource: (id, s) => writeText(src(id), json(s)),
+    async readRobots(host) {
+      return (await readJson<Record<string, RobotsState>>(robotsFile))?.[host]
+    },
+    async writeRobots(host, r) {
+      const all = (await readJson<Record<string, RobotsState>>(robotsFile)) ?? {}
+      await writeText(robotsFile, json({ ...all, [host]: r }))
+    },
+    readFeed: () => readText(feedFile),
+    async writeFeed(text) {
+      await writeText(feedFile, text)
+      // Pages(Jekyll) 처리를 끈다. 이미 있으면 그대로 둔다
+      if ((await readText(join(root, 'public', '.nojekyll'))) === undefined)
+        await writeText(join(root, 'public', '.nojekyll'), '')
+    },
+  }
+}

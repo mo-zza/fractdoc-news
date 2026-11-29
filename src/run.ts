@@ -1,0 +1,205 @@
+// 1회 전체 수집: robots 확인 → 소스 20개를 2초 간격으로 순차 요청 → 상태 파일 갱신 → public/feed.json 생성.
+import { isAllowed, parseForumList, parseForumRss, parseRobots } from './parse.ts'
+import {
+  buildFeed,
+  FORUM_HOST,
+  isRelease,
+  type Job,
+  JOBS,
+  mergeReleases,
+  OK_REFRESH_MS,
+  ROBOTS_TTL_MS,
+  toRelease,
+} from './rules.ts'
+import type { NewsFeed, NewsItem, RobotsState, SourceState } from './types.ts'
+
+export const UA = 'fractdoc-news/1.0 (+https://github.com/mo-zza/fractdoc-news)'
+export const REQUEST_GAP_MS = 2000
+const FETCH_TIMEOUT_MS = 8000
+const ROBOTS_RETRY_MS = 3_600_000
+
+type FetchFn = (
+  url: string,
+  init: { headers: Record<string, string>; signal: AbortSignal },
+) => Promise<Response>
+const defaultFetch: FetchFn = (url, init) => fetch(url, init)
+const defaultSleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms))
+
+/** 파일 상태 저장소(운영) 또는 인메모리(테스트) */
+export interface Store {
+  readSource(id: string): Promise<SourceState | undefined>
+  writeSource(id: string, s: SourceState): Promise<void>
+  readRobots(host: string): Promise<RobotsState | undefined>
+  writeRobots(host: string, r: RobotsState): Promise<void>
+  readFeed(): Promise<string | undefined>
+  writeFeed(text: string): Promise<void>
+}
+
+export interface RunOptions {
+  now?: number
+  fetchFn?: FetchFn
+  sleep?: (ms: number) => Promise<void>
+  gapMs?: number
+}
+
+export interface SourceResult {
+  id: string
+  outcome: 'updated' | 'unchanged' | 'failed'
+  err?: string
+}
+
+export interface RunResult {
+  feed: NewsFeed
+  feedChanged: boolean
+  requests: number
+  results: SourceResult[]
+}
+
+function parseJob(job: Job, body: string): NewsItem[] {
+  const forum = job.forum
+  switch (job.kind) {
+    case 'list':
+      return parseForumList(body, forum as NonNullable<typeof forum>)
+    default:
+      return parseForumRss(body, forum)
+  }
+}
+
+/** 이전 상태와 같은 내용이면 true. okAt은 OK_REFRESH_MS 안이면 무시한다 */
+function sameState(prev: SourceState | undefined, next: SourceState, now: number): boolean {
+  if (!prev) return false
+  const strip = ({ okAt: _o, ...r }: SourceState) => JSON.stringify(r)
+  if (strip(prev) !== strip(next)) return false
+  return now - Date.parse(prev.okAt ?? '') < OK_REFRESH_MS
+}
+
+/** 시각(generatedAt)과 점수(시간 감쇠로 매번 달라짐)를 뺀 비교용 문자열 */
+function feedFingerprint(f: NewsFeed): string {
+  return JSON.stringify({
+    ...f,
+    generatedAt: '',
+    issues: { ...f.issues, items: f.issues.items.map(({ score: _s, ...r }) => r) },
+  })
+}
+
+function sameFeed(prevText: string | undefined, next: NewsFeed): boolean {
+  if (!prevText) return false
+  try {
+    return feedFingerprint(JSON.parse(prevText) as NewsFeed) === feedFingerprint(next)
+  } catch {
+    return false
+  }
+}
+
+/** robots.txt를 받아 저장한다. 이전 값 없이 5xx·네트워크 실패면 fail-closed(전체 불허) */
+async function refreshRobots(
+  store: Store,
+  host: string,
+  now: number,
+  get: (url: string) => Promise<Response>,
+): Promise<RobotsState> {
+  const prev = await store.readRobots(host)
+  let next: RobotsState
+  try {
+    const res = await get(`https://${host}/robots.txt`)
+    if (res.status === 200)
+      next = { at: new Date(now).toISOString(), disallow: parseRobots(await res.text()) }
+    else if (res.status >= 400 && res.status < 500)
+      next = { at: new Date(now).toISOString(), disallow: [] }
+    else throw new Error(`robots ${res.status}`)
+  } catch {
+    // 실패하면 1시간 뒤 다시 시도한다. 이전 값이 없으면 확인 전까지 전체 불허(fail-closed)
+    next = {
+      at: new Date(now - ROBOTS_TTL_MS + ROBOTS_RETRY_MS).toISOString(),
+      disallow: prev?.disallow ?? ['/'],
+    }
+  }
+  await store.writeRobots(host, next)
+  return next
+}
+
+/** 소스 20개를 한 번씩 수집해 피드를 만든다. 요청은 순차, 요청 사이 gapMs 대기 */
+export async function runAll(store: Store, opts: RunOptions = {}): Promise<RunResult> {
+  const now = opts.now ?? Date.now()
+  const nowIso = new Date(now).toISOString()
+  const fetchFn = opts.fetchFn ?? defaultFetch
+  const sleep = opts.sleep ?? defaultSleep
+  const gapMs = opts.gapMs ?? REQUEST_GAP_MS
+
+  let requests = 0
+  const get = async (url: string) => {
+    if (requests++ > 0) await sleep(gapMs)
+    return fetchFn(url, { headers: { 'user-agent': UA }, signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) })
+  }
+
+  let robots = await store.readRobots(FORUM_HOST)
+  if (!robots || now - Date.parse(robots.at) > ROBOTS_TTL_MS)
+    robots = await refreshRobots(store, FORUM_HOST, now, get)
+
+  const states: Record<string, SourceState | undefined> = {}
+  const results: SourceResult[] = []
+
+  for (const job of JOBS) {
+    const prev = await store.readSource(job.id)
+    states[job.id] = prev
+
+    const fail = async (err: string) => {
+      // 이미 같은 사유로 실패 중이면 다시 쓰지 않는다. rows는 마지막 성공본 그대로 둔다
+      const failing = prev?.err === err && (prev.errAt ?? '') > (prev.okAt ?? '')
+      if (!failing) {
+        const failed: SourceState = { ...(prev ?? { rows: [], raw: 0 }), err, errAt: nowIso }
+        await store.writeSource(job.id, failed)
+        states[job.id] = failed
+      }
+      results.push({ id: job.id, outcome: 'failed', err })
+    }
+
+    if (!isAllowed(robots.disallow, new URL(job.url).pathname)) {
+      await fail('robots')
+      continue
+    }
+
+    let parsed: NewsItem[]
+    try {
+      const res = await get(job.url)
+      if (res.status !== 200) {
+        await fail(`http ${res.status}`)
+        continue
+      }
+      parsed = parseJob(job, await res.text())
+    } catch (e) {
+      await fail(e instanceof Error ? e.message.slice(0, 120) : 'fetch')
+      continue
+    }
+    if (parsed.length === 0) {
+      await fail('empty')
+      continue
+    }
+
+    const next: SourceState = { rows: [], raw: parsed.length, okAt: nowIso }
+    if (job.kind === 'rel') {
+      next.rows = mergeReleases(
+        prev?.rows ?? [],
+        parsed.filter(isRelease).map((r) => toRelease(r, job)),
+        now,
+      )
+      if (next.rows.length === 0)
+        next.probe = parsed.slice(0, 5).map((r) => `${r.title} — ${r.author ?? '?'}`)
+    } else {
+      next.rows = parsed
+    }
+
+    if (sameState(prev, next, now)) {
+      results.push({ id: job.id, outcome: 'unchanged' })
+      continue
+    }
+    await store.writeSource(job.id, next)
+    states[job.id] = next
+    results.push({ id: job.id, outcome: 'updated' })
+  }
+
+  const feed = buildFeed(states, now)
+  const feedChanged = !sameFeed(await store.readFeed(), feed)
+  if (feedChanged) await store.writeFeed(`${JSON.stringify(feed, null, 2)}\n`)
+  return { feed, feedChanged, requests, results }
+}

@@ -1,0 +1,299 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:slash="http://purl.org/rss/1.0/modules/slash/">
+  <channel>
+    <language>en-US</language>
+    <title>AM4 Discussion</title>
+    <description>AM4 Discussion</description>
+    <pubDate>Wed, 09 Dec 2026 04:59:27 +0000</pubDate>
+    <lastBuildDate>Wed, 09 Dec 2026 04:59:27 +0000</lastBuildDate>
+    <generator>Fractal Audio Systems Forum</generator>
+    <link>https://forum.fractalaudio.com/forums/am4-discussion.164/</link>
+    <atom:link rel="self" type="application/rss+xml" href="https://forum.fractalaudio.com/forums/am4-discussion.164/index.rss"/>
+    <item>
+      <title>AM4 Firmware V3.00 Beta 4</title>
+      <pubDate>Wed, 09 Dec 2026 03:51:30 +0000</pubDate>
+      <link>https://forum.fractalaudio.com/threads/am4-firmware-v3-00-beta-4.223681/</link>
+      <guid isPermaLink="false">urn:xenforo:thread:223681</guid>
+      <author>invalid@example.com (Joe Rogers)</author>
+      <category domain="https://forum.fractalaudio.com/forums/am4-discussion.164/"><![CDATA[AM4 Discussion]]></category>
+      <dc:creator>Joe Rogers</dc:creator>
+      <content:encoded><![CDATA[<div class="bbWrapper">AM4 V3.00 Beta 4 is now available for download:<br />
+<br />
+<a href="https://www.fractalaudio.com/downloads/firmware-presets/am4/3p0/AM4_firmware_v3p00_Beta4.zip" target="_blank" class="link link--external" rel="noopener">AM4 V3.00 Beta 4</a><br />
+<br />
+<span style="color: rgb(184, 49, 47)">NOTE: The modifications in this beta release are comprehensive. Please read the release notes before beginning. We strongly encourage you to back everything up before you start.</span></div>]]></content:encoded>
+      <slash:comments>402</slash:comments>
+    </item>
+    <item>
+      <title>Split mode</title>
+      <pubDate>Wed, 09 Dec 2026 02:32:29 +0000</pubDate>
+      <link>https://forum.fractalaudio.com/threads/split-mode.224007/</link>
+      <guid isPermaLink="false">urn:xenforo:thread:224007</guid>
+      <author>invalid@example.com (Gtrsolo350)</author>
+      <category domain="https://forum.fractalaudio.com/forums/am4-discussion.164/"><![CDATA[AM4 Discussion]]></category>
+      <dc:creator>Gtrsolo350</dc:creator>
+      <content:encoded><![CDATA[<div class="bbWrapper">Looking into buying an AM4 with the hope of using split mode to go to FOH and into the fx return of my Friedman JJ jr.<br />
+I know split mode turns off cab sim and the manual suggests going into a neutral power amp but will I be able to get a good sound for monitoring going into my amp?<br />
+There&#039;s no way to turn off power amp modeling for the R channel but keep it on for the L (FOH) ?</div>]]></content:encoded>
+      <slash:comments>2</slash:comments>
+    </item>
+    <item>
+      <title>4 blocks are not enough? See this</title>
+      <pubDate>Tue, 08 Dec 2026 15:16:05 +0000</pubDate>
+      <link>https://forum.fractalaudio.com/threads/4-blocks-are-not-enough-see-this.216967/</link>
+      <guid isPermaLink="false">urn:xenforo:thread:216967</guid>
+      <author>invalid@example.com (DLC86)</author>
+      <category domain="https://forum.fractalaudio.com/forums/am4-discussion.164/"><![CDATA[AM4 Discussion]]></category>
+      <dc:creator>DLC86</dc:creator>
+      <content:encoded><![CDATA[<div class="bbWrapper">You might think the 4 blocks available in the AM-4 are not enough for your needs (especially if you&#039;re new to Fractal), but try to picture what you really need in your signal chain and then consider this stuff the AM-4 offers:<br />
+<br />
+<ul>
+<li data-xf-list-type="ul">noise gate always available at the input</li>
+<li data-xf-list-type="ul">input boost (several types) in the amp block</li>
+<li data-xf-list-type="ul">output boost in the amp block</li>
+<li data-xf-list-type="ul">input PEQ in the amp block</li>
+<li data-xf-list-type="ul">output or pre-power amp GEQ in the amp block</li>
+<li data-xf-list-type="ul">output comp in the amp block</li>
+<li data-xf-list-type="ul">stereo cab included in the...</li>
+</ul><br />
+<a href="https://forum.fractalaudio.com/threads/4-blocks-are-not-enough-see-this.216967/" class="link link--internal">Read more</a></div>]]></content:encoded>
+      <slash:comments>69</slash:comments>
+    </item>
+    <item>
+      <title>H3000ish Pitch Block w/ Marshall 2203 tones</title>
+      <pubDate>Tue, 08 Dec 2026 13:03:28 +0000</pubDate>
+      <link>https://forum.fractalaudio.com/threads/h3000ish-pitch-block-w-marshall-2203-tones.224004/</link>
+      <guid isPermaLink="false">urn:xenforo:thread:224004</guid>
+      <author>invalid@example.com (hunter)</author>
+      <category domain="https://forum.fractalaudio.com/forums/am4-discussion.164/"><![CDATA[AM4 Discussion]]></category>
+      <dc:creator>hunter</dc:creator>
+      <content:encoded><![CDATA[<div class="bbWrapper">Here we go, AM4 with new pitch block on rhythm parts. (Slightly boosted or juiced with a Frogamps Nikidizer)<br />
+<br />
+<span data-s9e-mediaembed="youtube"><span><iframe allowfullscreen="" scrolling="no" style="background:url(https://i.ytimg.com/vi/DzVebQ28FDU/hqdefault.jpg) 50% 50% / cover" src="https://www.youtube.com/embed/DzVebQ28FDU"></iframe></span></span></div>]]></content:encoded>
+      <slash:comments>8</slash:comments>
+    </item>
+    <item>
+      <title>Switching from FM3 to AM4?</title>
+      <pubDate>Tue, 08 Dec 2026 06:21:46 +0000</pubDate>
+      <link>https://forum.fractalaudio.com/threads/switching-from-fm3-to-am4.223947/</link>
+      <guid isPermaLink="false">urn:xenforo:thread:223947</guid>
+      <author>invalid@example.com (crdark)</author>
+      <category domain="https://forum.fractalaudio.com/forums/am4-discussion.164/"><![CDATA[AM4 Discussion]]></category>
+      <dc:creator>crdark</dc:creator>
+      <content:encoded><![CDATA[<div class="bbWrapper">I’m currently thinking of switching units. The form factor of the AM4 is much better for me and 4 blocks  should be enough. <br />
+But … has the AM4 enough CPU power to run a drive with high oversampling, an amp/cab block, a delay and reverb with ultra quality?</div>]]></content:encoded>
+      <slash:comments>28</slash:comments>
+    </item>
+    <item>
+      <title>AM4 output vs. studio monitor level</title>
+      <pubDate>Tue, 08 Dec 2026 04:12:11 +0000</pubDate>
+      <link>https://forum.fractalaudio.com/threads/am4-output-vs-studio-monitor-level.223996/</link>
+      <guid isPermaLink="false">urn:xenforo:thread:223996</guid>
+      <author>invalid@example.com (asospk)</author>
+      <category domain="https://forum.fractalaudio.com/forums/am4-discussion.164/"><![CDATA[AM4 Discussion]]></category>
+      <dc:creator>asospk</dc:creator>
+      <content:encoded><![CDATA[<div class="bbWrapper">Sorry if this has been asked before, I didn&#039;t find quite the same inquiry....When running the AM4 directly into small studio monitors (at quiet bedroom levels in an untreated room), where should I do my primary attenuation—at the AM4&#039;s main output level or at the monitors&#039; level? Right now I have the monitors at 0, but this is a bit new for me. Is there a formula or understood norm, or just trying different levels? Thanks!</div>]]></content:encoded>
+      <slash:comments>4</slash:comments>
+    </item>
+    <item>
+      <title>NAM Models will not save</title>
+      <pubDate>Tue, 08 Dec 2026 00:25:06 +0000</pubDate>
+      <link>https://forum.fractalaudio.com/threads/nam-models-will-not-save.223951/</link>
+      <guid isPermaLink="false">urn:xenforo:thread:223951</guid>
+      <author>invalid@example.com (rdamato)</author>
+      <category domain="https://forum.fractalaudio.com/forums/am4-discussion.164/"><![CDATA[AM4 Discussion]]></category>
+      <dc:creator>rdamato</dc:creator>
+      <content:encoded><![CDATA[<div class="bbWrapper">Good Morning:<br />
+<br />
+I&#039;m trying to save NAM files from Tone3000 and when I click install and choose slot 1, then return to the Manage NAM tab, there is nothing save in the pre-selected slot.<br />
+<br />
+Any advice is welcomed.<br />
+<br />
+Best<br />
+Ron</div>]]></content:encoded>
+      <slash:comments>3</slash:comments>
+    </item>
+    <item>
+      <title>latest firmware will not load</title>
+      <pubDate>Mon, 07 Dec 2026 23:11:48 +0000</pubDate>
+      <link>https://forum.fractalaudio.com/threads/latest-firmware-will-not-load.223997/</link>
+      <guid isPermaLink="false">urn:xenforo:thread:223997</guid>
+      <author>invalid@example.com (josephyballew)</author>
+      <category domain="https://forum.fractalaudio.com/forums/am4-discussion.164/"><![CDATA[AM4 Discussion]]></category>
+      <dc:creator>josephyballew</dc:creator>
+      <content:encoded><![CDATA[<div class="bbWrapper">Bought Am4<br />
+downloaded usb driver and installed and checked in device manager<br />
+updated fractal bot<br />
+downloaded new firmware and unzipped files<br />
+selected AM4, AM4 Midi in and out and got check marks<br />
+loaded AM4_firmware_v3p00_Beta4.syx in the slot<br />
+select send file and get an error message no response received please axmake sure unit is powered on and try again.<br />
+axe edit works and I am at a loss.<br />
+used fractal for 12 years and never had this problem<br />
+thoughts?</div>]]></content:encoded>
+      <slash:comments>1</slash:comments>
+    </item>
+    <item>
+      <title>Does buying VP4 have any advantages over AM4 now?</title>
+      <pubDate>Mon, 07 Dec 2026 21:16:38 +0000</pubDate>
+      <link>https://forum.fractalaudio.com/threads/does-buying-vp4-have-any-advantages-over-am4-now.223823/</link>
+      <guid isPermaLink="false">urn:xenforo:thread:223823</guid>
+      <author>invalid@example.com (dws2384)</author>
+      <category domain="https://forum.fractalaudio.com/forums/am4-discussion.164/"><![CDATA[AM4 Discussion]]></category>
+      <dc:creator>dws2384</dc:creator>
+      <content:encoded><![CDATA[<div class="bbWrapper">I really love my AM4 and with the latest update giving pitch and NAM its extremely complete. I still use a pedalboard and tube amp about 50% of the time though, maybe more. I was thinking of picking up a VP4 to use for that scenario. However, If i use only effects on the AM4, a regular TS guitar cable, and find unity gain on the knob am I really gaining anything with the VP4? does the actual unbalanced instrument level output and/or impedance make a difference going into the front or loop of...<br />
+<br />
+<a href="https://forum.fractalaudio.com/threads/does-buying-vp4-have-any-advantages-over-am4-now.223823/" class="link link--internal">Read more</a></div>]]></content:encoded>
+      <slash:comments>27</slash:comments>
+    </item>
+    <item>
+      <title>Wish: Plex delay block</title>
+      <pubDate>Mon, 07 Dec 2026 20:02:26 +0000</pubDate>
+      <link>https://forum.fractalaudio.com/threads/wish-plex-delay-block.223989/</link>
+      <guid isPermaLink="false">urn:xenforo:thread:223989</guid>
+      <author>invalid@example.com (nomoretubes)</author>
+      <category domain="https://forum.fractalaudio.com/forums/am4-discussion.164/"><![CDATA[AM4 Discussion]]></category>
+      <dc:creator>nomoretubes</dc:creator>
+      <content:encoded><![CDATA[<div class="bbWrapper">As stated in the title, wish for the Plex delay block to be added to the am4.<br />
+<br />
+FW v3 has quite a bit of cpu optimizations, hoping this one is now feasible to do.</div>]]></content:encoded>
+      <slash:comments>0</slash:comments>
+    </item>
+    <item>
+      <title>Wish: Formant block on AM4</title>
+      <pubDate>Mon, 07 Dec 2026 19:10:29 +0000</pubDate>
+      <link>https://forum.fractalaudio.com/threads/wish-formant-block-on-am4.223984/</link>
+      <guid isPermaLink="false">urn:xenforo:thread:223984</guid>
+      <author>invalid@example.com (patvalley)</author>
+      <category domain="https://forum.fractalaudio.com/forums/am4-discussion.164/"><![CDATA[AM4 Discussion]]></category>
+      <dc:creator>patvalley</dc:creator>
+      <content:encoded><![CDATA[<div class="bbWrapper">Just adding a feature request here for the Formant block (or a vowel-filter effect type within the Wah block) to be added to the AM4. It works great for emulating talkbox sounds on the AxeFX III and is one of the few things I&#039;ll miss having on board my new AM4 fly rig.</div>]]></content:encoded>
+      <slash:comments>1</slash:comments>
+    </item>
+    <item>
+      <title>Wish: Scene Controller for AM4</title>
+      <pubDate>Mon, 07 Dec 2026 18:50:10 +0000</pubDate>
+      <link>https://forum.fractalaudio.com/threads/wish-scene-controller-for-am4.223986/</link>
+      <guid isPermaLink="false">urn:xenforo:thread:223986</guid>
+      <author>invalid@example.com (patvalley)</author>
+      <category domain="https://forum.fractalaudio.com/forums/am4-discussion.164/"><![CDATA[AM4 Discussion]]></category>
+      <dc:creator>patvalley</dc:creator>
+      <content:encoded><![CDATA[<div class="bbWrapper">Last one for now as I wrap up programming presets for fly dates: it would be great to have (at least) one Scene Controller added to the AM4 for programming smooth gliding transitions between rhythm &amp; lead scenes. (Using External/MIDI CC is a good workaround, but it only functions with a MIDI controller connected.)</div>]]></content:encoded>
+      <slash:comments>0</slash:comments>
+    </item>
+    <item>
+      <title>Wish: Formant Shift in new AM4 Virtual Capo</title>
+      <pubDate>Mon, 07 Dec 2026 18:44:26 +0000</pubDate>
+      <link>https://forum.fractalaudio.com/threads/wish-formant-shift-in-new-am4-virtual-capo.223985/</link>
+      <guid isPermaLink="false">urn:xenforo:thread:223985</guid>
+      <author>invalid@example.com (patvalley)</author>
+      <category domain="https://forum.fractalaudio.com/forums/am4-discussion.164/"><![CDATA[AM4 Discussion]]></category>
+      <dc:creator>patvalley</dc:creator>
+      <content:encoded><![CDATA[<div class="bbWrapper">The added formant shift control in the AxeFX III&#039;s updated Virtual Capo is <b><i>super</i></b> useful and easy to dial in more pick attack and definition to detuned tones, and I&#039;d love to see that control added to the AM4&#039;s new Pitch block. <br />
+Either way, the Pitch block being added is 100% the reason I finally grabbed an AM4 for my fly rig, so I truly appreciate it!</div>]]></content:encoded>
+      <slash:comments>0</slash:comments>
+    </item>
+    <item>
+      <title>How does the computing power of the AM4 compare to that of the FMx and Axe-Fx family?</title>
+      <pubDate>Mon, 07 Dec 2026 16:34:00 +0000</pubDate>
+      <link>https://forum.fractalaudio.com/threads/how-does-the-computing-power-of-the-am4-compare-to-that-of-the-fmx-and-axe-fx-family.223964/</link>
+      <guid isPermaLink="false">urn:xenforo:thread:223964</guid>
+      <author>invalid@example.com (Lolo-G)</author>
+      <category domain="https://forum.fractalaudio.com/forums/am4-discussion.164/"><![CDATA[AM4 Discussion]]></category>
+      <dc:creator>Lolo-G</dc:creator>
+      <content:encoded><![CDATA[<div class="bbWrapper">I was surprised when comparing oversampling across blocks between the AM4 and the FM9T. The AM4 is less resource-intensive than the FM9T.<br />
+<br />
+I’m seeing an increase of +2% with oversampling set to &quot;high&quot; on the AM4, compared to +5% on the FM9T!<br />
+<br />
+How does the computing power of the AM4 compare to that of the FMx and Axe-Fx family?</div>]]></content:encoded>
+      <slash:comments>4</slash:comments>
+    </item>
+    <item>
+      <title>WISH: Modifier tracking</title>
+      <pubDate>Mon, 07 Dec 2026 15:30:50 +0000</pubDate>
+      <link>https://forum.fractalaudio.com/threads/wish-modifier-tracking.223979/</link>
+      <guid isPermaLink="false">urn:xenforo:thread:223979</guid>
+      <author>invalid@example.com (Sixstring)</author>
+      <category domain="https://forum.fractalaudio.com/forums/am4-discussion.164/"><![CDATA[AM4 Discussion]]></category>
+      <dc:creator>Sixstring</dc:creator>
+      <content:encoded><![CDATA[<div class="bbWrapper">Here&#039;s the issue, when using Auto Engage trying to get the modifier to not turn on/off when the modifier has only traveled 1/4-2/3 of the way to or from to its original position. I have tried playing with all of the settings with no luck. Adding Damping to this function makes even worse, move the pedal toe or heel down and the effect turns on/off after or before the modifier movement because it is looking at pedal speed or position.<br />
+<br />
+WISH: <br />
+Along with having the modifier look at pedal speed...<br />
+<br />
+<a href="https://forum.fractalaudio.com/threads/wish-modifier-tracking.223979/" class="link link--internal">Read more</a></div>]]></content:encoded>
+      <slash:comments>0</slash:comments>
+    </item>
+    <item>
+      <title>Show us your AM4 boards!</title>
+      <pubDate>Mon, 07 Dec 2026 13:35:32 +0000</pubDate>
+      <link>https://forum.fractalaudio.com/threads/show-us-your-am4-boards.217317/</link>
+      <guid isPermaLink="false">urn:xenforo:thread:217317</guid>
+      <author>invalid@example.com (20West Studio)</author>
+      <category domain="https://forum.fractalaudio.com/forums/am4-discussion.164/"><![CDATA[AM4 Discussion]]></category>
+      <dc:creator>20West Studio</dc:creator>
+      <content:encoded><![CDATA[<div class="bbWrapper">Ready to go!</div>]]></content:encoded>
+      <slash:comments>608</slash:comments>
+    </item>
+    <item>
+      <title>Wish: When using Tuner</title>
+      <pubDate>Mon, 07 Dec 2026 12:58:16 +0000</pubDate>
+      <link>https://forum.fractalaudio.com/threads/wish-when-using-tuner.223977/</link>
+      <guid isPermaLink="false">urn:xenforo:thread:223977</guid>
+      <author>invalid@example.com (Taro)</author>
+      <category domain="https://forum.fractalaudio.com/forums/am4-discussion.164/"><![CDATA[AM4 Discussion]]></category>
+      <dc:creator>Taro</dc:creator>
+      <content:encoded><![CDATA[<div class="bbWrapper">When using the tuner, the display currently shows strings for standard tuning; I would like to see support added for the low B string on 7-string guitars, as well as for bass guitar(5 strings).<br />
+Additionally, it would be great to have the option to hide the tap tempo indicator.<br />
+For presets that don&#039;t require tap tempo, the flashing on the screen can be a bit distracting.</div>]]></content:encoded>
+      <slash:comments>0</slash:comments>
+    </item>
+    <item>
+      <title>AM4 no sound on start up</title>
+      <pubDate>Mon, 07 Dec 2026 09:00:33 +0000</pubDate>
+      <link>https://forum.fractalaudio.com/threads/am4-no-sound-on-start-up.223220/</link>
+      <guid isPermaLink="false">urn:xenforo:thread:223220</guid>
+      <author>invalid@example.com (Stuart S)</author>
+      <category domain="https://forum.fractalaudio.com/forums/am4-discussion.164/"><![CDATA[AM4 Discussion]]></category>
+      <dc:creator>Stuart S</dc:creator>
+      <content:encoded><![CDATA[<div class="bbWrapper">I’ve had my AM4 for a few months now when I turned it on today there was no sound until I turned it off and back on again, this has happened before but not for a few weeks. I have done some research to find this appears to be a common issue. Does anyone know if Fractal are looking for a fix?</div>]]></content:encoded>
+      <slash:comments>51</slash:comments>
+    </item>
+    <item>
+      <title>Exp Pedal: different parameters per block channel !</title>
+      <pubDate>Mon, 07 Dec 2026 01:52:02 +0000</pubDate>
+      <link>https://forum.fractalaudio.com/threads/exp-pedal-different-parameters-per-block-channel.223875/</link>
+      <guid isPermaLink="false">urn:xenforo:thread:223875</guid>
+      <author>invalid@example.com (Stratocato)</author>
+      <category domain="https://forum.fractalaudio.com/forums/am4-discussion.164/"><![CDATA[AM4 Discussion]]></category>
+      <dc:creator>Stratocato</dc:creator>
+      <content:encoded><![CDATA[<div class="bbWrapper">I&#039;ll give you an example...I have 4 different Drive Blocks in one Patch, 1 per block channel, want to control different min &amp; max gain settings with my expression pedal, can it be done?<br />
+<br />
+If not...BIG WISH for the next firmware update!</div>]]></content:encoded>
+      <slash:comments>3</slash:comments>
+    </item>
+    <item>
+      <title>AM4 Controller for Streamdeck +</title>
+      <pubDate>Sun, 06 Dec 2026 20:28:54 +0000</pubDate>
+      <link>https://forum.fractalaudio.com/threads/am4-controller-for-streamdeck.223968/</link>
+      <guid isPermaLink="false">urn:xenforo:thread:223968</guid>
+      <author>invalid@example.com (ibanman555)</author>
+      <category domain="https://forum.fractalaudio.com/forums/am4-discussion.164/"><![CDATA[AM4 Discussion]]></category>
+      <dc:creator>ibanman555</dc:creator>
+      <content:encoded><![CDATA[<div class="bbWrapper">I have been working on an independent project for basic control of the AM4 with Streamdeck + for those who may have a use for it, and would like to gauge any interest in something like this. Very handy for making tactile adjustments at the desk while the pedalboard is on the floor.<br />
+<br />
+<a href="https://forum.fractalaudio.com/attachments/1000023353-png.176616/"
+		target="_blank"><img src="https://forum.fractalaudio.com/data/attachments/165/165312-4fe2618b6a2b1e79a4f2982d49bc38f1.jpg?hash=C3oVmkmAOS"
+		srcset="https://forum.fractalaudio.com/data/attachments/165/2x/165312-4fe2618b6a2b1e79a4f2982d49bc38f1.jpg?hash=C3oVmkmAOS 2x"
+		class="bbImage "
+		style=""
+		alt="1000023353.png"
+		title="1000023353.png"
+		width="200" height="100" loading="lazy" /></a><br />
+The plugin offers tri-directional control between the hardware, AM4 Edit and Streamdeck. Touchscreen swipe cycles through Block parameters, and tapping left or right of the touchscreen cycles though...<br />
+<br />
+<a href="https://forum.fractalaudio.com/threads/am4-controller-for-streamdeck.223968/" class="link link--internal">Read more</a></div>]]></content:encoded>
+      <slash:comments>13</slash:comments>
+    </item>
+  </channel>
+</rss>

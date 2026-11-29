@@ -1,0 +1,354 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:slash="http://purl.org/rss/1.0/modules/slash/">
+  <channel>
+    <language>en-US</language>
+    <title>Fractal Audio Systems Forum</title>
+    <description>Fractal Audio Systems Forum</description>
+    <pubDate>Wed, 09 Dec 2026 05:44:31 +0000</pubDate>
+    <lastBuildDate>Wed, 09 Dec 2026 05:44:31 +0000</lastBuildDate>
+    <generator>Fractal Audio Systems Forum</generator>
+    <link>https://forum.fractalaudio.com/</link>
+    <atom:link rel="self" type="application/rss+xml" href="https://forum.fractalaudio.com/forums/-/index.rss"/>
+    <item>
+      <title>Big improvement to my sound!</title>
+      <pubDate>Wed, 09 Dec 2026 05:38:01 +0000</pubDate>
+      <link>https://forum.fractalaudio.com/threads/big-improvement-to-my-sound.223931/</link>
+      <guid isPermaLink="false">urn:xenforo:thread:223931</guid>
+      <author>invalid@example.com (Lance Holland)</author>
+      <category domain="https://forum.fractalaudio.com/forums/fm9-discussion.139/"><![CDATA[FM9 Discussion]]></category>
+      <dc:creator>Lance Holland</dc:creator>
+      <content:encoded><![CDATA[<div class="bbWrapper">I&#039;m not a shredder, but I tend to watch this guy&#039;s video as he has good tips.  I&#039;ve been using Fractal for many years now and making these changes has improved my presets immensely. <br />
+I  assumed that you&#039;d use the noise gate in the input block as every preset seems to have it enabled.  Disabling the input gate and changing the input dynamics on the amp block has made my Fractal so much better as I have much more control of the amp&#039;s gain from my guitar volume.  Heck...I did my last rehearsal...<br />
+<br />
+<a href="https://forum.fractalaudio.com/threads/big-improvement-to-my-sound.223931/" class="link link--internal">Read more</a></div>]]></content:encoded>
+      <slash:comments>9</slash:comments>
+    </item>
+    <item>
+      <title>POSSIBLE BUG? Issue with scenes and channels</title>
+      <pubDate>Wed, 09 Dec 2026 05:36:21 +0000</pubDate>
+      <link>https://forum.fractalaudio.com/threads/possible-bug-issue-with-scenes-and-channels.224018/</link>
+      <guid isPermaLink="false">urn:xenforo:thread:224018</guid>
+      <author>invalid@example.com (aussiejoe103)</author>
+      <category domain="https://forum.fractalaudio.com/forums/fm9-discussion.139/"><![CDATA[FM9 Discussion]]></category>
+      <dc:creator>aussiejoe103</dc:creator>
+      <content:encoded><![CDATA[<div class="bbWrapper">Hi all,<br />
+Long time FM9 user but I am just starting to use scenes and channels.<br />
+My FM9 has the current firmware and FM9 - Edit is up to date.<br />
+<br />
+Noted the following crazy behaviour (using FM9 - Edit):<br />
+<br />
+I created a preset with 4 scenes across 4 channels. I used 4 different amps across the preset<br />
+<br />
+scene 1 channel A (VOX)<br />
+scene 2 channel B (PLEXI)<br />
+scene 3 channel C (DIZZY)<br />
+scene 4 channel D (VERB)<br />
+<br />
+Saved the preset and it worked as expected. All good so far.<br />
+<br />
+Went back to the same preset and just...<br />
+<br />
+<a href="https://forum.fractalaudio.com/threads/possible-bug-issue-with-scenes-and-channels.224018/" class="link link--internal">Read more</a></div>]]></content:encoded>
+      <slash:comments>0</slash:comments>
+    </item>
+    <item>
+      <title>How does everyone deal with option paralysis with modelers?</title>
+      <pubDate>Wed, 09 Dec 2026 05:25:22 +0000</pubDate>
+      <link>https://forum.fractalaudio.com/threads/how-does-everyone-deal-with-option-paralysis-with-modelers.223995/</link>
+      <guid isPermaLink="false">urn:xenforo:thread:223995</guid>
+      <author>invalid@example.com (haloll)</author>
+      <category domain="https://forum.fractalaudio.com/forums/axe-fx-iii-discussion.100/"><![CDATA[Axe-Fx III Discussion]]></category>
+      <dc:creator>haloll</dc:creator>
+      <content:encoded><![CDATA[<div class="bbWrapper">Recently I’ve found that the biggest issue I’m having withy fractal units is not anything anything to do with the sound/tone or UI/UX, but just from getting lost in the sauce with the wide array of options for each individual block. If you had a pedalboard for example, each drive pedal you want to get is a new item on the board. However, on my axe fx, am4 or vp4, I’ve got like 7 different variants of tubescreamers to choose from. And I’m finding myself spending time messing around with...<br />
+<br />
+<a href="https://forum.fractalaudio.com/threads/how-does-everyone-deal-with-option-paralysis-with-modelers.223995/" class="link link--internal">Read more</a></div>]]></content:encoded>
+      <slash:comments>38</slash:comments>
+    </item>
+    <item>
+      <title>Wish: Plex delay block</title>
+      <pubDate>Wed, 09 Dec 2026 05:22:53 +0000</pubDate>
+      <link>https://forum.fractalaudio.com/threads/wish-plex-delay-block.223989/</link>
+      <guid isPermaLink="false">urn:xenforo:thread:223989</guid>
+      <author>invalid@example.com (nomoretubes)</author>
+      <category domain="https://forum.fractalaudio.com/forums/am4-discussion.164/"><![CDATA[AM4 Discussion]]></category>
+      <dc:creator>nomoretubes</dc:creator>
+      <content:encoded><![CDATA[<div class="bbWrapper">As stated in the title, wish for the Plex delay block to be added to the am4.<br />
+<br />
+FW v3 has quite a bit of cpu optimizations, hoping this one is now feasible to do.</div>]]></content:encoded>
+      <slash:comments>1</slash:comments>
+    </item>
+    <item>
+      <title>Axe-Fx III Firmware 34.00 Public Beta</title>
+      <pubDate>Wed, 09 Dec 2026 04:44:03 +0000</pubDate>
+      <link>https://forum.fractalaudio.com/threads/axe-fx-iii-firmware-34-00-public-beta.223991/</link>
+      <guid isPermaLink="false">urn:xenforo:thread:223991</guid>
+      <author>invalid@example.com (FractalAudio)</author>
+      <category domain="https://forum.fractalaudio.com/forums/axe-fx-iii-discussion.100/"><![CDATA[Axe-Fx III Discussion]]></category>
+      <dc:creator>FractalAudio</dc:creator>
+      <content:encoded><![CDATA[<div class="bbWrapper"><a href="https://www.fractalaudio.com/downloads/firmware-presets/axe-fx-3/34p0/axefxiii_dsp_rel_34p00_beta1.zip" target="_blank" class="link link--external" rel="noopener">https://www.fractalaudio.com/downlo...xe-fx-3/34p0/axefxiii_dsp_rel_34p00_beta1.zip</a><br />
+<br />
+Latest editor is here:<br />
+<a href="https://forum.fractalaudio.com/threads/axe-edit-1-15-07-to-support-fw-34-00-public-beta-1.224006/#post-2834740" class="link link--internal">https://forum.fractalaudio.com/thre...t-fw-34-00-public-beta-1.224006/#post-2834740</a><br />
+<br />
+<br />
+<b>Axe-Fx III Firmware Release Notes</b><br />
+<br />
+34.00<br />
+<br />
+<b>NOTE: This firmware requires installation of Dyna-Cabs version 1.11 (included in the .zip file). Refer to the Dyna-Cab Installation Guide for details. Although not necessary it is recommended...</b><br />
+<br />
+<a href="https://forum.fractalaudio.com/threads/axe-fx-iii-firmware-34-00-public-beta.223991/" class="link link--internal">Read more</a></div>]]></content:encoded>
+      <slash:comments>102</slash:comments>
+    </item>
+    <item>
+      <title>Use modern tools to your advantage: Let AI make you IR mixes, SERIOUSLY!</title>
+      <pubDate>Wed, 09 Dec 2026 04:33:03 +0000</pubDate>
+      <link>https://forum.fractalaudio.com/threads/use-modern-tools-to-your-advantage-let-ai-make-you-ir-mixes-seriously.224010/</link>
+      <guid isPermaLink="false">urn:xenforo:thread:224010</guid>
+      <author>invalid@example.com (VESmedic)</author>
+      <category domain="https://forum.fractalaudio.com/forums/user-cabs-and-irs.39/"><![CDATA[User Cabs and IR's]]></category>
+      <dc:creator>VESmedic</dc:creator>
+      <content:encoded><![CDATA[<div class="bbWrapper">I’ve been doing something pretty interesting with ChatGPT over the last few days that I thought was worth sharing, especially for those of you who have ridiculously large IR libraries like I do.<br />
+<br />
+<br />
+I’ve been uploading entire IR packs from EAS/Mirror Profiles, Titan, Mark Lewis, Jocke Skog, OwnHammer, etc., and having ChatGPT analyze the individual IRs, frequency responses, microphone characteristics, mic positions, differences between individual speakers within the same cabinet, and even...<br />
+<br />
+<a href="https://forum.fractalaudio.com/threads/use-modern-tools-to-your-advantage-let-ai-make-you-ir-mixes-seriously.224010/" class="link link--internal">Read more</a></div>]]></content:encoded>
+      <slash:comments>15</slash:comments>
+    </item>
+    <item>
+      <title>Red Sound FRFR Speakers now in the Fractal Audio Online Store!</title>
+      <pubDate>Wed, 09 Dec 2026 04:04:50 +0000</pubDate>
+      <link>https://forum.fractalaudio.com/threads/red-sound-frfr-speakers-now-in-the-fractal-audio-online-store.199419/</link>
+      <guid isPermaLink="false">urn:xenforo:thread:199419</guid>
+      <author>invalid@example.com (Admin M@)</author>
+      <category domain="https://forum.fractalaudio.com/forums/amps-and-cabs.37/"><![CDATA[Amps and Cabs]]></category>
+      <dc:creator>Admin M@</dc:creator>
+      <content:encoded><![CDATA[<div class="bbWrapper"><a href="https://forum.fractalaudio.com/threads/red-sound-frfr-speakers-now-offered-through-the-fractal-audio-online-store.199410/" class="link link--internal">https://forum.fractalaudio.com/thre...hrough-the-fractal-audio-online-store.199410/</a></div>]]></content:encoded>
+      <slash:comments>12</slash:comments>
+    </item>
+    <item>
+      <title>Looking for This Muted Horn Sound...</title>
+      <pubDate>Wed, 09 Dec 2026 04:00:24 +0000</pubDate>
+      <link>https://forum.fractalaudio.com/threads/looking-for-this-muted-horn-sound.207354/</link>
+      <guid isPermaLink="false">urn:xenforo:thread:207354</guid>
+      <author>invalid@example.com (bleujazz3)</author>
+      <category domain="https://forum.fractalaudio.com/forums/fm9-discussion.139/"><![CDATA[FM9 Discussion]]></category>
+      <dc:creator>bleujazz3</dc:creator>
+      <content:encoded><![CDATA[<div class="bbWrapper">This evening, I was sitting at my computer researching like most people do, and heard a guitar tone I&#039;ve never heard before.  The guitarist&#039;s name was Loke Risberg, a modern Swedish jazz guitarist, of the Susanna Risberg Trio, who incorporated a unique effect that caused her guitar to sound like a muted trumpet or horn.  Loke is an artist associated with Strandberg guitars.  From what I could glean from the video, it looked like Loke was playing through a Rivera and perhaps a Deluxe Reverb...<br />
+<br />
+<a href="https://forum.fractalaudio.com/threads/looking-for-this-muted-horn-sound.207354/" class="link link--internal">Read more</a></div>]]></content:encoded>
+      <slash:comments>15</slash:comments>
+    </item>
+    <item>
+      <title>AM4 Firmware V3.00 Beta 4</title>
+      <pubDate>Wed, 09 Dec 2026 03:51:30 +0000</pubDate>
+      <link>https://forum.fractalaudio.com/threads/am4-firmware-v3-00-beta-4.223681/</link>
+      <guid isPermaLink="false">urn:xenforo:thread:223681</guid>
+      <author>invalid@example.com (Joe Rogers)</author>
+      <category domain="https://forum.fractalaudio.com/forums/am4-discussion.164/"><![CDATA[AM4 Discussion]]></category>
+      <dc:creator>Joe Rogers</dc:creator>
+      <content:encoded><![CDATA[<div class="bbWrapper">AM4 V3.00 Beta 4 is now available for download:<br />
+<br />
+<a href="https://www.fractalaudio.com/downloads/firmware-presets/am4/3p0/AM4_firmware_v3p00_Beta4.zip" target="_blank" class="link link--external" rel="noopener">AM4 V3.00 Beta 4</a><br />
+<br />
+<span style="color: rgb(184, 49, 47)">NOTE: The modifications in this beta release are comprehensive. Please read the release notes before beginning. We strongly encourage you to back everything up before you start.</span></div>]]></content:encoded>
+      <slash:comments>402</slash:comments>
+    </item>
+    <item>
+      <title>The mini rage thread</title>
+      <pubDate>Wed, 09 Dec 2026 03:43:11 +0000</pubDate>
+      <link>https://forum.fractalaudio.com/threads/the-mini-rage-thread.200483/</link>
+      <guid isPermaLink="false">urn:xenforo:thread:200483</guid>
+      <author>invalid@example.com (rog)</author>
+      <category domain="https://forum.fractalaudio.com/forums/the-lounge.41/"><![CDATA[The Lounge]]></category>
+      <dc:creator>rog</dc:creator>
+      <content:encoded><![CDATA[<div class="bbWrapper">Feel free to post your mini rages here.<br />
+<br />
+My current mini rage is after looking through the FM9 pictures thread, I&#039;d really like one of those Temple Audio 34 Duo boards...but given the cost of shipping these days, it would cost me around $800 AUD, which I&#039;m not willing to pay. There is a distributor a couple hours away from me, but they&#039;ve told me they&#039;re not bringing in anything else (and they don&#039;t have any of that board), because the shipping is so much.</div>]]></content:encoded>
+      <slash:comments>417</slash:comments>
+    </item>
+    <item>
+      <title>Do you think we'll get NAM?</title>
+      <pubDate>Wed, 09 Dec 2026 03:02:49 +0000</pubDate>
+      <link>https://forum.fractalaudio.com/threads/do-you-think-well-get-nam.222974/</link>
+      <guid isPermaLink="false">urn:xenforo:thread:222974</guid>
+      <author>invalid@example.com (Ledvedder)</author>
+      <category domain="https://forum.fractalaudio.com/forums/fm3-discussion.114/"><![CDATA[FM3 Discussion]]></category>
+      <dc:creator>Ledvedder</dc:creator>
+      <content:encoded><![CDATA[<div class="bbWrapper">With all the excitement about NAM in the last AFX3 firmware, I&#039;m wondering if you guys think we&#039;ll get it at some point on our FM3 units? I&#039;m not sure exactly how it runs from a hardware perspective. So I don&#039;t even know if it&#039;s possible. But it would be an exciting new option for sure!</div>]]></content:encoded>
+      <slash:comments>181</slash:comments>
+    </item>
+    <item>
+      <title>Happy Holidays 2026-2027</title>
+      <pubDate>Wed, 09 Dec 2026 03:02:01 +0000</pubDate>
+      <link>https://forum.fractalaudio.com/threads/happy-holidays-2026-2027.224011/</link>
+      <guid isPermaLink="false">urn:xenforo:thread:224011</guid>
+      <author>invalid@example.com (Moondog Wily)</author>
+      <category domain="https://forum.fractalaudio.com/forums/the-lounge.41/"><![CDATA[The Lounge]]></category>
+      <dc:creator>Moondog Wily</dc:creator>
+      <content:encoded><![CDATA[<div class="bbWrapper">I hope everyone is having a &quot;wonderful time of the year&quot;! Wishing you and yours all the best this Holiday Season and throughout the coming year ;~)) Here is my annual Holiday Card!!<br />
+<br />
+<div style="text-align: center"><img src="https://MoondogWily.com/holidays/HolidayCard2026-2027_Digital_01_Business.jpg" data-url="https://MoondogWily.com/holidays/HolidayCard2026-2027_Digital_01_Business.jpg" class="bbImage " loading="lazy"
+		 style="width: 650px" width="2550" height="4950" /><br />&#8203;</div><i><b><span style="color: rgb(184, 49, 47)"><span style="font-size: 26px">Happy Bodhi Day</span></span></b></i><br />
+<span style="color: rgb(184, 49, 47)"><span style="font-size: 26px"><i><b>Happy Chanukah / Hanukkah<br />
+Merry Christmas<br />
+Happy Kwanzaa<br />
+Happy New Year&#039;s<br />
+Happy Solstice<br />
+Happy Festivus</b></i></span></span><br />
+<b><i><span style="color: rgb(184, 49, 47)"><span style="font-size: 26px">And a Blessed X (where X...</span></span></i></b><br />
+<br />
+<a href="https://forum.fractalaudio.com/threads/happy-holidays-2026-2027.224011/" class="link link--internal">Read more</a></div>]]></content:encoded>
+      <slash:comments>6</slash:comments>
+    </item>
+    <item>
+      <title>New pedalboard video featuring the VP4.</title>
+      <pubDate>Wed, 09 Dec 2026 02:40:32 +0000</pubDate>
+      <link>https://forum.fractalaudio.com/threads/new-pedalboard-video-featuring-the-vp4.224017/</link>
+      <guid isPermaLink="false">urn:xenforo:thread:224017</guid>
+      <author>invalid@example.com (Brett Garsed)</author>
+      <category domain="https://forum.fractalaudio.com/forums/fractal-recordings.152/"><![CDATA[Fractal Recordings]]></category>
+      <dc:creator>Brett Garsed</dc:creator>
+      <content:encoded><![CDATA[<div class="bbWrapper">Hi everyone,<br />
+I just put together a new pedalboard which features the VP4 so please check it out if you have time. <br />
+Cheers,<br />
+Brett. <br />
+<span data-s9e-mediaembed="youtube"><span><iframe allowfullscreen="" scrolling="no" style="background:url(https://i.ytimg.com/vi/SRqBNjNzNmg/hqdefault.jpg) 50% 50% / cover" src="https://www.youtube.com/embed/SRqBNjNzNmg"></iframe></span></span></div>]]></content:encoded>
+      <slash:comments>0</slash:comments>
+    </item>
+    <item>
+      <title>Split mode</title>
+      <pubDate>Wed, 09 Dec 2026 02:32:29 +0000</pubDate>
+      <link>https://forum.fractalaudio.com/threads/split-mode.224007/</link>
+      <guid isPermaLink="false">urn:xenforo:thread:224007</guid>
+      <author>invalid@example.com (Gtrsolo350)</author>
+      <category domain="https://forum.fractalaudio.com/forums/am4-discussion.164/"><![CDATA[AM4 Discussion]]></category>
+      <dc:creator>Gtrsolo350</dc:creator>
+      <content:encoded><![CDATA[<div class="bbWrapper">Looking into buying an AM4 with the hope of using split mode to go to FOH and into the fx return of my Friedman JJ jr.<br />
+I know split mode turns off cab sim and the manual suggests going into a neutral power amp but will I be able to get a good sound for monitoring going into my amp?<br />
+There&#039;s no way to turn off power amp modeling for the R channel but keep it on for the L (FOH) ?</div>]]></content:encoded>
+      <slash:comments>2</slash:comments>
+    </item>
+    <item>
+      <title>Are FM3/FM9 Getting the NAM Player Blocks?</title>
+      <pubDate>Wed, 09 Dec 2026 02:24:07 +0000</pubDate>
+      <link>https://forum.fractalaudio.com/threads/are-fm3-fm9-getting-the-nam-player-blocks.222968/</link>
+      <guid isPermaLink="false">urn:xenforo:thread:222968</guid>
+      <author>invalid@example.com (brettlockerhead)</author>
+      <category domain="https://forum.fractalaudio.com/forums/fm9-discussion.139/"><![CDATA[FM9 Discussion]]></category>
+      <dc:creator>brettlockerhead</dc:creator>
+      <content:encoded><![CDATA[<div class="bbWrapper">We see that AxeFXIII just got the NAM player block in the firmware 33 beta. Do we think this block is gonna be able to make it to FM3 and/or FM9? Hoping it&#039;s a yes lol.</div>]]></content:encoded>
+      <slash:comments>334</slash:comments>
+    </item>
+    <item>
+      <title>FM9 Firmware Version 12.0</title>
+      <pubDate>Wed, 09 Dec 2026 02:08:01 +0000</pubDate>
+      <link>https://forum.fractalaudio.com/threads/fm9-firmware-version-12-0.221547/</link>
+      <guid isPermaLink="false">urn:xenforo:thread:221547</guid>
+      <author>invalid@example.com (JDT08)</author>
+      <category domain="https://forum.fractalaudio.com/forums/fm9-discussion.139/"><![CDATA[FM9 Discussion]]></category>
+      <dc:creator>JDT08</dc:creator>
+      <content:encoded><![CDATA[<div class="bbWrapper">Hello Forum<br />
+<br />
+A new firmware has been released for FM9.  Here is the link:<br />
+<br />
+<a href="https://www.fractalaudio.com/downloads/firmware-presets/fm9/12p0/fm9_dsp_rel_12p00.zip" target="_blank" class="link link--external" rel="noopener">https://www.fractalaudio.com/downloads/firmware-presets/fm9/12p0/fm9_dsp_rel_12p00.zip</a><br />
+<br />
+A new version of FM9-Edit is required for use with this release and is posted to the forum:<br />
+<br />
+<a href="https://forum.fractalaudio.com/threads/fm9-edit-1-03-21-to-support-firmware-12-00.221455/" class="link link--internal">https://forum.fractalaudio.com/threads/fm9-edit-1-03-21-to-support-firmware-12-00.221455/</a><br />
+<br />
+Next up.... FM3!<br />
+<br />
+Thanks<br />
+Jay</div>]]></content:encoded>
+      <slash:comments>410</slash:comments>
+    </item>
+    <item>
+      <title>Green Day Dookie mod tone?</title>
+      <pubDate>Wed, 09 Dec 2026 01:40:19 +0000</pubDate>
+      <link>https://forum.fractalaudio.com/threads/green-day-dookie-mod-tone.208090/</link>
+      <guid isPermaLink="false">urn:xenforo:thread:208090</guid>
+      <author>invalid@example.com (Ledvedder)</author>
+      <category domain="https://forum.fractalaudio.com/forums/axe-fx-iii-discussion.100/"><![CDATA[Axe-Fx III Discussion]]></category>
+      <dc:creator>Ledvedder</dc:creator>
+      <content:encoded><![CDATA[<div class="bbWrapper">Apparently this is a very elusive subject. Has anyone been able to replicate the tone of the Dookie modded Marshall that&#039;s heard on Green Day&#039;s album? I&#039;ve also read it was used on SOME Rancid albums. Supposedly it is a modded 1959. I&#039;ve attached a schematic and a layout that I&#039;ve found, in case anyone can assist. <a href="https://forum.fractalaudio.com/attachments/1000011846-gif.145512/"
+		target="_blank"><img src="https://forum.fractalaudio.com/data/attachments/134/134208-2c3ddffd7826f5d0710d230d9496851b.jpg?hash=LD3f_Xgm9d"
+		srcset=""
+		class="bbImage "
+		style=""
+		alt="1000011846.gif"
+		title="1000011846.gif"
+		width="163" height="100" loading="lazy" /></a><a href="https://forum.fractalaudio.com/attachments/1000011847-jpg.145513/"
+		target="_blank"><img src="https://forum.fractalaudio.com/data/attachments/134/134209-56e73f7ea35ede6f05bfdb2fa534e28a.jpg?hash=Vuc_fqNe3m"
+		srcset=""
+		class="bbImage "
+		style=""
+		alt="1000011847.jpg"
+		title="1000011847.jpg"
+		width="166" height="100" loading="lazy" /></a></div>]]></content:encoded>
+      <slash:comments>53</slash:comments>
+    </item>
+    <item>
+      <title>VP4 Firmware V5.00 Beta 2</title>
+      <pubDate>Wed, 09 Dec 2026 01:37:14 +0000</pubDate>
+      <link>https://forum.fractalaudio.com/threads/vp4-firmware-v5-00-beta-2.223987/</link>
+      <guid isPermaLink="false">urn:xenforo:thread:223987</guid>
+      <author>invalid@example.com (Joe Rogers)</author>
+      <category domain="https://forum.fractalaudio.com/forums/vp4-discussion.155/"><![CDATA[VP4 Discussion]]></category>
+      <dc:creator>Joe Rogers</dc:creator>
+      <content:encoded><![CDATA[<div class="bbWrapper">The VP4 V5.00 BETA 2 firmware release can be downloaded here:<br />
+<br />
+<a href="https://www.fractalaudio.com/downloads/firmware-presets/vp4/5p0/VP4_firmware_v5p00_Beta2.zip" target="_blank" class="link link--external" rel="noopener">VP4 V500 BETA 2</a><br />
+<br />
+<span style="color: rgb(184, 49, 47)">NOTE: The modifications in this beta release are comprehensive. Please read the release notes before beginning. We strongly encourage you to back everything up before you start.</span><br />
+<br />
+<b><span style="font-size: 18px">HOW TO INSTALL BETA FIRMWARE</span><br />
+<br />
+NOTE:</b> Firmware 5.0 contains many updates and changes. Please read the instructions and Release Notes!<br />
+<br />
+Please follow these steps to ensure a successful update.<br />
+<br />
+<ol>
+<li data-xf-list-type="ol"><b>Download and...</b></li>
+</ol><br />
+<a href="https://forum.fractalaudio.com/threads/vp4-firmware-v5-00-beta-2.223987/" class="link link--internal">Read more</a></div>]]></content:encoded>
+      <slash:comments>109</slash:comments>
+    </item>
+    <item>
+      <title>Building a blind amp audition for my FM3</title>
+      <pubDate>Wed, 09 Dec 2026 01:19:35 +0000</pubDate>
+      <link>https://forum.fractalaudio.com/threads/building-a-blind-amp-audition-for-my-fm3.224016/</link>
+      <guid isPermaLink="false">urn:xenforo:thread:224016</guid>
+      <author>invalid@example.com (Stickguy)</author>
+      <category domain="https://forum.fractalaudio.com/forums/fm3-discussion.114/"><![CDATA[FM3 Discussion]]></category>
+      <dc:creator>Stickguy</dc:creator>
+      <content:encoded><![CDATA[<div class="bbWrapper">I got Claude access for a work job and I&#039;ve been working on an evening side project: a way to audition amps on my FM3 without my own bias getting in the way.<br />
+I used a combo pack of 2 or 3 of the Fractal projects on Github to get Claude reading and writing to one specific patch (but it can read all patches and block types).<br />
+I record a short clean DI clip and describe the sound I&#039;m after, like &quot;clean, Fender-ish.&quot; The app picks about ten amp models that fit the description and puts them all...<br />
+<br />
+<a href="https://forum.fractalaudio.com/threads/building-a-blind-amp-audition-for-my-fm3.224016/" class="link link--internal">Read more</a></div>]]></content:encoded>
+      <slash:comments>0</slash:comments>
+    </item>
+    <item>
+      <title>Live Band or Studio Band?</title>
+      <pubDate>Wed, 09 Dec 2026 01:03:36 +0000</pubDate>
+      <link>https://forum.fractalaudio.com/threads/live-band-or-studio-band.224009/</link>
+      <guid isPermaLink="false">urn:xenforo:thread:224009</guid>
+      <author>invalid@example.com (atyourlasthourrr)</author>
+      <category domain="https://forum.fractalaudio.com/forums/the-lounge.41/"><![CDATA[The Lounge]]></category>
+      <dc:creator>atyourlasthourrr</dc:creator>
+      <content:encoded><![CDATA[<div class="bbWrapper">I recently started jamming/writing with some guys local(ish) to me and so far its been quite a nightmare..<br />
+<br />
+We initially all responded to a craigslist ad, and the main guy there was well... not very easy to work with.<br />
+<br />
+Needless to say we branched off from him and the rest of us were writing and jamming as our own group. This left me as the sole songwriter.<br />
+<br />
+We had some momentum to start and then it immediately became apparent that our drummer was very picky about things.. this eventually...<br />
+<br />
+<a href="https://forum.fractalaudio.com/threads/live-band-or-studio-band.224009/" class="link link--internal">Read more</a></div>]]></content:encoded>
+      <slash:comments>11</slash:comments>
+    </item>
+  </channel>
+</rss>

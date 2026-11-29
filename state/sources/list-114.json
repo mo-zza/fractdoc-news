@@ -1,0 +1,439 @@
+{
+  "rows": [
+    {
+      "source": "forum",
+      "id": "forum:221726",
+      "title": "FM3 Firmware Version 13.0",
+      "url": "https://forum.fractalaudio.com/threads/fm3-firmware-version-13-0.221726/",
+      "author": "JDT08",
+      "forum": {
+        "id": 114,
+        "name": "FM3 Discussion"
+      },
+      "publishedAt": "2026-07-16T17:18:17.000Z",
+      "lastReplyAt": "2026-11-30T12:34:11.000Z",
+      "replies": 362,
+      "views": 63000,
+      "kind": "issue",
+      "sticky": true
+    },
+    {
+      "source": "forum",
+      "id": "forum:158819",
+      "title": "FM3 FAQ",
+      "url": "https://forum.fractalaudio.com/threads/fm3-faq.158819/",
+      "author": "hippietim",
+      "forum": {
+        "id": 114,
+        "name": "FM3 Discussion"
+      },
+      "publishedAt": "2020-02-24T20:52:06.000Z",
+      "lastReplyAt": "2026-10-06T03:07:54.000Z",
+      "replies": 269,
+      "views": 88000,
+      "kind": "issue",
+      "sticky": true
+    },
+    {
+      "source": "forum",
+      "id": "forum:202447",
+      "title": "USB Audio Driver Update for Axe-Fx III, FM3, and FM9",
+      "url": "https://forum.fractalaudio.com/threads/usb-audio-driver-update-for-axe-fx-iii-fm3-and-fm9.202447/",
+      "author": "Michael Pickens",
+      "forum": {
+        "id": 114,
+        "name": "FM3 Discussion"
+      },
+      "publishedAt": "2024-03-07T16:24:57.000Z",
+      "kind": "issue",
+      "sticky": true
+    },
+    {
+      "source": "forum",
+      "id": "forum:191370",
+      "title": "Reporting bugs with the Axe-Fx III, FM9 or FM3",
+      "url": "https://forum.fractalaudio.com/threads/reporting-bugs-with-the-axe-fx-iii-fm9-or-fm3.191370/",
+      "author": "iaresee",
+      "forum": {
+        "id": 114,
+        "name": "FM3 Discussion"
+      },
+      "publishedAt": "2023-02-03T16:15:08.000Z",
+      "kind": "issue",
+      "sticky": true
+    },
+    {
+      "source": "forum",
+      "id": "forum:174267",
+      "title": "Everything you've always wanted to know about: Reset an Amp (III + FM3)",
+      "url": "https://forum.fractalaudio.com/threads/everything-youve-always-wanted-to-know-about-reset-an-amp-iii-fm3.174267/",
+      "author": "yek",
+      "forum": {
+        "id": 114,
+        "name": "FM3 Discussion"
+      },
+      "publishedAt": "2021-05-25T12:35:19.000Z",
+      "kind": "issue",
+      "sticky": true
+    },
+    {
+      "source": "forum",
+      "id": "forum:168513",
+      "title": "Use Official Support Channel",
+      "url": "https://forum.fractalaudio.com/threads/use-official-support-channel.168513/",
+      "author": "FractalAudio",
+      "forum": {
+        "id": 114,
+        "name": "FM3 Discussion"
+      },
+      "publishedAt": "2020-12-22T15:02:56.000Z",
+      "lastReplyAt": "2020-12-22T15:02:56.000Z",
+      "replies": 0,
+      "views": 6000,
+      "kind": "issue",
+      "sticky": true
+    },
+    {
+      "source": "forum",
+      "id": "forum:222974",
+      "title": "Do you think we'll get NAM?",
+      "url": "https://forum.fractalaudio.com/threads/do-you-think-well-get-nam.222974/",
+      "author": "Ledvedder",
+      "forum": {
+        "id": 114,
+        "name": "FM3 Discussion"
+      },
+      "publishedAt": "2026-10-07T19:16:19.000Z",
+      "lastReplyAt": "2026-12-09T03:02:49.000Z",
+      "replies": 181,
+      "views": 17000,
+      "kind": "issue",
+      "sticky": false
+    },
+    {
+      "source": "forum",
+      "id": "forum:224016",
+      "title": "Building a blind amp audition for my FM3",
+      "url": "https://forum.fractalaudio.com/threads/building-a-blind-amp-audition-for-my-fm3.224016/",
+      "author": "Stickguy",
+      "forum": {
+        "id": 114,
+        "name": "FM3 Discussion"
+      },
+      "publishedAt": "2026-12-09T01:19:35.000Z",
+      "lastReplyAt": "2026-12-09T01:19:35.000Z",
+      "replies": 0,
+      "views": 22,
+      "kind": "issue",
+      "sticky": false
+    },
+    {
+      "source": "forum",
+      "id": "forum:224008",
+      "title": "Pitch follower issue",
+      "url": "https://forum.fractalaudio.com/threads/pitch-follower-issue.224008/",
+      "author": "DigitalBliss",
+      "forum": {
+        "id": 114,
+        "name": "FM3 Discussion"
+      },
+      "publishedAt": "2026-12-08T19:39:24.000Z",
+      "lastReplyAt": "2026-12-08T22:08:05.000Z",
+      "replies": 2,
+      "views": 56,
+      "kind": "issue",
+      "sticky": false
+    },
+    {
+      "source": "forum",
+      "id": "forum:223930",
+      "title": "Matteo Mancuso and his FM3 on TPS",
+      "url": "https://forum.fractalaudio.com/threads/matteo-mancuso-and-his-fm3-on-tps.223930/",
+      "author": "Scented Meat",
+      "forum": {
+        "id": 114,
+        "name": "FM3 Discussion"
+      },
+      "publishedAt": "2026-12-04T12:49:13.000Z",
+      "lastReplyAt": "2026-12-08T18:50:19.000Z",
+      "replies": 17,
+      "views": 1000,
+      "kind": "issue",
+      "sticky": false
+    },
+    {
+      "source": "forum",
+      "id": "forum:223942",
+      "title": "Input Dynamics to the FM3 Amp block",
+      "url": "https://forum.fractalaudio.com/threads/input-dynamics-to-the-fm3-amp-block.223942/",
+      "author": "overture1922",
+      "forum": {
+        "id": 114,
+        "name": "FM3 Discussion"
+      },
+      "publishedAt": "2026-12-04T20:22:58.000Z",
+      "lastReplyAt": "2026-12-08T11:42:03.000Z",
+      "replies": 13,
+      "views": 683,
+      "kind": "issue",
+      "sticky": false
+    },
+    {
+      "source": "forum",
+      "id": "forum:223980",
+      "title": "GridFree Editor - a functional proof of concept alternative to the grid",
+      "url": "https://forum.fractalaudio.com/threads/gridfree-editor-a-functional-proof-of-concept-alternative-to-the-grid.223980/",
+      "author": "Promit",
+      "forum": {
+        "id": 114,
+        "name": "FM3 Discussion"
+      },
+      "publishedAt": "2026-12-07T16:47:22.000Z",
+      "lastReplyAt": "2026-12-08T01:43:43.000Z",
+      "replies": 2,
+      "views": 256,
+      "kind": "issue",
+      "sticky": false
+    },
+    {
+      "source": "forum",
+      "id": "forum:223960",
+      "title": "Is it possible to save a copy of a customized layout on the hardware?",
+      "url": "https://forum.fractalaudio.com/threads/is-it-possible-to-save-a-copy-of-a-customized-layout-on-the-hardware.223960/",
+      "author": "skolacki",
+      "forum": {
+        "id": 114,
+        "name": "FM3 Discussion"
+      },
+      "publishedAt": "2026-12-06T00:55:35.000Z",
+      "lastReplyAt": "2026-12-07T11:20:56.000Z",
+      "replies": 14,
+      "views": 438,
+      "kind": "issue",
+      "sticky": false
+    },
+    {
+      "source": "forum",
+      "id": "forum:223803",
+      "title": "First CYGNUS X4 and Dyna-Cabs, later NAM (if at all)",
+      "url": "https://forum.fractalaudio.com/threads/first-cygnus-x4-and-dyna-cabs-later-nam-if-at-all.223803/",
+      "author": "WalsumBlues",
+      "forum": {
+        "id": 114,
+        "name": "FM3 Discussion"
+      },
+      "publishedAt": "2026-11-25T12:02:27.000Z",
+      "lastReplyAt": "2026-12-07T10:45:32.000Z",
+      "replies": 65,
+      "views": 6000,
+      "kind": "issue",
+      "sticky": false
+    },
+    {
+      "source": "forum",
+      "id": "forum:223921",
+      "title": "Boost switched from MIDI controller",
+      "url": "https://forum.fractalaudio.com/threads/boost-switched-from-midi-controller.223921/",
+      "author": "Dutch",
+      "forum": {
+        "id": 114,
+        "name": "FM3 Discussion"
+      },
+      "publishedAt": "2026-12-03T16:53:25.000Z",
+      "lastReplyAt": "2026-12-06T15:07:26.000Z",
+      "replies": 5,
+      "views": 234,
+      "kind": "issue",
+      "sticky": false
+    },
+    {
+      "source": "forum",
+      "id": "forum:219378",
+      "title": "Paint Audio MIDI Captain Users I need your help",
+      "url": "https://forum.fractalaudio.com/threads/paint-audio-midi-captain-users-i-need-your-help.219378/",
+      "author": "aa.wav",
+      "forum": {
+        "id": 114,
+        "name": "FM3 Discussion"
+      },
+      "publishedAt": "2026-03-01T13:34:21.000Z",
+      "lastReplyAt": "2026-12-06T12:56:04.000Z",
+      "replies": 3,
+      "views": 592,
+      "kind": "issue",
+      "sticky": false
+    },
+    {
+      "source": "forum",
+      "id": "forum:221377",
+      "title": "Axis — an open-source alternative for the FM3/FM9/Axe-Fx III editors",
+      "url": "https://forum.fractalaudio.com/threads/axis-%E2%80%94-an-open-source-alternative-for-the-fm3-fm9-axe-fx-iii-editors.221377/",
+      "author": "sKuhLight",
+      "forum": {
+        "id": 114,
+        "name": "FM3 Discussion"
+      },
+      "publishedAt": "2026-06-28T14:34:33.000Z",
+      "lastReplyAt": "2026-12-06T10:07:12.000Z",
+      "replies": 283,
+      "views": 27000,
+      "kind": "issue",
+      "sticky": false
+    },
+    {
+      "source": "forum",
+      "id": "forum:223950",
+      "title": "FasLink XLR wont release cable",
+      "url": "https://forum.fractalaudio.com/threads/faslink-xlr-wont-release-cable.223950/",
+      "author": "Guitarlos",
+      "forum": {
+        "id": 114,
+        "name": "FM3 Discussion"
+      },
+      "publishedAt": "2026-12-05T12:17:13.000Z",
+      "lastReplyAt": "2026-12-06T05:18:00.000Z",
+      "replies": 2,
+      "views": 160,
+      "kind": "issue",
+      "sticky": false
+    },
+    {
+      "source": "forum",
+      "id": "forum:221290",
+      "title": "Anyone using RedWirez IRs?",
+      "url": "https://forum.fractalaudio.com/threads/anyone-using-redwirez-irs.221290/",
+      "author": "kaiqueunderline",
+      "forum": {
+        "id": 114,
+        "name": "FM3 Discussion"
+      },
+      "publishedAt": "2026-06-23T22:02:33.000Z",
+      "lastReplyAt": "2026-12-05T20:51:54.000Z",
+      "replies": 21,
+      "views": 2000,
+      "kind": "issue",
+      "sticky": false
+    },
+    {
+      "source": "forum",
+      "id": "forum:214174",
+      "title": "Plexi lovers... What other amps do you enjoy?",
+      "url": "https://forum.fractalaudio.com/threads/plexi-lovers-what-other-amps-do-you-enjoy.214174/",
+      "author": "Ledvedder",
+      "forum": {
+        "id": 114,
+        "name": "FM3 Discussion"
+      },
+      "publishedAt": "2025-07-09T02:37:23.000Z",
+      "lastReplyAt": "2026-12-05T16:44:38.000Z",
+      "replies": 76,
+      "views": 7000,
+      "kind": "issue",
+      "sticky": false
+    },
+    {
+      "source": "forum",
+      "id": "forum:223949",
+      "title": "There really should be NA...",
+      "url": "https://forum.fractalaudio.com/threads/there-really-should-be-na.223949/",
+      "author": "SilverSurfer",
+      "forum": {
+        "id": 114,
+        "name": "FM3 Discussion"
+      },
+      "publishedAt": "2026-12-05T11:54:12.000Z",
+      "lastReplyAt": "2026-12-05T11:54:12.000Z",
+      "replies": 0,
+      "views": 171,
+      "kind": "issue",
+      "sticky": false
+    },
+    {
+      "source": "forum",
+      "id": "forum:223231",
+      "title": "Weird bugs using an expression pedal for whammy on FM3 Mk II firmware 13",
+      "url": "https://forum.fractalaudio.com/threads/weird-bugs-using-an-expression-pedal-for-whammy-on-fm3-mk-ii-firmware-13.223231/",
+      "author": "8273",
+      "forum": {
+        "id": 114,
+        "name": "FM3 Discussion"
+      },
+      "publishedAt": "2026-10-24T05:21:42.000Z",
+      "lastReplyAt": "2026-12-05T06:18:07.000Z",
+      "replies": 15,
+      "views": 739,
+      "kind": "issue",
+      "sticky": false
+    },
+    {
+      "source": "forum",
+      "id": "forum:223838",
+      "title": "FM3  Audio problem on Mac Mini",
+      "url": "https://forum.fractalaudio.com/threads/fm3-audio-problem-on-mac-mini.223838/",
+      "author": "Mark65",
+      "forum": {
+        "id": 114,
+        "name": "FM3 Discussion"
+      },
+      "publishedAt": "2026-11-27T18:33:36.000Z",
+      "lastReplyAt": "2026-12-04T07:53:20.000Z",
+      "replies": 3,
+      "views": 178,
+      "kind": "issue",
+      "sticky": false
+    },
+    {
+      "source": "forum",
+      "id": "forum:223929",
+      "title": "Our FM3 live.",
+      "url": "https://forum.fractalaudio.com/threads/our-fm3-live.223929/",
+      "author": "Steve Williams",
+      "forum": {
+        "id": 114,
+        "name": "FM3 Discussion"
+      },
+      "publishedAt": "2026-12-04T04:00:31.000Z",
+      "lastReplyAt": "2026-12-04T04:00:31.000Z",
+      "replies": 0,
+      "views": 235,
+      "kind": "issue",
+      "sticky": false
+    },
+    {
+      "source": "forum",
+      "id": "forum:223309",
+      "title": "FM3  [and theoretical NAM] .... a Storage Thought",
+      "url": "https://forum.fractalaudio.com/threads/fm3-and-theoretical-nam-a-storage-thought.223309/",
+      "author": "ben ifin",
+      "forum": {
+        "id": 114,
+        "name": "FM3 Discussion"
+      },
+      "publishedAt": "2026-10-29T07:37:16.000Z",
+      "lastReplyAt": "2026-12-02T20:32:13.000Z",
+      "replies": 86,
+      "views": 7000,
+      "kind": "issue",
+      "sticky": false
+    },
+    {
+      "source": "forum",
+      "id": "forum:223423",
+      "title": "FM3 dropping signal on Output 1.",
+      "url": "https://forum.fractalaudio.com/threads/fm3-dropping-signal-on-output-1.223423/",
+      "author": "jrsmiles",
+      "forum": {
+        "id": 114,
+        "name": "FM3 Discussion"
+      },
+      "publishedAt": "2026-11-04T02:44:32.000Z",
+      "lastReplyAt": "2026-12-02T02:24:25.000Z",
+      "replies": 9,
+      "views": 352,
+      "kind": "issue",
+      "sticky": false
+    }
+  ],
+  "raw": 26,
+  "okAt": "2026-12-09T06:02:29.318Z"
+}

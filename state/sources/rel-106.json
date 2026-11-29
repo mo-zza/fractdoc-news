@@ -1,0 +1,93 @@
+{
+  "rows": [
+    {
+      "source": "forum",
+      "id": "forum:224006",
+      "title": "Axe-Edit 1.15.07 (to support fw 34.00 public beta 1)",
+      "url": "https://forum.fractalaudio.com/threads/axe-edit-1-15-07-to-support-fw-34-00-public-beta-1.224006/",
+      "author": "Michael Pickens",
+      "forum": {
+        "id": 106,
+        "name": "Axe-Edit III"
+      },
+      "publishedAt": "2026-12-09T00:56:15.000Z",
+      "lastReplyAt": "2026-12-09T00:56:15.000Z",
+      "replies": 12,
+      "kind": "release",
+      "downloadUrl": "https://www.fractalaudio.com/downloads/Axe-Edit-III/Axe-Edit-III-Mac-v1p15p07.dmg",
+      "product": "Axe-Edit III",
+      "channel": "beta"
+    },
+    {
+      "source": "forum",
+      "id": "forum:223990",
+      "title": "Axe-Edit 1.15.06 (to support fw 34.00 public beta 1)",
+      "url": "https://forum.fractalaudio.com/threads/axe-edit-1-15-06-to-support-fw-34-00-public-beta-1.223990/",
+      "author": "Michael Pickens",
+      "forum": {
+        "id": 106,
+        "name": "Axe-Edit III"
+      },
+      "publishedAt": "2026-12-08T18:51:51.000Z",
+      "lastReplyAt": "2026-12-08T18:51:51.000Z",
+      "replies": 27,
+      "kind": "release",
+      "downloadUrl": "https://www.fractalaudio.com/downloads/Axe-Edit-III/Axe-Edit-III-Mac-v1p15p06.dmg",
+      "product": "Axe-Edit III",
+      "channel": "beta"
+    },
+    {
+      "source": "forum",
+      "id": "forum:223770",
+      "title": "Axe-Edit 1.15.05 with TONE3000 NAM Capture Integration (Public Beta)",
+      "url": "https://forum.fractalaudio.com/threads/axe-edit-1-15-05-with-tone3000-nam-capture-integration-public-beta.223770/",
+      "author": "Michael Pickens",
+      "forum": {
+        "id": 106,
+        "name": "Axe-Edit III"
+      },
+      "publishedAt": "2026-12-07T17:43:00.000Z",
+      "lastReplyAt": "2026-12-07T17:43:00.000Z",
+      "replies": 113,
+      "kind": "release",
+      "product": "Axe-Edit III",
+      "channel": "beta"
+    },
+    {
+      "source": "forum",
+      "id": "forum:223603",
+      "title": "Axe-Edit 1.15.04",
+      "url": "https://forum.fractalaudio.com/threads/axe-edit-1-15-04.223603/",
+      "author": "Michael Pickens",
+      "forum": {
+        "id": 106,
+        "name": "Axe-Edit III"
+      },
+      "publishedAt": "2026-12-02T04:46:54.000Z",
+      "lastReplyAt": "2026-12-02T04:46:54.000Z",
+      "replies": 28,
+      "kind": "release",
+      "product": "Axe-Edit III",
+      "channel": "stable"
+    },
+    {
+      "source": "forum",
+      "id": "forum:223327",
+      "title": "Axe-Edit 1.15.03",
+      "url": "https://forum.fractalaudio.com/threads/axe-edit-1-15-03.223327/",
+      "author": "Michael Pickens",
+      "forum": {
+        "id": 106,
+        "name": "Axe-Edit III"
+      },
+      "publishedAt": "2026-11-09T19:39:03.000Z",
+      "lastReplyAt": "2026-11-09T19:39:03.000Z",
+      "replies": 35,
+      "kind": "release",
+      "product": "Axe-Edit III",
+      "channel": "stable"
+    }
+  ],
+  "raw": 20,
+  "okAt": "2026-12-09T06:02:29.318Z"
+}

@@ -1,0 +1,20 @@
+{
+  "name": "fractdoc-news",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Fractal Audio 포럼 공개 피드를 모아 feed.json으로 내보내는 수집기 (GitHub Actions cron + GitHub Pages)",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "collect": "node src/cli.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
+  }
+}

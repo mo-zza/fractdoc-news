@@ -1,0 +1,453 @@
+{
+  "v": 1,
+  "generatedAt": "2026-12-09T06:02:29.318Z",
+  "news": {
+    "items": [
+      {
+        "source": "forum",
+        "id": "forum:224018",
+        "title": "POSSIBLE BUG? Issue with scenes and channels",
+        "url": "https://forum.fractalaudio.com/threads/possible-bug-issue-with-scenes-and-channels.224018/",
+        "author": "aussiejoe103",
+        "forum": {
+          "id": 139,
+          "name": "FM9 Discussion"
+        },
+        "publishedAt": "2026-12-09T05:36:21.000Z",
+        "lastReplyAt": "2026-12-09T05:36:21.000Z",
+        "replies": 0,
+        "kind": "news"
+      },
+      {
+        "source": "forum",
+        "id": "forum:224010",
+        "title": "Use modern tools to your advantage: Let AI make you IR mixes, SERIOUSLY!",
+        "url": "https://forum.fractalaudio.com/threads/use-modern-tools-to-your-advantage-let-ai-make-you-ir-mixes-seriously.224010/",
+        "author": "VESmedic",
+        "forum": {
+          "id": 39,
+          "name": "User Cabs and IR's"
+        },
+        "publishedAt": "2026-12-09T04:33:03.000Z",
+        "lastReplyAt": "2026-12-09T04:33:03.000Z",
+        "replies": 15,
+        "kind": "news"
+      },
+      {
+        "source": "forum",
+        "id": "forum:199419",
+        "title": "Red Sound FRFR Speakers now in the Fractal Audio Online Store!",
+        "url": "https://forum.fractalaudio.com/threads/red-sound-frfr-speakers-now-in-the-fractal-audio-online-store.199419/",
+        "author": "Admin M@",
+        "forum": {
+          "id": 37,
+          "name": "Amps and Cabs"
+        },
+        "publishedAt": "2026-12-09T04:04:50.000Z",
+        "lastReplyAt": "2026-12-09T04:04:50.000Z",
+        "replies": 12,
+        "kind": "news"
+      },
+      {
+        "source": "forum",
+        "id": "forum:224017",
+        "title": "New pedalboard video featuring the VP4.",
+        "url": "https://forum.fractalaudio.com/threads/new-pedalboard-video-featuring-the-vp4.224017/",
+        "author": "Brett Garsed",
+        "forum": {
+          "id": 152,
+          "name": "Fractal Recordings"
+        },
+        "publishedAt": "2026-12-09T02:40:32.000Z",
+        "lastReplyAt": "2026-12-09T02:40:32.000Z",
+        "replies": 0,
+        "kind": "news"
+      },
+      {
+        "source": "forum",
+        "id": "forum:224016",
+        "title": "Building a blind amp audition for my FM3",
+        "url": "https://forum.fractalaudio.com/threads/building-a-blind-amp-audition-for-my-fm3.224016/",
+        "author": "Stickguy",
+        "forum": {
+          "id": 114,
+          "name": "FM3 Discussion"
+        },
+        "publishedAt": "2026-12-09T01:19:35.000Z",
+        "lastReplyAt": "2026-12-09T01:19:35.000Z",
+        "replies": 0,
+        "kind": "news"
+      },
+      {
+        "source": "forum",
+        "id": "forum:223989",
+        "title": "Wish: Plex delay block",
+        "url": "https://forum.fractalaudio.com/threads/wish-plex-delay-block.223989/",
+        "author": "nomoretubes",
+        "forum": {
+          "id": 164,
+          "name": "AM4 Discussion"
+        },
+        "publishedAt": "2026-12-07T20:02:26.000Z",
+        "lastReplyAt": "2026-12-09T05:22:53.000Z",
+        "replies": 1,
+        "kind": "news"
+      },
+      {
+        "source": "forum",
+        "id": "forum:223931",
+        "title": "Big improvement to my sound!",
+        "url": "https://forum.fractalaudio.com/threads/big-improvement-to-my-sound.223931/",
+        "author": "Lance Holland",
+        "forum": {
+          "id": 139,
+          "name": "FM9 Discussion"
+        },
+        "publishedAt": "2026-12-04T14:24:56.000Z",
+        "lastReplyAt": "2026-12-09T05:38:01.000Z",
+        "replies": 9,
+        "kind": "news"
+      },
+      {
+        "source": "forum",
+        "id": "forum:223400",
+        "title": "Fractal Audio Blocks Guide Update - November 2026",
+        "url": "https://forum.fractalaudio.com/threads/fractal-audio-blocks-guide-update-november-2026.223400/",
+        "author": "Admin M@",
+        "forum": {
+          "id": 59,
+          "name": "News"
+        },
+        "publishedAt": "2026-11-02T20:33:10.000Z",
+        "lastReplyAt": "2026-12-05T09:19:06.000Z",
+        "replies": 28,
+        "kind": "news"
+      },
+      {
+        "source": "forum",
+        "id": "forum:222974",
+        "title": "Do you think we'll get NAM?",
+        "url": "https://forum.fractalaudio.com/threads/do-you-think-well-get-nam.222974/",
+        "author": "Ledvedder",
+        "forum": {
+          "id": 114,
+          "name": "FM3 Discussion"
+        },
+        "publishedAt": "2026-10-07T19:16:19.000Z",
+        "lastReplyAt": "2026-12-09T03:02:49.000Z",
+        "replies": 181,
+        "kind": "news"
+      },
+      {
+        "source": "forum",
+        "id": "forum:222968",
+        "title": "Are FM3/FM9 Getting the NAM Player Blocks?",
+        "url": "https://forum.fractalaudio.com/threads/are-fm3-fm9-getting-the-nam-player-blocks.222968/",
+        "author": "brettlockerhead",
+        "forum": {
+          "id": 139,
+          "name": "FM9 Discussion"
+        },
+        "publishedAt": "2026-10-07T16:43:26.000Z",
+        "lastReplyAt": "2026-12-09T02:24:07.000Z",
+        "replies": 334,
+        "kind": "news"
+      }
+    ],
+    "sources": 2,
+    "failing": 0,
+    "oldestOkAt": "2026-12-09T06:02:29.318Z"
+  },
+  "issues": {
+    "items": [
+      {
+        "source": "forum",
+        "id": "forum:223995",
+        "title": "How does everyone deal with option paralysis with modelers?",
+        "url": "https://forum.fractalaudio.com/threads/how-does-everyone-deal-with-option-paralysis-with-modelers.223995/",
+        "author": "haloll",
+        "forum": {
+          "id": 100,
+          "name": "Axe-Fx III Discussion"
+        },
+        "publishedAt": "2026-12-07T21:39:23.000Z",
+        "lastReplyAt": "2026-12-09T05:46:30.000Z",
+        "replies": 39,
+        "views": 752,
+        "kind": "issue",
+        "score": 8.77
+      },
+      {
+        "source": "forum",
+        "id": "forum:223982",
+        "title": "Why do all the factory presets sound so dark?",
+        "url": "https://forum.fractalaudio.com/threads/why-do-all-the-factory-presets-sound-so-dark.223982/",
+        "author": "The Toddfather",
+        "forum": {
+          "id": 139,
+          "name": "FM9 Discussion"
+        },
+        "publishedAt": "2026-12-07T18:10:41.000Z",
+        "lastReplyAt": "2026-12-08T17:38:12.000Z",
+        "replies": 36,
+        "views": 790,
+        "kind": "issue",
+        "score": 8.28
+      },
+      {
+        "source": "forum",
+        "id": "forum:224000",
+        "title": "NAM Calibration ?",
+        "url": "https://forum.fractalaudio.com/threads/nam-calibration.224000/",
+        "author": "R.D.",
+        "forum": {
+          "id": 100,
+          "name": "Axe-Fx III Discussion"
+        },
+        "publishedAt": "2026-12-08T03:11:12.000Z",
+        "lastReplyAt": "2026-12-08T22:54:01.000Z",
+        "replies": 17,
+        "views": 482,
+        "kind": "issue",
+        "score": 8.12
+      },
+      {
+        "source": "forum",
+        "id": "forum:223999",
+        "title": "NAM - Doing something wrong?",
+        "url": "https://forum.fractalaudio.com/threads/nam-doing-something-wrong.223999/",
+        "author": "Lance Holland",
+        "forum": {
+          "id": 155,
+          "name": "VP4 Discussion"
+        },
+        "publishedAt": "2026-12-08T01:50:54.000Z",
+        "lastReplyAt": "2026-12-08T18:02:30.000Z",
+        "replies": 15,
+        "views": 279,
+        "kind": "issue",
+        "score": 7.44
+      },
+      {
+        "source": "forum",
+        "id": "forum:224004",
+        "title": "H3000ish Pitch Block w/ Marshall 2203 tones",
+        "url": "https://forum.fractalaudio.com/threads/h3000ish-pitch-block-w-marshall-2203-tones.224004/",
+        "author": "hunter",
+        "forum": {
+          "id": 164,
+          "name": "AM4 Discussion"
+        },
+        "publishedAt": "2026-12-08T10:46:17.000Z",
+        "lastReplyAt": "2026-12-08T13:03:28.000Z",
+        "replies": 8,
+        "views": 204,
+        "kind": "issue",
+        "score": 7.36
+      },
+      {
+        "source": "forum",
+        "id": "forum:223978",
+        "title": "Thank you virtual Capo",
+        "url": "https://forum.fractalaudio.com/threads/thank-you-virtual-capo.223978/",
+        "author": "Randall Smith",
+        "forum": {
+          "id": 139,
+          "name": "FM9 Discussion"
+        },
+        "publishedAt": "2026-12-07T14:25:00.000Z",
+        "lastReplyAt": "2026-12-08T21:32:36.000Z",
+        "replies": 10,
+        "views": 461,
+        "kind": "issue",
+        "score": 6.17
+      },
+      {
+        "source": "forum",
+        "id": "forum:224002",
+        "title": "VP4 and AM4 each Running a NAM Block in Parallel?",
+        "url": "https://forum.fractalaudio.com/threads/vp4-and-am4-each-running-a-nam-block-in-parallel.224002/",
+        "author": "Scratch71",
+        "forum": {
+          "id": 155,
+          "name": "VP4 Discussion"
+        },
+        "publishedAt": "2026-12-08T06:41:58.000Z",
+        "lastReplyAt": "2026-12-08T13:47:46.000Z",
+        "replies": 5,
+        "views": 118,
+        "kind": "issue",
+        "score": 5.97
+      },
+      {
+        "source": "forum",
+        "id": "forum:224007",
+        "title": "Split mode",
+        "url": "https://forum.fractalaudio.com/threads/split-mode.224007/",
+        "author": "Gtrsolo350",
+        "forum": {
+          "id": 164,
+          "name": "AM4 Discussion"
+        },
+        "publishedAt": "2026-12-08T19:33:13.000Z",
+        "lastReplyAt": "2026-12-09T02:32:29.000Z",
+        "replies": 2,
+        "views": 104,
+        "kind": "issue",
+        "score": 5.89
+      }
+    ],
+    "sources": 7,
+    "failing": 0,
+    "oldestOkAt": "2026-12-09T06:02:29.318Z"
+  },
+  "releases": {
+    "items": [
+      {
+        "source": "forum",
+        "id": "forum:224006",
+        "title": "Axe-Edit 1.15.07 (to support fw 34.00 public beta 1)",
+        "url": "https://forum.fractalaudio.com/threads/axe-edit-1-15-07-to-support-fw-34-00-public-beta-1.224006/",
+        "author": "Michael Pickens",
+        "forum": {
+          "id": 106,
+          "name": "Axe-Edit III"
+        },
+        "publishedAt": "2026-12-09T00:56:15.000Z",
+        "lastReplyAt": "2026-12-09T00:56:15.000Z",
+        "replies": 12,
+        "kind": "release",
+        "downloadUrl": "https://www.fractalaudio.com/downloads/Axe-Edit-III/Axe-Edit-III-Mac-v1p15p07.dmg",
+        "product": "Axe-Edit III",
+        "channel": "beta"
+      },
+      {
+        "source": "forum",
+        "id": "forum:223990",
+        "title": "Axe-Edit 1.15.06 (to support fw 34.00 public beta 1)",
+        "url": "https://forum.fractalaudio.com/threads/axe-edit-1-15-06-to-support-fw-34-00-public-beta-1.223990/",
+        "author": "Michael Pickens",
+        "forum": {
+          "id": 106,
+          "name": "Axe-Edit III"
+        },
+        "publishedAt": "2026-12-08T18:51:51.000Z",
+        "lastReplyAt": "2026-12-08T18:51:51.000Z",
+        "replies": 27,
+        "kind": "release",
+        "downloadUrl": "https://www.fractalaudio.com/downloads/Axe-Edit-III/Axe-Edit-III-Mac-v1p15p06.dmg",
+        "product": "Axe-Edit III",
+        "channel": "beta"
+      },
+      {
+        "source": "forum",
+        "id": "forum:223991",
+        "title": "Axe-Fx III Firmware 34.00 Public Beta",
+        "url": "https://forum.fractalaudio.com/threads/axe-fx-iii-firmware-34-00-public-beta.223991/",
+        "author": "FractalAudio",
+        "forum": {
+          "id": 100,
+          "name": "Axe-Fx III Discussion"
+        },
+        "publishedAt": "2026-12-07T20:09:15.000Z",
+        "lastReplyAt": "2026-12-09T04:44:03.000Z",
+        "replies": 102,
+        "kind": "release",
+        "downloadUrl": "https://www.fractalaudio.com/downloads/firmware-presets/axe-fx-3/34p0/axefxiii_dsp_rel_34p00_beta1.zip",
+        "product": "Axe-Fx III",
+        "channel": "beta"
+      },
+      {
+        "source": "forum",
+        "id": "forum:223987",
+        "title": "VP4 Firmware V5.00 Beta 2",
+        "url": "https://forum.fractalaudio.com/threads/vp4-firmware-v5-00-beta-2.223987/",
+        "author": "Joe Rogers",
+        "forum": {
+          "id": 155,
+          "name": "VP4 Discussion"
+        },
+        "publishedAt": "2026-12-07T19:35:34.000Z",
+        "lastReplyAt": "2026-12-09T01:37:14.000Z",
+        "replies": 109,
+        "kind": "release",
+        "downloadUrl": "https://www.fractalaudio.com/downloads/firmware-presets/vp4/5p0/VP4_firmware_v5p00_Beta2.zip",
+        "product": "VP4",
+        "channel": "beta"
+      },
+      {
+        "source": "forum",
+        "id": "forum:223770",
+        "title": "Axe-Edit 1.15.05 with TONE3000 NAM Capture Integration (Public Beta)",
+        "url": "https://forum.fractalaudio.com/threads/axe-edit-1-15-05-with-tone3000-nam-capture-integration-public-beta.223770/",
+        "author": "Michael Pickens",
+        "forum": {
+          "id": 106,
+          "name": "Axe-Edit III"
+        },
+        "publishedAt": "2026-12-07T17:43:00.000Z",
+        "lastReplyAt": "2026-12-07T17:43:00.000Z",
+        "replies": 113,
+        "kind": "release",
+        "product": "Axe-Edit III",
+        "channel": "beta"
+      },
+      {
+        "source": "forum",
+        "id": "forum:223603",
+        "title": "Axe-Edit 1.15.04",
+        "url": "https://forum.fractalaudio.com/threads/axe-edit-1-15-04.223603/",
+        "author": "Michael Pickens",
+        "forum": {
+          "id": 106,
+          "name": "Axe-Edit III"
+        },
+        "publishedAt": "2026-12-02T04:46:54.000Z",
+        "lastReplyAt": "2026-12-02T04:46:54.000Z",
+        "replies": 28,
+        "kind": "release",
+        "product": "Axe-Edit III",
+        "channel": "stable"
+      },
+      {
+        "source": "forum",
+        "id": "forum:223682",
+        "title": "AM4-Edit 1.01.00 (to support AM4 fw 3.00 public beta 4).",
+        "url": "https://forum.fractalaudio.com/threads/am4-edit-1-01-00-to-support-am4-fw-3-00-public-beta-4.223682/",
+        "author": "Michael Pickens",
+        "forum": {
+          "id": 167,
+          "name": "AM4-Edit"
+        },
+        "publishedAt": "2026-11-26T09:39:44.000Z",
+        "lastReplyAt": "2026-11-26T09:39:44.000Z",
+        "replies": 13,
+        "kind": "release",
+        "downloadUrl": "https://www.fractalaudio.com/downloads/AM4-Edit/AM4-Edit-Mac-v1p01p00.dmg",
+        "product": "AM4-Edit",
+        "channel": "beta"
+      },
+      {
+        "source": "forum",
+        "id": "forum:223681",
+        "title": "AM4 Firmware V3.00 Beta 4",
+        "url": "https://forum.fractalaudio.com/threads/am4-firmware-v3-00-beta-4.223681/",
+        "author": "Joe Rogers",
+        "forum": {
+          "id": 164,
+          "name": "AM4 Discussion"
+        },
+        "publishedAt": "2026-11-18T14:21:38.000Z",
+        "lastReplyAt": "2026-12-09T05:52:32.000Z",
+        "replies": 403,
+        "kind": "release",
+        "downloadUrl": "https://www.fractalaudio.com/downloads/firmware-presets/am4/3p0/AM4_firmware_v3p00_Beta4.zip",
+        "product": "AM4",
+        "channel": "beta"
+      }
+    ],
+    "sources": 11,
+    "failing": 0,
+    "oldestOkAt": "2026-12-09T06:02:29.318Z"
+  }
+}

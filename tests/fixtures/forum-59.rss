@@ -1,0 +1,395 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:slash="http://purl.org/rss/1.0/modules/slash/">
+  <channel>
+    <language>en-US</language>
+    <title>News</title>
+    <description>Fractal Audio Systems News and Announcements</description>
+    <pubDate>Wed, 09 Dec 2026 04:59:24 +0000</pubDate>
+    <lastBuildDate>Wed, 09 Dec 2026 04:59:24 +0000</lastBuildDate>
+    <generator>Fractal Audio Systems Forum</generator>
+    <link>https://forum.fractalaudio.com/forums/news.59/</link>
+    <atom:link rel="self" type="application/rss+xml" href="https://forum.fractalaudio.com/forums/news.59/index.rss"/>
+    <item>
+      <title>USB Audio Driver Update for Axe-Fx III, FM3, and FM9</title>
+      <pubDate>Sat, 05 Dec 2026 17:06:16 +0000</pubDate>
+      <link>https://forum.fractalaudio.com/threads/usb-audio-driver-update-for-axe-fx-iii-fm3-and-fm9.202435/</link>
+      <guid isPermaLink="false">urn:xenforo:thread:202435</guid>
+      <author>invalid@example.com (Michael Pickens)</author>
+      <category domain="https://forum.fractalaudio.com/forums/news.59/"><![CDATA[News]]></category>
+      <dc:creator>Michael Pickens</dc:creator>
+      <content:encoded><![CDATA[<div class="bbWrapper">We&#039;ve rolled out an update for our USB Audio drivers to address an underlying Microsoft-related issue. We recommend that all users should update. <br />
+<br />
+Please see the product pages below to update to the latest USB Audio Driver version 5.68:<br />
+<br />
+Axe-Fx III<br />
+<a href="https://www.fractalaudio.com/axe-fx-iii-downloads/" target="_blank" class="link link--external" rel="noopener">https://www.fractalaudio.com/axe-fx-iii-downloads/</a><br />
+<br />
+FM3<br />
+<a href="https://www.fractalaudio.com/fm3-downloads/" target="_blank" class="link link--external" rel="noopener">https://www.fractalaudio.com/fm3-downloads/</a><br />
+<br />
+FM9<br />
+<a href="https://www.fractalaudio.com/fm9-downloads/" target="_blank" class="link link--external" rel="noopener">https://www.fractalaudio.com/fm9-downloads/</a></div>]]></content:encoded>
+      <slash:comments>86</slash:comments>
+    </item>
+    <item>
+      <title>Fractal Audio Blocks Guide Update - November 2026</title>
+      <pubDate>Sat, 05 Dec 2026 09:19:06 +0000</pubDate>
+      <link>https://forum.fractalaudio.com/threads/fractal-audio-blocks-guide-update-november-2026.223400/</link>
+      <guid isPermaLink="false">urn:xenforo:thread:223400</guid>
+      <author>invalid@example.com (Admin M@)</author>
+      <category domain="https://forum.fractalaudio.com/forums/news.59/"><![CDATA[News]]></category>
+      <dc:creator>Admin M@</dc:creator>
+      <content:encoded><![CDATA[<div class="bbWrapper">The <b>Fractal Audio Blocks Guide</b> has been updated. <br />
+ <br />
+This brings the guide up to date with <b>Axe-Fx III firmware 33</b>, with expanded coverage and revised explanations throughout. <br />
+<br />
+A few highlights since the last edition:<br />
+<ul>
+<li data-xf-list-type="ul"><b>An all-new NAM Player section</b>. </li>
+<li data-xf-list-type="ul"><b>Better AM4 and VP4 coverage</b>, including an expanded product comparison chart. </li>
+<li data-xf-list-type="ul"><b>Updated effect and parameter descriptions</b></li>
+<li data-xf-list-type="ul"><b><b>And more. </b></b>The guide has grown from <b>102 to 114 pages. </b>...</li>
+</ul><br />
+<a href="https://forum.fractalaudio.com/threads/fractal-audio-blocks-guide-update-november-2026.223400/" class="link link--internal">Read more</a></div>]]></content:encoded>
+      <slash:comments>28</slash:comments>
+    </item>
+    <item>
+      <title>Henrik Linder DIRTY LOOPS Axe-Fx III BASS Tone Tour</title>
+      <pubDate>Thu, 12 Nov 2026 08:58:46 +0000</pubDate>
+      <link>https://forum.fractalaudio.com/threads/henrik-linder-dirty-loops-axe-fx-iii-bass-tone-tour.206172/</link>
+      <guid isPermaLink="false">urn:xenforo:thread:206172</guid>
+      <author>invalid@example.com (Admin M@)</author>
+      <category domain="https://forum.fractalaudio.com/forums/news.59/"><![CDATA[News]]></category>
+      <dc:creator>Admin M@</dc:creator>
+      <content:encoded><![CDATA[<div class="bbWrapper">Thanks to Cooper Carter and G66 for putting this together.<br />
+<span data-s9e-mediaembed="youtube"><span><iframe allowfullscreen="" scrolling="no" style="background:url(https://i.ytimg.com/vi/mFwQtABXoTg/hqdefault.jpg) 50% 50% / cover" src="https://www.youtube.com/embed/mFwQtABXoTg"></iframe></span></span></div>]]></content:encoded>
+      <slash:comments>9</slash:comments>
+    </item>
+    <item>
+      <title>Welcome DAVE MURRAY of IRON MAIDEN to the Fractal Audio Artist Roster</title>
+      <pubDate>Tue, 10 Nov 2026 21:33:57 +0000</pubDate>
+      <link>https://forum.fractalaudio.com/threads/welcome-dave-murray-of-iron-maiden-to-the-fractal-audio-artist-roster.195436/</link>
+      <guid isPermaLink="false">urn:xenforo:thread:195436</guid>
+      <author>invalid@example.com (Admin M@)</author>
+      <category domain="https://forum.fractalaudio.com/forums/news.59/"><![CDATA[News]]></category>
+      <dc:creator>Admin M@</dc:creator>
+      <content:encoded><![CDATA[<div class="bbWrapper">&#039;s official! We&#039;re thrilled to welcome Dave Murray of IRON MAIDEN, a legendary symbol of pure METAL power, to the esteemed list of artists using Fractal Audio Systems products. Dave has already thundered through over a dozen shows using the Axe-Fx for amp modeling, cab sims, and effects -- plus a cool tap for live cabs on stage. Dave and his tech Colin (and legions of fans) are thrilled with the results.<br />
+On top of this, Dave is also rocking an FC-12 and some seriously cool pedalboard &quot;candy&quot;...<br />
+<br />
+<a href="https://forum.fractalaudio.com/threads/welcome-dave-murray-of-iron-maiden-to-the-fractal-audio-artist-roster.195436/" class="link link--internal">Read more</a></div>]]></content:encoded>
+      <slash:comments>69</slash:comments>
+    </item>
+    <item>
+      <title>3 ft. FASLINK Cables now in our Store</title>
+      <pubDate>Tue, 10 Nov 2026 20:17:04 +0000</pubDate>
+      <link>https://forum.fractalaudio.com/threads/3-ft-faslink-cables-now-in-our-store.188732/</link>
+      <guid isPermaLink="false">urn:xenforo:thread:188732</guid>
+      <author>invalid@example.com (Admin M@)</author>
+      <category domain="https://forum.fractalaudio.com/forums/news.59/"><![CDATA[News]]></category>
+      <dc:creator>Admin M@</dc:creator>
+      <content:encoded><![CDATA[<div class="bbWrapper">Our own FASLINK cables are now for sale in two lengths at <a href="http://shop.fractalaudio.com" target="_blank" class="link link--external" rel="noopener">http://shop.fractalaudio.com</a><br />
+<br />
+<a href="https://shop.fractalaudio.com/faslink-cable/" target="_blank" class="link link--external" rel="noopener">https://shop.fractalaudio.com/faslink-cable/</a><br />
+<br />
+<b>High-quality XLR-Male to XLR-Female cable, available in 3ft (1m) and 20 ft. (6m) lengths. </b><br />
+Designed for use as a FASLINK™ II connector between the Axe-Fx III/FM9/FM3 and FC-6/FC-12 foot controllers.<br />
+Also fully compatible with the FASLINK I connectors found on Axe-Fx II, MFC-101 and older FASLINK adapter products. <br />
+Endplugs are black with gold...<br />
+<br />
+<a href="https://forum.fractalaudio.com/threads/3-ft-faslink-cables-now-in-our-store.188732/" class="link link--internal">Read more</a></div>]]></content:encoded>
+      <slash:comments>2</slash:comments>
+    </item>
+    <item>
+      <title>Metallica's GREG PRICE weighs in...</title>
+      <pubDate>Thu, 29 Oct 2026 19:01:04 +0000</pubDate>
+      <link>https://forum.fractalaudio.com/threads/metallicas-greg-price-weighs-in.220659/</link>
+      <guid isPermaLink="false">urn:xenforo:thread:220659</guid>
+      <author>invalid@example.com (Admin M@)</author>
+      <category domain="https://forum.fractalaudio.com/forums/news.59/"><![CDATA[News]]></category>
+      <dc:creator>Admin M@</dc:creator>
+      <content:encoded><![CDATA[<div class="bbWrapper"><b>Greg Price is as heavy as metal itself.</b><br />
+<br />
+Over a career spanning decades, Greg has worked alongside legends including Ozzy, Sabbath, EVH, Tom Morello, Billy Gibbons, and now Metallica. <br />
+<br />
+He has spent a lifetime refining what audiences experience as impact, clarity, power, and scale. In an environment where failure is not an option and consistency matters every night, the tools have to perform at the highest level. Greg tells us that he is extremely satisfied with the central role that...<br />
+<br />
+<a href="https://forum.fractalaudio.com/threads/metallicas-greg-price-weighs-in.220659/" class="link link--internal">Read more</a></div>]]></content:encoded>
+      <slash:comments>8</slash:comments>
+    </item>
+    <item>
+      <title>Introducing ICONS - Amp Modeling + FX - Plugins &amp; Standalone</title>
+      <pubDate>Thu, 29 Oct 2026 01:37:51 +0000</pubDate>
+      <link>https://forum.fractalaudio.com/threads/introducing-icons-amp-modeling-fx-plugins-standalone.218928/</link>
+      <guid isPermaLink="false">urn:xenforo:thread:218928</guid>
+      <author>invalid@example.com (Admin M@)</author>
+      <category domain="https://forum.fractalaudio.com/forums/news.59/"><![CDATA[News]]></category>
+      <dc:creator>Admin M@</dc:creator>
+      <content:encoded><![CDATA[<div class="bbWrapper">Introducing <b>ICONS</b>. The sound and feel of Fractal Audio, now in a <b>PLUGIN</b> for your <b>DAW</b> and <b>desktop</b>.<br />
+<br />
+<a href="https://www.fractalaudio.com/icons" target="_blank" class="link link--external" rel="noopener">https://www.fractalaudio.com/icons</a><br />
+<br />
+<a href="https://forum.fractalaudio.com/attachments/icons-fullerton-complete-w-logo-png.166415/"
+		target="_blank"><img src="https://forum.fractalaudio.com/data/attachments/155/155111-adc90df81eb42444d8de16ea8c98863e.jpg?hash=VNeIR_qrgJ"
+		srcset=""
+		class="bbImage "
+		style=""
+		alt="ICONS-Fullerton-Complete-w-logo.png"
+		title="ICONS-Fullerton-Complete-w-logo.png"
+		width="150" height="100" loading="lazy" /></a><br />
+<br />
+<span data-s9e-mediaembed="youtube"><span><iframe allowfullscreen="" scrolling="no" style="background:url(https://i.ytimg.com/vi/fwDUoN7wRis/hqdefault.jpg) 50% 50% / cover" src="https://www.youtube.com/embed/fwDUoN7wRis"></iframe></span></span></div>]]></content:encoded>
+      <slash:comments>679</slash:comments>
+    </item>
+    <item>
+      <title>Matt Bellamy Muse Rig Rundown</title>
+      <pubDate>Thu, 01 Oct 2026 17:01:19 +0000</pubDate>
+      <link>https://forum.fractalaudio.com/threads/matt-bellamy-muse-rig-rundown.222579/</link>
+      <guid isPermaLink="false">urn:xenforo:thread:222579</guid>
+      <author>invalid@example.com (Admin M@)</author>
+      <category domain="https://forum.fractalaudio.com/forums/news.59/"><![CDATA[News]]></category>
+      <dc:creator>Admin M@</dc:creator>
+      <content:encoded><![CDATA[<div class="bbWrapper"><span data-s9e-mediaembed="youtube"><span><iframe allowfullscreen="" scrolling="no" style="background:url(https://i.ytimg.com/vi/MFj4SvC0ahQ/hqdefault.jpg) 50% 50% / cover" src="https://www.youtube.com/embed/MFj4SvC0ahQ"></iframe></span></span><br />
+<br />
+Chris and Jon are some of the best and most Fractal Audio savvy techs out there. (I&#039;ve worked with Chris since 2011 (!)... across Guns n Roses, Linkin Park, Lady Gaga, and more.) Matt Bellamy is also personally highly involved and is an inspiration. We are honored that he is one of those players who really digs in to our technology for the sake of art.</div>]]></content:encoded>
+      <slash:comments>14</slash:comments>
+    </item>
+    <item>
+      <title>Hoş geldin Türkiye! - Welcome Turkey! | G66.eu</title>
+      <pubDate>Thu, 24 Sep 2026 09:54:29 +0000</pubDate>
+      <link>https://forum.fractalaudio.com/threads/ho%C5%9F-geldin-t%C3%BCrkiye-welcome-turkey-g66-eu.221844/</link>
+      <guid isPermaLink="false">urn:xenforo:thread:221844</guid>
+      <author>invalid@example.com (G66.eu)</author>
+      <category domain="https://forum.fractalaudio.com/forums/news.59/"><![CDATA[News]]></category>
+      <dc:creator>G66.eu</dc:creator>
+      <content:encoded><![CDATA[<div class="bbWrapper">Hoş geldin Türkiye! <br />
+Welcome, Turkey!<br />
+<br />
+G66 is now the official representative and distributor of Fractal Audio products in Turkey.<br />
+We&#039;re committed to providing customers in Turkey with the highest level of service, support, and access to the full range of Fractal Audio products.<br />
+We are thrilled to welcome Türkiye to the G66 family!<br />
+<br />
+<img class="smilie smilie--emoji" alt="🔗" src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f517.png" title="Link    :link:" data-shortname=":link:" loading="lazy" width="72" height="72" />Get your Fractal Audio now at <a href="https://shop.g66.eu/tr" target="_blank" class="link link--external" rel="nofollow ugc noopener">https://shop.g66.eu/tr</a><br />
+<br />
+<a href="https://forum.fractalaudio.com/attachments/turkey-announcement-png.172360/"
+		target="_blank"><img src="https://forum.fractalaudio.com/data/attachments/161/161056-e8ee619f6e4095209f14cf0219dbefc6.jpg?hash=H_wLfCQyKT"
+		srcset=""
+		class="bbImage "
+		style=""
+		alt="Turkey Announcement.png"
+		title="Turkey Announcement.png"
+		width="100" height="100" loading="lazy" /></a></div>]]></content:encoded>
+      <slash:comments>5</slash:comments>
+    </item>
+    <item>
+      <title>FAS-FX Reverb 1.5</title>
+      <pubDate>Wed, 23 Sep 2026 12:53:16 +0000</pubDate>
+      <link>https://forum.fractalaudio.com/threads/fas-fx-reverb-1-5.177462/</link>
+      <guid isPermaLink="false">urn:xenforo:thread:177462</guid>
+      <author>invalid@example.com (Admin M@)</author>
+      <category domain="https://forum.fractalaudio.com/forums/news.59/"><![CDATA[News]]></category>
+      <dc:creator>Admin M@</dc:creator>
+      <content:encoded><![CDATA[<div class="bbWrapper"><a href="https://shop.fractalaudio.com/fas-fx-reverb-1-5/" target="_blank" class="link link--external" rel="noopener">https://shop.fractalaudio.com/fas-fx-reverb-1-5/</a><br />
+<br />
+FAS-FX Reverb is a high-quality reverb plugin based on the acclaimed Reverb algorithms from the legendary Axe-Fx guitar processor. FAS-FX reverb creates everything from a whisper of ambience, to sophisticated spaces, to vintage springs and plates, to the dreamy infinity of space, and beyond.<br />
+<br />
+The plugin is remarkably easy to use, with features designed specifically for the way modern professionals record and mix. Flexible, precise, and...<br />
+<br />
+<a href="https://forum.fractalaudio.com/threads/fas-fx-reverb-1-5.177462/" class="link link--internal">Read more</a></div>]]></content:encoded>
+      <slash:comments>39</slash:comments>
+    </item>
+    <item>
+      <title>Edit: Cab-Lab Manager is Online</title>
+      <pubDate>Mon, 07 Sep 2026 00:29:00 +0000</pubDate>
+      <link>https://forum.fractalaudio.com/threads/edit-cab-lab-manager-is-online.222536/</link>
+      <guid isPermaLink="false">urn:xenforo:thread:222536</guid>
+      <author>invalid@example.com (Admin M@)</author>
+      <category domain="https://forum.fractalaudio.com/forums/news.59/"><![CDATA[News]]></category>
+      <dc:creator>Admin M@</dc:creator>
+      <content:encoded><![CDATA[<div class="bbWrapper">Cab-Lab&#039;s Cab Pack Manager is offline due to what looks like an issue at the hosting company.<br />
+We&#039;re aware of this and working on getting it back online.</div>]]></content:encoded>
+      <slash:comments>1</slash:comments>
+    </item>
+    <item>
+      <title>Gift of Tone #15 - PHIL COLLEN of DEF LEPPARD</title>
+      <pubDate>Sun, 30 Aug 2026 19:11:26 +0000</pubDate>
+      <link>https://forum.fractalaudio.com/threads/gift-of-tone-15-phil-collen-of-def-leppard.189923/</link>
+      <guid isPermaLink="false">urn:xenforo:thread:189923</guid>
+      <author>invalid@example.com (Admin M@)</author>
+      <category domain="https://forum.fractalaudio.com/forums/news.59/"><![CDATA[News]]></category>
+      <dc:creator>Admin M@</dc:creator>
+      <content:encoded><![CDATA[<div class="bbWrapper"><div style="text-align: center"><b>Gift of Tone #15 - PHIL COLLEN of DEF LEPPARD</b><br />
+<br />
+<a href="https://www.fractalaudio.com/gift-of-tone/#15" target="_blank" class="link link--external" rel="noopener"><a href="https://forum.fractalaudio.com/attachments/img_5937-jpg.112695/"
+		target="_blank"><img src="https://forum.fractalaudio.com/data/attachments/101/101391-59d38159c7e9420f79c633e12e3efb22.jpg?hash=WdOBWcfpQg"
+		srcset=""
+		class="bbImage "
+		style=""
+		alt="IMG_5937.jpg"
+		title="IMG_5937.jpg"
+		width="100" height="100" loading="lazy" /></a></a><br />
+<a href="https://www.fractalaudio.com/gift-of-tone/#15" target="_blank" class="link link--external" rel="noopener">https://www.fractalaudio.com/gift-of-tone/#15</a><br />
+<br />
+<span data-s9e-mediaembed="youtube"><span><iframe allowfullscreen="" scrolling="no" style="background:url(https://i.ytimg.com/vi/J56bw_0BuWQ/hqdefault.jpg) 50% 50% / cover" src="https://www.youtube.com/embed/J56bw_0BuWQ"></iframe></span></span>&#8203;</div></div>]]></content:encoded>
+      <slash:comments>234</slash:comments>
+    </item>
+    <item>
+      <title>Gift of Tone #13 - SYNYSTER GATES</title>
+      <pubDate>Sun, 16 Aug 2026 11:16:27 +0000</pubDate>
+      <link>https://forum.fractalaudio.com/threads/gift-of-tone-13-synyster-gates.189855/</link>
+      <guid isPermaLink="false">urn:xenforo:thread:189855</guid>
+      <author>invalid@example.com (Admin M@)</author>
+      <category domain="https://forum.fractalaudio.com/forums/news.59/"><![CDATA[News]]></category>
+      <dc:creator>Admin M@</dc:creator>
+      <content:encoded><![CDATA[<div class="bbWrapper"><div style="text-align: center"><b>Gift of Tone #13 - SYNYSTER GATES</b><br />
+<br />
+<a href="https://www.fractalaudio.com/gift-of-tone/#13" target="_blank" class="link link--external" rel="noopener"><a href="https://forum.fractalaudio.com/attachments/1670954973006-png.112597/"
+		target="_blank"><img src="https://forum.fractalaudio.com/data/attachments/101/101293-56a89e60b0f15115066608c75fd4c0ff.jpg?hash=VqieYLDxUR"
+		srcset=""
+		class="bbImage "
+		style=""
+		alt="1670954973006.png"
+		title="1670954973006.png"
+		width="100" height="100" loading="lazy" /></a></a><br />
+<b><a href="https://www.fractalaudio.com/gift-of-tone/#13" target="_blank" class="link link--external" rel="noopener">https://www.fractalaudio.com/gift-of-tone/#13</a></b><br />&#8203;</div></div>]]></content:encoded>
+      <slash:comments>48</slash:comments>
+    </item>
+    <item>
+      <title>Europe &amp; UK - AM4 available at Thomann &amp; G66</title>
+      <pubDate>Thu, 06 Aug 2026 15:55:04 +0000</pubDate>
+      <link>https://forum.fractalaudio.com/threads/europe-uk-am4-available-at-thomann-g66.221783/</link>
+      <guid isPermaLink="false">urn:xenforo:thread:221783</guid>
+      <author>invalid@example.com (G66.eu)</author>
+      <category domain="https://forum.fractalaudio.com/forums/news.59/"><![CDATA[News]]></category>
+      <dc:creator>G66.eu</dc:creator>
+      <content:encoded><![CDATA[<div class="bbWrapper">Fractal Audio&#039;s AM4 now also available from Thomann in <b>Europe &amp; UK</b>.<br />
+Get your AM4 here:<br />
+<img class="smilie smilie--emoji" alt="🔗" src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f517.png" title="Link    :link:" data-shortname=":link:" loading="lazy" width="72" height="72" /><a href="https://www.thomann.de/fractal_audio_am4_amp_modeller.htm" target="_blank" class="link link--external" rel="nofollow ugc noopener">Thomann AM4</a><br />
+<img class="smilie smilie--emoji" alt="🔗" src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f517.png" title="Link    :link:" data-shortname=":link:" loading="lazy" width="72" height="72" /><a href="https://www.g66.eu/am4" target="_blank" class="link link--external" rel="nofollow ugc noopener">G66.eu AM4</a><br />
+<br />
+We at G66 are very pleased to announce that the AM4 is now also available from Thomann in Europe and the United Kingdom.<br />
+Nothing changes for our G66 customers. We will continue to be your point of contact for advice, sales and personal support. Whether you purchased your AM4 from G66 or Thomann, it comes with a three-year warranty.<br />
+Customers who purchase their...<br />
+<br />
+<a href="https://forum.fractalaudio.com/threads/europe-uk-am4-available-at-thomann-g66.221783/" class="link link--internal">Read more</a></div>]]></content:encoded>
+      <slash:comments>8</slash:comments>
+    </item>
+    <item>
+      <title>Tim Pierce &amp; Justin Derrico | Fractal Audio Love Letter</title>
+      <pubDate>Wed, 29 Jul 2026 17:28:18 +0000</pubDate>
+      <link>https://forum.fractalaudio.com/threads/tim-pierce-justin-derrico-fractal-audio-love-letter.221895/</link>
+      <guid isPermaLink="false">urn:xenforo:thread:221895</guid>
+      <author>invalid@example.com (Admin M@)</author>
+      <category domain="https://forum.fractalaudio.com/forums/news.59/"><![CDATA[News]]></category>
+      <dc:creator>Admin M@</dc:creator>
+      <content:encoded><![CDATA[<div class="bbWrapper">I just found out about this video, which Tim described to me as a veritable love letter to Fractal Audio.<br />
+<br />
+Justin -&gt; Guitar -&gt; Axe-Fx<br />
+<br />
+<span data-s9e-mediaembed="youtube"><span><iframe allowfullscreen="" scrolling="no" style="background:url(https://i.ytimg.com/vi/Hh9PHZHBttQ/hqdefault.jpg) 50% 50% / cover" src="https://www.youtube.com/embed/Hh9PHZHBttQ"></iframe></span></span></div>]]></content:encoded>
+      <slash:comments>9</slash:comments>
+    </item>
+    <item>
+      <title>Matteo Mancuso’s FM3</title>
+      <pubDate>Fri, 24 Jul 2026 16:44:27 +0000</pubDate>
+      <link>https://forum.fractalaudio.com/threads/matteo-mancuso%E2%80%99s-fm3.213201/</link>
+      <guid isPermaLink="false">urn:xenforo:thread:213201</guid>
+      <author>invalid@example.com (Admin M@)</author>
+      <category domain="https://forum.fractalaudio.com/forums/news.59/"><![CDATA[News]]></category>
+      <dc:creator>Admin M@</dc:creator>
+      <content:encoded><![CDATA[<div class="bbWrapper"><span data-s9e-mediaembed="youtube"><span><iframe allowfullscreen="" scrolling="no" style="background:url(https://i.ytimg.com/vi/ZuKAdNcvIrk/hqdefault.jpg) 50% 50% / cover" src="https://www.youtube.com/embed/ZuKAdNcvIrk"></iframe></span></span></div>]]></content:encoded>
+      <slash:comments>22</slash:comments>
+    </item>
+    <item>
+      <title>[EDITED] fractalaudio.com is now back online</title>
+      <pubDate>Sun, 19 Jul 2026 15:42:48 +0000</pubDate>
+      <link>https://forum.fractalaudio.com/threads/edited-fractalaudio-com-is-now-back-online.221765/</link>
+      <guid isPermaLink="false">urn:xenforo:thread:221765</guid>
+      <author>invalid@example.com (Admin M@)</author>
+      <category domain="https://forum.fractalaudio.com/forums/news.59/"><![CDATA[News]]></category>
+      <dc:creator>Admin M@</dc:creator>
+      <content:encoded><![CDATA[<div class="bbWrapper">The web site at <a href="http://www.fractalaudio.com" target="_blank" class="link link--external" rel="noopener">www.fractalaudio.com</a> is now back online.<br />
+<br />
+<s>The web site at <a href="http://www.fractalaudio.com" target="_blank" class="link link--external" rel="noopener">www.fractalaudio.com</a> is down due to an issue at the host.<br />
+We&#039;re working with them to resolve this.<br />
+<br />
+Our store, support, and other services are not affected.</s></div>]]></content:encoded>
+      <slash:comments>0</slash:comments>
+    </item>
+    <item>
+      <title>STEF CARPENTER PRESETS &amp; IR!</title>
+      <pubDate>Thu, 16 Jul 2026 21:44:44 +0000</pubDate>
+      <link>https://forum.fractalaudio.com/threads/stef-carpenter-presets-ir.72877/</link>
+      <guid isPermaLink="false">urn:xenforo:thread:72877</guid>
+      <author>invalid@example.com (Admin M@)</author>
+      <category domain="https://forum.fractalaudio.com/forums/news.59/"><![CDATA[News]]></category>
+      <dc:creator>Admin M@</dc:creator>
+      <content:encoded><![CDATA[<div class="bbWrapper"><b>EDIT: 2021 - I know this is many years old, but since the web page for this release no longer exists, I copy pasted the following from an archive and confirmed that the link here works.</b><br />
+<br />
+We are very pleased to bring you this incredible collection of presets from Stef Carpenter of the Deftones!<br />
+Stef worked with Kevin Antreassian of Back Room Studios to produce the Koi No Yokan total package.<br />
+<br />
+<a href="http://fractalaudio.com/downloads/artist/stef-carpenter-deftones-preset-pack.zip" target="_blank" class="link link--external" rel="noopener">http://fractalaudio.com/downloads/artist/stef-carpenter-deftones-preset-pack.zip</a><br />
+<br />
+July...<br />
+<br />
+<a href="https://forum.fractalaudio.com/threads/stef-carpenter-presets-ir.72877/" class="link link--internal">Read more</a></div>]]></content:encoded>
+      <slash:comments>62</slash:comments>
+    </item>
+    <item>
+      <title>Gift of Tone #5: CHRIS TRAYNOR</title>
+      <pubDate>Wed, 08 Jul 2026 21:57:12 +0000</pubDate>
+      <link>https://forum.fractalaudio.com/threads/gift-of-tone-5-chris-traynor.189507/</link>
+      <guid isPermaLink="false">urn:xenforo:thread:189507</guid>
+      <author>invalid@example.com (Admin M@)</author>
+      <category domain="https://forum.fractalaudio.com/forums/news.59/"><![CDATA[News]]></category>
+      <dc:creator>Admin M@</dc:creator>
+      <content:encoded><![CDATA[<div class="bbWrapper"><div style="text-align: center"><a href="https://forum.fractalaudio.com/attachments/1670007150647-png.112109/"
+		target="_blank"><img src="https://forum.fractalaudio.com/data/attachments/100/100805-37693ad2e8444c76d03a4ea7acec49bb.jpg?hash=N2k60uhETH"
+		srcset=""
+		class="bbImage "
+		style=""
+		alt="1670007150647.png"
+		title="1670007150647.png"
+		width="194" height="100" loading="lazy" /></a><br />
+<br />
+<b><span style="font-size: 22px"><a href="https://www.fractalaudio.com/gift-of-tone/#05" target="_blank" class="link link--external" rel="noopener">https://www.fractalaudio.com/gift-of-tone/#05</a></span><br />
+<br />
+<span style="font-size: 26px">CHRIS TRAYNOR</span><br />
+<br />
+<span style="font-size: 22px"><a href="https://forum.fractalaudio.com/attachments/1670007117885-png.112108/"
+		target="_blank"><img src="https://forum.fractalaudio.com/data/attachments/100/100804-f8d9aaa9e01ee7b755d4ff3a4c94e77a.jpg?hash=-NmqqeAe57"
+		srcset=""
+		class="bbImage "
+		style=""
+		alt="1670007117885.png"
+		title="1670007117885.png"
+		width="100" height="100" loading="lazy" /></a></span></b>&#8203;</div></div>]]></content:encoded>
+      <slash:comments>45</slash:comments>
+    </item>
+    <item>
+      <title>Fractal Audio 2026 Summer Sale 🕶️</title>
+      <pubDate>Mon, 29 Jun 2026 16:43:28 +0000</pubDate>
+      <link>https://forum.fractalaudio.com/threads/fractal-audio-2026-summer-sale-%F0%9F%95%B6%EF%B8%8F.221399/</link>
+      <guid isPermaLink="false">urn:xenforo:thread:221399</guid>
+      <author>invalid@example.com (Admin M@)</author>
+      <category domain="https://forum.fractalaudio.com/forums/news.59/"><![CDATA[News]]></category>
+      <dc:creator>Admin M@</dc:creator>
+      <content:encoded><![CDATA[<div class="bbWrapper"><span style="font-size: 22px">The Fractal Audio Summer Sale is now on.</span><br />
+Save up to $100 on Hardware, and save 20% on all Plugins.<br />
+<br />
+<a href="https://shop.fractalaudio.com" target="_blank" class="link link--external" rel="noopener">https://shop.fractalaudio.com</a><br />
+<br />
+<span style="font-size: 9px">Hardware offers are for customers in the USA and Canada only. Special offers on Plugins are available worldwide. The sale is for a limited time and while supplies last.</span><br />
+<br />
+<a href="https://forum.fractalaudio.com/attachments/fractal-audio-summer-sale-2026-800-png.171450/"
+		target="_blank"><img src="https://forum.fractalaudio.com/data/attachments/160/160146-ad04843d06ff4f26e21759192e195343.jpg?hash=r7TgCHU4lO"
+		srcset=""
+		class="bbImage "
+		style=""
+		alt="Fractal-Audio-Summer-Sale-2026-800.png"
+		title="Fractal-Audio-Summer-Sale-2026-800.png"
+		width="100" height="134" loading="lazy" /></a></div>]]></content:encoded>
+      <slash:comments>0</slash:comments>
+    </item>
+  </channel>
+</rss>

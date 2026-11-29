@@ -1,0 +1,363 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:slash="http://purl.org/rss/1.0/modules/slash/">
+  <channel>
+    <language>en-US</language>
+    <title>Axe-Fx III Discussion</title>
+    <description>Axe-Fx III Discussion</description>
+    <pubDate>Wed, 09 Dec 2026 04:59:55 +0000</pubDate>
+    <lastBuildDate>Wed, 09 Dec 2026 04:59:55 +0000</lastBuildDate>
+    <generator>Fractal Audio Systems Forum</generator>
+    <link>https://forum.fractalaudio.com/forums/axe-fx-iii-discussion.100/</link>
+    <atom:link rel="self" type="application/rss+xml" href="https://forum.fractalaudio.com/forums/axe-fx-iii-discussion.100/index.rss"/>
+    <item>
+      <title>Axe-Fx III Firmware 34.00 Public Beta</title>
+      <pubDate>Wed, 09 Dec 2026 04:44:03 +0000</pubDate>
+      <link>https://forum.fractalaudio.com/threads/axe-fx-iii-firmware-34-00-public-beta.223991/</link>
+      <guid isPermaLink="false">urn:xenforo:thread:223991</guid>
+      <author>invalid@example.com (FractalAudio)</author>
+      <category domain="https://forum.fractalaudio.com/forums/axe-fx-iii-discussion.100/"><![CDATA[Axe-Fx III Discussion]]></category>
+      <dc:creator>FractalAudio</dc:creator>
+      <content:encoded><![CDATA[<div class="bbWrapper"><a href="https://www.fractalaudio.com/downloads/firmware-presets/axe-fx-3/34p0/axefxiii_dsp_rel_34p00_beta1.zip" target="_blank" class="link link--external" rel="noopener">https://www.fractalaudio.com/downlo...xe-fx-3/34p0/axefxiii_dsp_rel_34p00_beta1.zip</a><br />
+<br />
+Latest editor is here:<br />
+<a href="https://forum.fractalaudio.com/threads/axe-edit-1-15-07-to-support-fw-34-00-public-beta-1.224006/#post-2834740" class="link link--internal">https://forum.fractalaudio.com/thre...t-fw-34-00-public-beta-1.224006/#post-2834740</a><br />
+<br />
+<br />
+<b>Axe-Fx III Firmware Release Notes</b><br />
+<br />
+34.00<br />
+<br />
+<b>NOTE: This firmware requires installation of Dyna-Cabs version 1.11 (included in the .zip file). Refer to the Dyna-Cab Installation Guide for details. Although not necessary it is recommended...</b><br />
+<br />
+<a href="https://forum.fractalaudio.com/threads/axe-fx-iii-firmware-34-00-public-beta.223991/" class="link link--internal">Read more</a></div>]]></content:encoded>
+      <slash:comments>102</slash:comments>
+    </item>
+    <item>
+      <title>Green Day Dookie mod tone?</title>
+      <pubDate>Wed, 09 Dec 2026 01:40:19 +0000</pubDate>
+      <link>https://forum.fractalaudio.com/threads/green-day-dookie-mod-tone.208090/</link>
+      <guid isPermaLink="false">urn:xenforo:thread:208090</guid>
+      <author>invalid@example.com (Ledvedder)</author>
+      <category domain="https://forum.fractalaudio.com/forums/axe-fx-iii-discussion.100/"><![CDATA[Axe-Fx III Discussion]]></category>
+      <dc:creator>Ledvedder</dc:creator>
+      <content:encoded><![CDATA[<div class="bbWrapper">Apparently this is a very elusive subject. Has anyone been able to replicate the tone of the Dookie modded Marshall that&#039;s heard on Green Day&#039;s album? I&#039;ve also read it was used on SOME Rancid albums. Supposedly it is a modded 1959. I&#039;ve attached a schematic and a layout that I&#039;ve found, in case anyone can assist. <a href="https://forum.fractalaudio.com/attachments/1000011846-gif.145512/"
+		target="_blank"><img src="https://forum.fractalaudio.com/data/attachments/134/134208-2c3ddffd7826f5d0710d230d9496851b.jpg?hash=LD3f_Xgm9d"
+		srcset=""
+		class="bbImage "
+		style=""
+		alt="1000011846.gif"
+		title="1000011846.gif"
+		width="163" height="100" loading="lazy" /></a><a href="https://forum.fractalaudio.com/attachments/1000011847-jpg.145513/"
+		target="_blank"><img src="https://forum.fractalaudio.com/data/attachments/134/134209-56e73f7ea35ede6f05bfdb2fa534e28a.jpg?hash=Vuc_fqNe3m"
+		srcset=""
+		class="bbImage "
+		style=""
+		alt="1000011847.jpg"
+		title="1000011847.jpg"
+		width="166" height="100" loading="lazy" /></a></div>]]></content:encoded>
+      <slash:comments>53</slash:comments>
+    </item>
+    <item>
+      <title>How does everyone deal with option paralysis with modelers?</title>
+      <pubDate>Wed, 09 Dec 2026 00:42:12 +0000</pubDate>
+      <link>https://forum.fractalaudio.com/threads/how-does-everyone-deal-with-option-paralysis-with-modelers.223995/</link>
+      <guid isPermaLink="false">urn:xenforo:thread:223995</guid>
+      <author>invalid@example.com (haloll)</author>
+      <category domain="https://forum.fractalaudio.com/forums/axe-fx-iii-discussion.100/"><![CDATA[Axe-Fx III Discussion]]></category>
+      <dc:creator>haloll</dc:creator>
+      <content:encoded><![CDATA[<div class="bbWrapper">Recently I’ve found that the biggest issue I’m having withy fractal units is not anything anything to do with the sound/tone or UI/UX, but just from getting lost in the sauce with the wide array of options for each individual block. If you had a pedalboard for example, each drive pedal you want to get is a new item on the board. However, on my axe fx, am4 or vp4, I’ve got like 7 different variants of tubescreamers to choose from. And I’m finding myself spending time messing around with...<br />
+<br />
+<a href="https://forum.fractalaudio.com/threads/how-does-everyone-deal-with-option-paralysis-with-modelers.223995/" class="link link--internal">Read more</a></div>]]></content:encoded>
+      <slash:comments>37</slash:comments>
+    </item>
+    <item>
+      <title>More NAM Blocks?</title>
+      <pubDate>Tue, 08 Dec 2026 23:27:11 +0000</pubDate>
+      <link>https://forum.fractalaudio.com/threads/more-nam-blocks.224014/</link>
+      <guid isPermaLink="false">urn:xenforo:thread:224014</guid>
+      <author>invalid@example.com (RockmanCentral)</author>
+      <category domain="https://forum.fractalaudio.com/forums/axe-fx-iii-discussion.100/"><![CDATA[Axe-Fx III Discussion]]></category>
+      <dc:creator>RockmanCentral</dc:creator>
+      <content:encoded><![CDATA[<div class="bbWrapper">I am so thrilled that we have NAM in the AXE FX III!  NAM can capture more than just amps.... ie- preamps, compressors, drive pedals.  And I&#039;m sure this is probably something for later, but it would be great if we could add more than just the 2 NAM blocks if we chose to use Lite captures.</div>]]></content:encoded>
+      <slash:comments>0</slash:comments>
+    </item>
+    <item>
+      <title>Axe-Fx III Firmware 33.02 Release</title>
+      <pubDate>Tue, 08 Dec 2026 23:10:53 +0000</pubDate>
+      <link>https://forum.fractalaudio.com/threads/axe-fx-iii-firmware-33-02-release.223600/</link>
+      <guid isPermaLink="false">urn:xenforo:thread:223600</guid>
+      <author>invalid@example.com (FractalAudio)</author>
+      <category domain="https://forum.fractalaudio.com/forums/axe-fx-iii-discussion.100/"><![CDATA[Axe-Fx III Discussion]]></category>
+      <dc:creator>FractalAudio</dc:creator>
+      <content:encoded><![CDATA[<div class="bbWrapper"><a href="https://www.fractalaudio.com/downloads/firmware-presets/axe-fx-3/33p0/axefxiii_dsp_rel_33p02.zip" target="_blank" class="link link--external" rel="noopener">https://www.fractalaudio.com/downloads/firmware-presets/axe-fx-3/33p0/axefxiii_dsp_rel_33p02.zip</a><br />
+<br />
+<br />
+<b>Axe-Fx III Firmware Release Notes</b><br />
+<br />
+33.02<br />
+<br />
+Improved output transformer modeling in Amp block. New algorithm more accurately models hysteresis and Rayleigh region which reproduces “transformer grind” more accurately.<br />
+<br />
+Improved Vibe mode in Phaser block. The new algorithm more accurately models the lamp behavior and phase shifter stages resulting in a “dreamier” sound. There are...<br />
+<br />
+<a href="https://forum.fractalaudio.com/threads/axe-fx-iii-firmware-33-02-release.223600/" class="link link--internal">Read more</a></div>]]></content:encoded>
+      <slash:comments>206</slash:comments>
+    </item>
+    <item>
+      <title>NAM Calibration ?</title>
+      <pubDate>Tue, 08 Dec 2026 22:54:01 +0000</pubDate>
+      <link>https://forum.fractalaudio.com/threads/nam-calibration.224000/</link>
+      <guid isPermaLink="false">urn:xenforo:thread:224000</guid>
+      <author>invalid@example.com (R.D.)</author>
+      <category domain="https://forum.fractalaudio.com/forums/axe-fx-iii-discussion.100/"><![CDATA[Axe-Fx III Discussion]]></category>
+      <dc:creator>R.D.</dc:creator>
+      <content:encoded><![CDATA[<div class="bbWrapper">What&#039;s the difference between a NAM capture that&#039;s been calibrated vs. a non-calibrated capture ?<br />
+<br />
+And ..., if the capture is not calibrated, what adjustments might I need to make to get the best out of it ?<br />
+<br />
+THANKS !</div>]]></content:encoded>
+      <slash:comments>17</slash:comments>
+    </item>
+    <item>
+      <title>FreqOut sim (all units): How to do it with the synth block</title>
+      <pubDate>Tue, 08 Dec 2026 19:03:42 +0000</pubDate>
+      <link>https://forum.fractalaudio.com/threads/freqout-sim-all-units-how-to-do-it-with-the-synth-block.190919/</link>
+      <guid isPermaLink="false">urn:xenforo:thread:190919</guid>
+      <author>invalid@example.com (simeon)</author>
+      <category domain="https://forum.fractalaudio.com/forums/axe-fx-iii-discussion.100/"><![CDATA[Axe-Fx III Discussion]]></category>
+      <dc:creator>simeon</dc:creator>
+      <content:encoded><![CDATA[<div class="bbWrapper">i thought i&#039;d copy this here in a separate thread, so more people might see it and it&#039;s easy to link back to. it seems to be a pretty perennial topic of discussion<br />
+<br />
+it only uses one block, so it&#039;ll work on the FM3<br />
+<br />
+put a synth block into your preset before the amp block. i like to have it in parallel with the main line. set mix to 100% and bypass mode to &quot;mute fx in&quot; in case you want to bypass it<br />
+<br />
+you only need to use one voice, so set voice 1 to a triangle wave, set track to &quot;off&quot; and shift...<br />
+<br />
+<a href="https://forum.fractalaudio.com/threads/freqout-sim-all-units-how-to-do-it-with-the-synth-block.190919/" class="link link--internal">Read more</a></div>]]></content:encoded>
+      <slash:comments>230</slash:comments>
+    </item>
+    <item>
+      <title>USB Firmware V 1.20 Release</title>
+      <pubDate>Tue, 08 Dec 2026 18:44:17 +0000</pubDate>
+      <link>https://forum.fractalaudio.com/threads/usb-firmware-v-1-20-release.223981/</link>
+      <guid isPermaLink="false">urn:xenforo:thread:223981</guid>
+      <author>invalid@example.com (amandio)</author>
+      <category domain="https://forum.fractalaudio.com/forums/axe-fx-iii-discussion.100/"><![CDATA[Axe-Fx III Discussion]]></category>
+      <dc:creator>amandio</dc:creator>
+      <content:encoded><![CDATA[<div class="bbWrapper">Hi Everyone,<br />
+<br />
+New USB firmware for the AXE FX III, v1.20, is available. This version provides compatibility with the NAM Capture Utility in Axe-Edit III.<br />
+<br />
+You can download this release using the link below:<br />
+<a href="https://www.fractalaudio.com/downloads/firmware-presets/axe-fx-3/USB/axefxiii_usb_rel_1p20.zip" target="_blank" class="link link--external" rel="noopener">AXE FX III USB Firmware v1.20 Release Download</a><br />
+<br />
+<b>INSTALLATION INSTRUCTIONS</b><br />
+<br />
+Unlike DSP firmware, which changes sound and features, USB firmware changes the way your AXE FX III interacts with a computer. Version 1.20 provides compatibility with the NAM Capture Utility in...<br />
+<br />
+<a href="https://forum.fractalaudio.com/threads/usb-firmware-v-1-20-release.223981/" class="link link--internal">Read more</a></div>]]></content:encoded>
+      <slash:comments>4</slash:comments>
+    </item>
+    <item>
+      <title>How to record patch changes and Pedal info with dry guitar?</title>
+      <pubDate>Tue, 08 Dec 2026 18:40:13 +0000</pubDate>
+      <link>https://forum.fractalaudio.com/threads/how-to-record-patch-changes-and-pedal-info-with-dry-guitar.224005/</link>
+      <guid isPermaLink="false">urn:xenforo:thread:224005</guid>
+      <author>invalid@example.com (ozone67)</author>
+      <category domain="https://forum.fractalaudio.com/forums/axe-fx-iii-discussion.100/"><![CDATA[Axe-Fx III Discussion]]></category>
+      <dc:creator>ozone67</dc:creator>
+      <content:encoded><![CDATA[<div class="bbWrapper">Hi people<br />
+<br />
+I need to do some patch mixing against recorded band and want to record my patch changes and foot pedal (wah) info as I play. <br />
+<br />
+Has anyone got a helping hand they can offer?<br />
+<br />
+AFX3 with FC6 and Mission rocking pedal.<br />
+<br />
+Thanks!</div>]]></content:encoded>
+      <slash:comments>1</slash:comments>
+    </item>
+    <item>
+      <title>Firmware Sync Chart Axe-FX III / FM9 / FM3 / AM4 / VP4</title>
+      <pubDate>Tue, 08 Dec 2026 13:28:57 +0000</pubDate>
+      <link>https://forum.fractalaudio.com/threads/firmware-sync-chart-axe-fx-iii-fm9-fm3-am4-vp4.223709/</link>
+      <guid isPermaLink="false">urn:xenforo:thread:223709</guid>
+      <author>invalid@example.com (BobXX)</author>
+      <category domain="https://forum.fractalaudio.com/forums/axe-fx-iii-discussion.100/"><![CDATA[Axe-Fx III Discussion]]></category>
+      <dc:creator>BobXX</dc:creator>
+      <content:encoded><![CDATA[<div class="bbWrapper">This is mainly aimed at <b>amp modeling and sonic <i>parity </i>of main blocks </b>(Amp, Cabs, Dyna-Cabs, NAM etc.)<br />
+between AFX3 / FM9 / FM3 / AM4 / VP4.<br />
+<br />
+<div class="bbTable">
+<table style='width: 82%'><tr><td style='width: 19.8756%'><div style="text-align: center"><b><span style="font-size: 18px">Axe-Fx III</span></b>&#8203;</div></td><td style='width: 19.4146%'><div style="text-align: center"><b><span style="font-size: 18px">FM9</span></b>&#8203;</div></td><td style='width: 20.0092%'><div style="text-align: center"><b><span style="font-size: 18px">FM3</span></b>&#8203;</div></td><td style='width: 19.3916%'><div style="text-align: center"><b><span style="font-size: 18px">AM4</span></b>&#8203;</div></td><td style='width: 17.4613%'><div style="text-align: center"><b><span style="font-size: 18px">VP4</span></b>&#8203;</div></td></tr><tr><td style='width: 19.8756%'><div style="text-align: center"><a href="https://forum.fractalaudio.com/threads/axe-fx-iii-firmware-34-00-public-beta.223991/" class="link link--internal"><b><span style="color: rgb(184, 49, 47)">34.00 <i>(beta 1)</i></span></b></a><br />
+<span style="font-size: 12px">(Dynacabs 1.11 included)</span>&#8203;</div></td><td></td><td></td><td></td><td></td></tr><tr><td></td><td></td><td></td><td></td><td></td></tr></table>
+...</div><br />
+<a href="https://forum.fractalaudio.com/threads/firmware-sync-chart-axe-fx-iii-fm9-fm3-am4-vp4.223709/" class="link link--internal">Read more</a></div>]]></content:encoded>
+      <slash:comments>11</slash:comments>
+    </item>
+    <item>
+      <title>Great NAM captures</title>
+      <pubDate>Tue, 08 Dec 2026 04:00:13 +0000</pubDate>
+      <link>https://forum.fractalaudio.com/threads/great-nam-captures.223006/</link>
+      <guid isPermaLink="false">urn:xenforo:thread:223006</guid>
+      <author>invalid@example.com (vin156)</author>
+      <category domain="https://forum.fractalaudio.com/forums/axe-fx-iii-discussion.100/"><![CDATA[Axe-Fx III Discussion]]></category>
+      <dc:creator>vin156</dc:creator>
+      <content:encoded><![CDATA[<div class="bbWrapper">I haven&#039;t yet delved into the depths of NAM. Read of some great Pitbull captures. Right now I&#039;m SS amp &amp; cab but also have studio monitor setup. Anyone care to share some of the best?</div>]]></content:encoded>
+      <slash:comments>285</slash:comments>
+    </item>
+    <item>
+      <title>Arion Stereo Chorus Fractal Version - Tutorial and Free Block</title>
+      <pubDate>Tue, 08 Dec 2026 03:06:24 +0000</pubDate>
+      <link>https://forum.fractalaudio.com/threads/arion-stereo-chorus-fractal-version-tutorial-and-free-block.194028/</link>
+      <guid isPermaLink="false">urn:xenforo:thread:194028</guid>
+      <author>invalid@example.com (Marco Fanton)</author>
+      <category domain="https://forum.fractalaudio.com/forums/axe-fx-iii-discussion.100/"><![CDATA[Axe-Fx III Discussion]]></category>
+      <dc:creator>Marco Fanton</dc:creator>
+      <content:encoded><![CDATA[<div class="bbWrapper">the Arion Stereo Chorus is one of my favorite<br />
+Here my version with <a href="https://www.facebook.com/groups/410267525835379/user/100064957831131/?__cft__[0]=AZUl75Y5JhlqGqB3NPgDj4KjzX0LWrBE1UT394q-kls6nBrzJz3vdroua1vS7CyRXEpZjNEGuf-5EVrGZ8bOXx5Yuh6qZHR92_UVkQqB62BZeyMU2y_aM2UR0ilg8dtM4q22E-4uhpA46rj-FN9Vd99Lx69ZhjwnIyKOnAH6Y_ZIPh6NzfpKb2kTVxUJ8YUr-1o&amp;[B]tn[/B]=-]K-R" target="_blank" class="link link--external" rel="nofollow ugc noopener">Fractal Audio</a><br />
+The Block is free available on...<br />
+<br />
+<a href="https://forum.fractalaudio.com/threads/arion-stereo-chorus-fractal-version-tutorial-and-free-block.194028/" class="link link--internal">Read more</a></div>]]></content:encoded>
+      <slash:comments>18</slash:comments>
+    </item>
+    <item>
+      <title>Best footswitchable way to turn guitar input down</title>
+      <pubDate>Mon, 07 Dec 2026 22:59:39 +0000</pubDate>
+      <link>https://forum.fractalaudio.com/threads/best-footswitchable-way-to-turn-guitar-input-down.223970/</link>
+      <guid isPermaLink="false">urn:xenforo:thread:223970</guid>
+      <author>invalid@example.com (Dave Merrill)</author>
+      <category domain="https://forum.fractalaudio.com/forums/axe-fx-iii-discussion.100/"><![CDATA[Axe-Fx III Discussion]]></category>
+      <dc:creator>Dave Merrill</dc:creator>
+      <content:encoded><![CDATA[<div class="bbWrapper">I&#039;m considering making some presets where instead of one or two amps with scenes at different gain levels, i have 8 different amps, at relatively high gain, and get eob and &quot;clean&quot; tones with a footswitch that effectively turns my guitar down. Want it to be soundwise similar to turning down volume on my guitar, but as a predictable and footswitchable thing.<br />
+<br />
+What do folks think is the best way to accomplish that? Some possibilities...<br />
+<ul>
+<li data-xf-list-type="ul">Turn an eq or volume block before the amp and any...</li>
+</ul><br />
+<a href="https://forum.fractalaudio.com/threads/best-footswitchable-way-to-turn-guitar-input-down.223970/" class="link link--internal">Read more</a></div>]]></content:encoded>
+      <slash:comments>27</slash:comments>
+    </item>
+    <item>
+      <title>Parametric captures vs. Fractal native modeling</title>
+      <pubDate>Mon, 07 Dec 2026 12:33:20 +0000</pubDate>
+      <link>https://forum.fractalaudio.com/threads/parametric-captures-vs-fractal-native-modeling.223932/</link>
+      <guid isPermaLink="false">urn:xenforo:thread:223932</guid>
+      <author>invalid@example.com (fleo1972)</author>
+      <category domain="https://forum.fractalaudio.com/forums/axe-fx-iii-discussion.100/"><![CDATA[Axe-Fx III Discussion]]></category>
+      <dc:creator>fleo1972</dc:creator>
+      <content:encoded><![CDATA[<div class="bbWrapper">Hello all!  let me start by saying I love my Axe FX 3 and I&#039;ve really bough it as a rack based fx processor for use with external pre amps like Soldano x88IR, tone king royalist, IR-X....etc.  the I/O is perfect and allows me to have all of these hooked up in their own loops and have pre/post fx and drives....etc.  <br />
+<br />
+Having said that, I am starting to use more built in amp models and of course I&#039;ve experienced the ToneX board with parametric captures and starting thinking about whether we...<br />
+<br />
+<a href="https://forum.fractalaudio.com/threads/parametric-captures-vs-fractal-native-modeling.223932/" class="link link--internal">Read more</a></div>]]></content:encoded>
+      <slash:comments>25</slash:comments>
+    </item>
+    <item>
+      <title>Noise Gate within Input Block</title>
+      <pubDate>Mon, 07 Dec 2026 08:16:54 +0000</pubDate>
+      <link>https://forum.fractalaudio.com/threads/noise-gate-within-input-block.223936/</link>
+      <guid isPermaLink="false">urn:xenforo:thread:223936</guid>
+      <author>invalid@example.com (4406cuda)</author>
+      <category domain="https://forum.fractalaudio.com/forums/axe-fx-iii-discussion.100/"><![CDATA[Axe-Fx III Discussion]]></category>
+      <dc:creator>4406cuda</dc:creator>
+      <content:encoded><![CDATA[<div class="bbWrapper">Do you use it or turn it off? What settings? Do you feel it affects the feel or attack of the guitar? How much gain/dirt are you using in your patch?<br />
+<br />
+I play mostly hard rock Brit 800 and EOB AC30.</div>]]></content:encoded>
+      <slash:comments>8</slash:comments>
+    </item>
+    <item>
+      <title>I Love My AXE</title>
+      <pubDate>Mon, 07 Dec 2026 03:37:20 +0000</pubDate>
+      <link>https://forum.fractalaudio.com/threads/i-love-my-axe.223975/</link>
+      <guid isPermaLink="false">urn:xenforo:thread:223975</guid>
+      <author>invalid@example.com (crossroadsnyc)</author>
+      <category domain="https://forum.fractalaudio.com/forums/axe-fx-iii-discussion.100/"><![CDATA[Axe-Fx III Discussion]]></category>
+      <dc:creator>crossroadsnyc</dc:creator>
+      <content:encoded><![CDATA[<div class="bbWrapper">Dude, I&#039;m having so much fun! <br />
+<br />
+Last night, I had an old Montrose Bad Motor Scooter video show up on YouTube, and was like &quot;ok, let&#039;s see if we can dial it in&quot;. I&#039;ve always loved that song, but it never really sounded right through the Marshall ... I mean, it&#039;d sound good, but not like what I&#039;d hear recorded. Finally settled on the Fender 5F8, cranked up the volume, twisted the knobs to knock off some bass and increase the treble / presence, and I&#039;m instantly within a couple percentage...<br />
+<br />
+<a href="https://forum.fractalaudio.com/threads/i-love-my-axe.223975/" class="link link--internal">Read more</a></div>]]></content:encoded>
+      <slash:comments>1</slash:comments>
+    </item>
+    <item>
+      <title>Axe-Fx III Mark II not detected over USB, but my original Axe-Fx III works on the same Macs and cables</title>
+      <pubDate>Sun, 06 Dec 2026 13:06:19 +0000</pubDate>
+      <link>https://forum.fractalaudio.com/threads/axe-fx-iii-mark-ii-not-detected-over-usb-but-my-original-axe-fx-iii-works-on-the-same-macs-and-cables.223922/</link>
+      <guid isPermaLink="false">urn:xenforo:thread:223922</guid>
+      <author>invalid@example.com (psychomanteum7)</author>
+      <category domain="https://forum.fractalaudio.com/forums/axe-fx-iii-discussion.100/"><![CDATA[Axe-Fx III Discussion]]></category>
+      <dc:creator>psychomanteum7</dc:creator>
+      <content:encoded><![CDATA[<div class="bbWrapper">Trying for a solution here, first.<br />
+<br />
+I own an original Axe-Fx III and a Mark II. The original works fine on two different Macs with the same USB cables. The Mark II isn&#039;t detected over USB on either Mac.<br />
+<br />
+Setup<br />
+<br />
+macOS 27, Apple silicon MacBook Pro<br />
+Mark II: USB firmware 1.14, DSP firmware [xx.xx]<br />
+Axe-Edit III 1.15.04<br />
+<br />
+Symptoms<br />
+<br />
+Axe-Edit shows Disconnected, and Fractal-Bot says &quot;check ports.&quot;<br />
+The Mark II doesn&#039;t appear in Audio MIDI Setup&#039;s MIDI Studio, even in a new configuration.<br />
+<br />
+Tried so...<br />
+<br />
+<a href="https://forum.fractalaudio.com/threads/axe-fx-iii-mark-ii-not-detected-over-usb-but-my-original-axe-fx-iii-works-on-the-same-macs-and-cables.223922/" class="link link--internal">Read more</a></div>]]></content:encoded>
+      <slash:comments>3</slash:comments>
+    </item>
+    <item>
+      <title>Is there a way to automatically bypass the cab sim when auditioning ‘amp + cab’ captures?</title>
+      <pubDate>Sun, 06 Dec 2026 10:50:18 +0000</pubDate>
+      <link>https://forum.fractalaudio.com/threads/is-there-a-way-to-automatically-bypass-the-cab-sim-when-auditioning-%E2%80%98amp-cab%E2%80%99-captures.223946/</link>
+      <guid isPermaLink="false">urn:xenforo:thread:223946</guid>
+      <author>invalid@example.com (kplooksafterme)</author>
+      <category domain="https://forum.fractalaudio.com/forums/axe-fx-iii-discussion.100/"><![CDATA[Axe-Fx III Discussion]]></category>
+      <dc:creator>kplooksafterme</dc:creator>
+      <content:encoded><![CDATA[<div class="bbWrapper">If not, is this something that could be implemented further down the line?</div>]]></content:encoded>
+      <slash:comments>12</slash:comments>
+    </item>
+    <item>
+      <title>Logic playback much quieter than live monitoring when using the Axe-Fx III as an interface</title>
+      <pubDate>Sun, 06 Dec 2026 01:30:57 +0000</pubDate>
+      <link>https://forum.fractalaudio.com/threads/logic-playback-much-quieter-than-live-monitoring-when-using-the-axe-fx-iii-as-an-interface.223385/</link>
+      <guid isPermaLink="false">urn:xenforo:thread:223385</guid>
+      <author>invalid@example.com (barnyard619)</author>
+      <category domain="https://forum.fractalaudio.com/forums/axe-fx-iii-discussion.100/"><![CDATA[Axe-Fx III Discussion]]></category>
+      <dc:creator>barnyard619</dc:creator>
+      <content:encoded><![CDATA[<div class="bbWrapper">Hi all, I’m using my Axe-Fx III as my audio interface with Logic Pro and have a level mismatch I can’t track down.<br />
+<br />
+<b>Setup</b><br />
+<ul>
+<li data-xf-list-type="ul">Axe-Fx III, Mk II], firmware 33.0</li>
+<li data-xf-list-type="ul">Logic Pro 12.4 on macOS Golden Gate 27.0, Mac M4 Pro</li>
+<li data-xf-list-type="ul">Axe-Fx III is both the input and output device in Logic, at 48 kHz</li>
+<li data-xf-list-type="ul">Studio monitors connected to Out 1</li>
+</ul><b>The problem</b><br />
+While recording, my guitar comes into Logic peaking around -29 dBFS but sounds quite loud in my monitors. On playback the same take is...<br />
+<br />
+<a href="https://forum.fractalaudio.com/threads/logic-playback-much-quieter-than-live-monitoring-when-using-the-axe-fx-iii-as-an-interface.223385/" class="link link--internal">Read more</a></div>]]></content:encoded>
+      <slash:comments>6</slash:comments>
+    </item>
+    <item>
+      <title>Tonestack Type</title>
+      <pubDate>Sun, 06 Dec 2026 00:08:41 +0000</pubDate>
+      <link>https://forum.fractalaudio.com/threads/tonestack-type.223933/</link>
+      <guid isPermaLink="false">urn:xenforo:thread:223933</guid>
+      <author>invalid@example.com (Anto)</author>
+      <category domain="https://forum.fractalaudio.com/forums/axe-fx-iii-discussion.100/"><![CDATA[Axe-Fx III Discussion]]></category>
+      <dc:creator>Anto</dc:creator>
+      <content:encoded><![CDATA[<div class="bbWrapper">Hi...<br />
+<br />
+I&#039;m a long time Fractal audio user, I&#039;m everyday on the forum, I read all posts because I&#039;ve got the AxeFX3, FM9 and FM3 but I rarely post myself... I would like to know a thing : I use exclusively the Shiver Clean and the BE100 V1 for my tones, Live and in studio,  with YA IR, and yesterday, I&#039;ve try the Tonestack Type.<br />
+All amps have the default one, but for example, when switch from Default to the Friedman one with the BE100, the sound of the amp model change... I like both and only...<br />
+<br />
+<a href="https://forum.fractalaudio.com/threads/tonestack-type.223933/" class="link link--internal">Read more</a></div>]]></content:encoded>
+      <slash:comments>10</slash:comments>
+    </item>
+  </channel>
+</rss>

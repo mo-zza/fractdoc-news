@@ -1,0 +1,74 @@
+name: news
+
+on:
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+
+# 수집 → 커밋 → Pages 배포를 한 번에 하나만 돌린다 (state 파일 충돌 방지)
+concurrency:
+  group: news
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      # state/ 가 없으면(첫 실행) 전부 새로 수집한다. 의존성 설치 없음
+      - name: Collect
+        run: node src/cli.ts
+
+      - name: Commit and push changes
+        id: commit
+        run: |
+          git add -A state public
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "public=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if git diff --cached --quiet -- public; then
+            echo "public=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "public=true" >> "$GITHUB_OUTPUT"
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: feed $(date -u +'%Y-%m-%dT%H:%MZ')"
+          git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      # 피드가 바뀌었거나 수동 실행이면 배포한다 (첫 배포·재배포용)
+      - name: Deploy condition
+        id: should
+        run: |
+          if [ "${{ steps.commit.outputs.public }}" = "true" ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "deploy=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "deploy=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/upload-pages-artifact@v5
+        if: steps.should.outputs.deploy == 'true'
+        with:
+          path: public
+          include-hidden-files: true # .nojekyll
+
+      - uses: actions/deploy-pages@v5
+        id: deploy
+        if: steps.should.outputs.deploy == 'true'

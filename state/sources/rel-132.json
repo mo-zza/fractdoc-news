@@ -1,0 +1,75 @@
+{
+  "rows": [
+    {
+      "source": "forum",
+      "id": "forum:215685",
+      "title": "FM3-Edit 1.07.12",
+      "url": "https://forum.fractalaudio.com/threads/fm3-edit-1-07-12.215685/",
+      "author": "Michael Pickens",
+      "forum": {
+        "id": 132,
+        "name": "FM3-Edit"
+      },
+      "publishedAt": "2026-08-27T19:20:39.000Z",
+      "lastReplyAt": "2026-08-27T19:20:39.000Z",
+      "replies": 22,
+      "kind": "release",
+      "product": "FM3-Edit",
+      "channel": "stable"
+    },
+    {
+      "source": "forum",
+      "id": "forum:222312",
+      "title": "FM3-Edit 1.07.17",
+      "url": "https://forum.fractalaudio.com/threads/fm3-edit-1-07-17.222312/",
+      "author": "Michael Pickens",
+      "forum": {
+        "id": 132,
+        "name": "FM3-Edit"
+      },
+      "publishedAt": "2026-08-25T10:56:58.000Z",
+      "lastReplyAt": "2026-08-25T10:56:58.000Z",
+      "replies": 0,
+      "kind": "release",
+      "downloadUrl": "https://www.fractalaudio.com/downloads/FM3-Edit/FM3-Edit-Mac-v1p07p17.dmg",
+      "product": "FM3-Edit",
+      "channel": "stable"
+    },
+    {
+      "source": "forum",
+      "id": "forum:218392",
+      "title": "FM3-Edit 1.07.15",
+      "url": "https://forum.fractalaudio.com/threads/fm3-edit-1-07-15.218392/",
+      "author": "Michael Pickens",
+      "forum": {
+        "id": 132,
+        "name": "FM3-Edit"
+      },
+      "publishedAt": "2026-08-05T12:54:43.000Z",
+      "lastReplyAt": "2026-08-05T12:54:43.000Z",
+      "replies": 8,
+      "kind": "release",
+      "product": "FM3-Edit",
+      "channel": "stable"
+    },
+    {
+      "source": "forum",
+      "id": "forum:221555",
+      "title": "FM3-Edit 1.07.16",
+      "url": "https://forum.fractalaudio.com/threads/fm3-edit-1-07-16.221555/",
+      "author": "Admin M@",
+      "forum": {
+        "id": 132,
+        "name": "FM3-Edit"
+      },
+      "publishedAt": "2026-07-19T14:17:11.000Z",
+      "lastReplyAt": "2026-07-19T14:17:11.000Z",
+      "replies": 6,
+      "kind": "release",
+      "product": "FM3-Edit",
+      "channel": "stable"
+    }
+  ],
+  "raw": 20,
+  "okAt": "2026-12-09T06:02:29.318Z"
+}

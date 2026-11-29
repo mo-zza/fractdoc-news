@@ -1,0 +1,371 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:slash="http://purl.org/rss/1.0/modules/slash/">
+  <channel>
+    <language>en-US</language>
+    <title>Fractal-Bot</title>
+    <description>Discussions and help for Fractal-Bot, the MIDI Utility.</description>
+    <pubDate>Wed, 09 Dec 2026 05:00:00 +0000</pubDate>
+    <lastBuildDate>Wed, 09 Dec 2026 05:00:00 +0000</lastBuildDate>
+    <generator>Fractal Audio Systems Forum</generator>
+    <link>https://forum.fractalaudio.com/forums/fractal-bot.76/</link>
+    <atom:link rel="self" type="application/rss+xml" href="https://forum.fractalaudio.com/forums/fractal-bot.76/index.rss"/>
+    <item>
+      <title>No FC-12 option?</title>
+      <pubDate>Sun, 08 Nov 2026 15:45:01 +0000</pubDate>
+      <link>https://forum.fractalaudio.com/threads/no-fc-12-option.223314/</link>
+      <guid isPermaLink="false">urn:xenforo:thread:223314</guid>
+      <author>invalid@example.com (Luke)</author>
+      <category domain="https://forum.fractalaudio.com/forums/fractal-bot.76/"><![CDATA[Fractal-Bot]]></category>
+      <dc:creator>Luke</dc:creator>
+      <content:encoded><![CDATA[<div class="bbWrapper">How do you back up your FC12?</div>]]></content:encoded>
+      <slash:comments>11</slash:comments>
+    </item>
+    <item>
+      <title>Fractal-Bot 3.01.00</title>
+      <pubDate>Thu, 05 Nov 2026 10:53:58 +0000</pubDate>
+      <link>https://forum.fractalaudio.com/threads/fractal-bot-3-01-00.223325/</link>
+      <guid isPermaLink="false">urn:xenforo:thread:223325</guid>
+      <author>invalid@example.com (Michael Pickens)</author>
+      <category domain="https://forum.fractalaudio.com/forums/fractal-bot.76/"><![CDATA[Fractal-Bot]]></category>
+      <dc:creator>Michael Pickens</dc:creator>
+      <content:encoded><![CDATA[<div class="bbWrapper">Fractal-Bot 3.01.00 is now available on the website and auto-update.<br />
+<br />
+<a href="http://www.fractalaudio.com/fractal-bot.php" target="_blank" class="link link--external" rel="noopener">http://www.fractalaudio.com/fractal-bot.php</a><br />
+<br />
+<span style="font-size: 18px"><b>Release Notes</b></span><br />
+<b>Version 3.01.00 — October 30, 2026</b><br />
+Fractal-Bot has a new dark-mode look, with clearer step-by-step layouts, and backups. Firmware updates and confirmations now open inside the main window instead of separate pop-up windows.<br />
+<br />
+Added support for NAM backup and restore for Axe-Fx III firmware 33.00.</div>]]></content:encoded>
+      <slash:comments>18</slash:comments>
+    </item>
+    <item>
+      <title>Fractal-Bot 3.00.05</title>
+      <pubDate>Sun, 19 Jul 2026 14:44:59 +0000</pubDate>
+      <link>https://forum.fractalaudio.com/threads/fractal-bot-3-00-05.165359/</link>
+      <guid isPermaLink="false">urn:xenforo:thread:165359</guid>
+      <author>invalid@example.com (Michael Pickens)</author>
+      <category domain="https://forum.fractalaudio.com/forums/fractal-bot.76/"><![CDATA[Fractal-Bot]]></category>
+      <dc:creator>Michael Pickens</dc:creator>
+      <content:encoded><![CDATA[<div class="bbWrapper">Fractal-Bot 3.00.05 is now available on the website and auto-update.<br />
+<br />
+<a href="http://www.fractalaudio.com/fractal-bot.php" target="_blank" class="link link--external" rel="noopener">http://www.fractalaudio.com/fractal-bot.php</a> <br />
+<br />
+================================================<br />
+09/10/2020 - Fractal-Bot 3.0.5 Release Notes:<br />
+================================================<br />
+<br />
+Modified &quot;Transmit Cab Bank File&quot; and &quot;Transmit Bank File&quot; dialog boxes to show the destination dropdown when there is more than one possible destination.<br />
+<br />
+Support for Axe-Fx III Mark II.<br />
+<br />
+Added &quot;Hide Legacy Devices&quot; checkbox...<br />
+<br />
+<a href="https://forum.fractalaudio.com/threads/fractal-bot-3-00-05.165359/" class="link link--internal">Read more</a></div>]]></content:encoded>
+      <slash:comments>12</slash:comments>
+    </item>
+    <item>
+      <title>failed to backup a single preset</title>
+      <pubDate>Tue, 19 May 2026 12:14:01 +0000</pubDate>
+      <link>https://forum.fractalaudio.com/threads/failed-to-backup-a-single-preset.220708/</link>
+      <guid isPermaLink="false">urn:xenforo:thread:220708</guid>
+      <author>invalid@example.com (Sauro_on_guitar)</author>
+      <category domain="https://forum.fractalaudio.com/forums/fractal-bot.76/"><![CDATA[Fractal-Bot]]></category>
+      <dc:creator>Sauro_on_guitar</dc:creator>
+      <content:encoded><![CDATA[<div class="bbWrapper">I’ve only tried this with the FM9 (I also have an Axe-Fx III, but I haven’t had a chance to test it with that yet), and I wasn’t able to back up a single preset.<br />
+<br />
+<br />
+After selecting the device, FM9, and the folder where I want to save the backup, I click <b>Begin</b>. From there, I choose to save a single preset, number 445, but I get a file called <b>“FM9 - EMPTY”</b>, 25 KB in size, which is simply <b>empty</b>. The actual preset, however, is definitely full of stuff, hehe.<br />
+<br />
+<br />
+Am I doing...<br />
+<br />
+<a href="https://forum.fractalaudio.com/threads/failed-to-backup-a-single-preset.220708/" class="link link--internal">Read more</a></div>]]></content:encoded>
+      <slash:comments>5</slash:comments>
+    </item>
+    <item>
+      <title>Wish: Type In the Preset Slot You Want to Receive</title>
+      <pubDate>Wed, 18 Mar 2026 03:15:42 +0000</pubDate>
+      <link>https://forum.fractalaudio.com/threads/wish-type-in-the-preset-slot-you-want-to-receive.219693/</link>
+      <guid isPermaLink="false">urn:xenforo:thread:219693</guid>
+      <author>invalid@example.com (12StringStrat)</author>
+      <category domain="https://forum.fractalaudio.com/forums/fractal-bot.76/"><![CDATA[Fractal-Bot]]></category>
+      <dc:creator>12StringStrat</dc:creator>
+      <content:encoded><![CDATA[<div class="bbWrapper">It would be great when receiving an individual preset, that you can type it in (in the image below, I want to type &quot;Y2&quot;) so that I don&#039;t hold the plus button for a long time to scroll through all preset slots.<br />
+<br />
+<a href="https://forum.fractalaudio.com/attachments/screen-shot-2026-03-17-at-11-12-48-pm-png.167978/"
+		target="_blank"><img src="https://forum.fractalaudio.com/data/attachments/156/156674-89d6c4b39f858c7db3ba0fa726f26250.jpg?hash=ixCpLzTRjh"
+		srcset=""
+		class="bbImage "
+		style=""
+		alt="Screen Shot 2026-03-17 at 11.12.48 PM.png"
+		title="Screen Shot 2026-03-17 at 11.12.48 PM.png"
+		width="154" height="100" loading="lazy" /></a></div>]]></content:encoded>
+      <slash:comments>0</slash:comments>
+    </item>
+    <item>
+      <title>Problems when updating firmware in Emergency Utility menu</title>
+      <pubDate>Mon, 26 Jan 2026 04:12:18 +0000</pubDate>
+      <link>https://forum.fractalaudio.com/threads/problems-when-updating-firmware-in-emergency-utility-menu.210888/</link>
+      <guid isPermaLink="false">urn:xenforo:thread:210888</guid>
+      <author>invalid@example.com (MrTee)</author>
+      <category domain="https://forum.fractalaudio.com/forums/fractal-bot.76/"><![CDATA[Fractal-Bot]]></category>
+      <dc:creator>MrTee</dc:creator>
+      <content:encoded><![CDATA[<div class="bbWrapper">Hi all, <br />
+<br />
+I have had an issue with my FM3 where it will no longer boot up (switches on and stays on the FM3 Turbo screen but no progress bar). I&#039;ve tried the recovery methods from the manual and tech support but none of them have worked (Home and power on, Edit and power on, both home &amp; edit and power on).<br />
+<br />
+I have entered the emergency utility menu (checked the DDR memory and all passed) and opened Fractal Bot as a suggested last resort. The loading screen I <i>am</i> able to get when trying...<br />
+<br />
+<a href="https://forum.fractalaudio.com/threads/problems-when-updating-firmware-in-emergency-utility-menu.210888/" class="link link--internal">Read more</a></div>]]></content:encoded>
+      <slash:comments>6</slash:comments>
+    </item>
+    <item>
+      <title>Fractal-Bot 3.00.24</title>
+      <pubDate>Sat, 29 Nov 2025 01:53:32 +0000</pubDate>
+      <link>https://forum.fractalaudio.com/threads/fractal-bot-3-00-24.216965/</link>
+      <guid isPermaLink="false">urn:xenforo:thread:216965</guid>
+      <author>invalid@example.com (Michael Pickens)</author>
+      <category domain="https://forum.fractalaudio.com/forums/fractal-bot.76/"><![CDATA[Fractal-Bot]]></category>
+      <dc:creator>Michael Pickens</dc:creator>
+      <content:encoded><![CDATA[<div class="bbWrapper">Fractal-Bot 3.00.24 is now available on the website and auto-update.<br />
+<br />
+<a href="http://www.fractalaudio.com/fractal-bot.php" target="_blank" class="link link--external" rel="noopener">http://www.fractalaudio.com/fractal-bot.php</a><br />
+<br />
+================================================<br />
+11/24/2025 - Fractal-Bot 3.0.24 Release Notes:<br />
+================================================<br />
+<br />
+Support for FM3 firmware 12.00.<br />
+<br />
+Added support for AM4.</div>]]></content:encoded>
+      <slash:comments>10</slash:comments>
+    </item>
+    <item>
+      <title>RESOLVED Issue Installing Fractal Bot 3.00.17 Win7 64 - "Entry Point Not Found in USER32.dll"</title>
+      <pubDate>Tue, 30 Sep 2025 05:01:27 +0000</pubDate>
+      <link>https://forum.fractalaudio.com/threads/resolved-issue-installing-fractal-bot-3-00-17-win7-64-entry-point-not-found-in-user32-dll.196531/</link>
+      <guid isPermaLink="false">urn:xenforo:thread:196531</guid>
+      <author>invalid@example.com (Goonie)</author>
+      <category domain="https://forum.fractalaudio.com/forums/fractal-bot.76/"><![CDATA[Fractal-Bot]]></category>
+      <dc:creator>Goonie</dc:creator>
+      <content:encoded><![CDATA[<div class="bbWrapper">EDIT:  This morning I ran Fractal-Bot from the &quot;Tools&quot; menu in FM9 Edit and it worked like a champ.<br />
+<br />
+I attempted to install the latest Fractal Bot from the FAS site (3.00.17) 64bit.  After install and attempting to run it, I received this error.<br />
+I am pretty tech savvy.... restarted PC.... tried uninstalling first then reinstalling, etc.<br />
+I read up on it a little and gathered that maybe Windows 7 doesn&#039;t have that specific entry point within the USER32.dll<br />
+I assume some of you are running Win7...<br />
+<br />
+<a href="https://forum.fractalaudio.com/threads/resolved-issue-installing-fractal-bot-3-00-17-win7-64-entry-point-not-found-in-user32-dll.196531/" class="link link--internal">Read more</a></div>]]></content:encoded>
+      <slash:comments>8</slash:comments>
+    </item>
+    <item>
+      <title>Axe FX II users on Linux - use Fractal-Bot v3p00p03</title>
+      <pubDate>Fri, 03 Jan 2025 08:58:41 +0000</pubDate>
+      <link>https://forum.fractalaudio.com/threads/axe-fx-ii-users-on-linux-use-fractal-bot-v3p00p03.203669/</link>
+      <guid isPermaLink="false">urn:xenforo:thread:203669</guid>
+      <author>invalid@example.com (M0JXD)</author>
+      <category domain="https://forum.fractalaudio.com/forums/fractal-bot.76/"><![CDATA[Fractal-Bot]]></category>
+      <dc:creator>M0JXD</dc:creator>
+      <content:encoded><![CDATA[<div class="bbWrapper">Hi all,<br />
+<br />
+I just got an Axe FX II MkII (loving it!) and have been setting it up for use on Linux.<br />
+<br />
+The latest versions of Wine seem to have a midi bug that affects the Axe FX II. To run Axe-Edit you need Wine 6.<br />
+The best seems to be lutris-6.21-6 which is what I&#039;ve set up in Bottles for both Axe-Edit and Fractal-Bot. I&#039;ve also had to disable DXVK and VKD3D.<br />
+<br />
+The latest Fractal-Bot does not like Wine 6 (it will not even run) and using it with later Wine has bugs, it gets stuck in a loop...<br />
+<br />
+<a href="https://forum.fractalaudio.com/threads/axe-fx-ii-users-on-linux-use-fractal-bot-v3p00p03.203669/" class="link link--internal">Read more</a></div>]]></content:encoded>
+      <slash:comments>6</slash:comments>
+    </item>
+    <item>
+      <title>Fractal-Bot 3.00.21</title>
+      <pubDate>Tue, 03 Dec 2024 00:23:21 +0000</pubDate>
+      <link>https://forum.fractalaudio.com/threads/fractal-bot-3-00-21.209912/</link>
+      <guid isPermaLink="false">urn:xenforo:thread:209912</guid>
+      <author>invalid@example.com (Michael Pickens)</author>
+      <category domain="https://forum.fractalaudio.com/forums/fractal-bot.76/"><![CDATA[Fractal-Bot]]></category>
+      <dc:creator>Michael Pickens</dc:creator>
+      <content:encoded><![CDATA[<div class="bbWrapper">Fractal-Bot 3.00.21 is now available on the website and auto-update.<br />
+<br />
+<a href="http://www.fractalaudio.com/fractal-bot.php" target="_blank" class="link link--external" rel="noopener">http://www.fractalaudio.com/fractal-bot.php</a><br />
+<br />
+================================================<br />
+12/2/2024 - Fractal-Bot 3.0.21 Release Notes:<br />
+================================================<br />
+<br />
+Corrected as issue in the VP4 firmware version comparison in which the beta flag was not being taken into account.</div>]]></content:encoded>
+      <slash:comments>3</slash:comments>
+    </item>
+    <item>
+      <title>Fractal-Bot 3.00.20</title>
+      <pubDate>Mon, 04 Nov 2024 17:21:11 +0000</pubDate>
+      <link>https://forum.fractalaudio.com/threads/fractal-bot-3-00-20.209047/</link>
+      <guid isPermaLink="false">urn:xenforo:thread:209047</guid>
+      <author>invalid@example.com (Michael Pickens)</author>
+      <category domain="https://forum.fractalaudio.com/forums/fractal-bot.76/"><![CDATA[Fractal-Bot]]></category>
+      <dc:creator>Michael Pickens</dc:creator>
+      <content:encoded><![CDATA[<div class="bbWrapper">Fractal-Bot 3.00.20 is now available on the website and auto-update.<br />
+<br />
+<a href="http://www.fractalaudio.com/fractal-bot.php" target="_blank" class="link link--external" rel="noopener">http://www.fractalaudio.com/fractal-bot.php</a><br />
+<br />
+================================================<br />
+10/25/2024 - Fractal-Bot 3.0.20 Release Notes:<br />
+================================================<br />
+<br />
+Added support for VP4.</div>]]></content:encoded>
+      <slash:comments>5</slash:comments>
+    </item>
+    <item>
+      <title>Wish: Save the layouts during Fractal-Bot backup</title>
+      <pubDate>Sun, 03 Nov 2024 23:44:55 +0000</pubDate>
+      <link>https://forum.fractalaudio.com/threads/wish-save-the-layouts-during-fractal-bot-backup.208871/</link>
+      <guid isPermaLink="false">urn:xenforo:thread:208871</guid>
+      <author>invalid@example.com (aalrh)</author>
+      <category domain="https://forum.fractalaudio.com/forums/fractal-bot.76/"><![CDATA[Fractal-Bot]]></category>
+      <dc:creator>aalrh</dc:creator>
+      <content:encoded><![CDATA[<div class="bbWrapper">Save the layouts during Fractal-Bot backup, just as the setup is saved!</div>]]></content:encoded>
+      <slash:comments>7</slash:comments>
+    </item>
+    <item>
+      <title>…</title>
+      <pubDate>Fri, 18 Oct 2024 06:42:26 +0000</pubDate>
+      <link>https://forum.fractalaudio.com/threads/%E2%80%A6.208824/</link>
+      <guid isPermaLink="false">urn:xenforo:thread:208824</guid>
+      <author>invalid@example.com (Bus Prozess)</author>
+      <category domain="https://forum.fractalaudio.com/forums/fractal-bot.76/"><![CDATA[Fractal-Bot]]></category>
+      <dc:creator>Bus Prozess</dc:creator>
+      <content:encoded><![CDATA[<div class="bbWrapper">…</div>]]></content:encoded>
+      <slash:comments>0</slash:comments>
+    </item>
+    <item>
+      <title>New user trying to install Fractal Bot.Step 1 complete, Step 2 says choose a file to send.Dont understand.</title>
+      <pubDate>Thu, 17 Oct 2024 03:03:07 +0000</pubDate>
+      <link>https://forum.fractalaudio.com/threads/new-user-trying-to-install-fractal-bot-step-1-complete-step-2-says-choose-a-file-to-send-dont-understand.208777/</link>
+      <guid isPermaLink="false">urn:xenforo:thread:208777</guid>
+      <author>invalid@example.com (Curious Cat)</author>
+      <category domain="https://forum.fractalaudio.com/forums/fractal-bot.76/"><![CDATA[Fractal-Bot]]></category>
+      <dc:creator>Curious Cat</dc:creator>
+      <content:encoded><![CDATA[<div class="bbWrapper">First of all I am a 70 year old techno no nothing new user. Im trying to download the Fractal bot. I downloaded all 3 of the &quot;select your device options&quot; the Fxlll unit said to reboot.I did . Now the next 2 questions on the fractal bot installation page say, choose a file and the nsend file. Im lost. What file? Thank you for any help .</div>]]></content:encoded>
+      <slash:comments>3</slash:comments>
+    </item>
+    <item>
+      <title>Fractal-Bot 3.00.19</title>
+      <pubDate>Sat, 12 Oct 2024 21:16:34 +0000</pubDate>
+      <link>https://forum.fractalaudio.com/threads/fractal-bot-3-00-19.208341/</link>
+      <guid isPermaLink="false">urn:xenforo:thread:208341</guid>
+      <author>invalid@example.com (Michael Pickens)</author>
+      <category domain="https://forum.fractalaudio.com/forums/fractal-bot.76/"><![CDATA[Fractal-Bot]]></category>
+      <dc:creator>Michael Pickens</dc:creator>
+      <content:encoded><![CDATA[<div class="bbWrapper">Fractal-Bot 3.00.19 is now available on the website and auto-update.<br />
+<br />
+<a href="http://www.fractalaudio.com/fractal-bot.php" target="_blank" class="link link--external" rel="noopener">http://www.fractalaudio.com/fractal-bot.php</a><br />
+<br />
+================================================<br />
+9/27/2024 - Fractal-Bot 3.0.19 Release Notes:<br />
+================================================<br />
+<br />
+Corrected an issue where an information dialog could get stuck displaying in an infinite loop.</div>]]></content:encoded>
+      <slash:comments>8</slash:comments>
+    </item>
+    <item>
+      <title>Fractal Bot won't open, Says Fractal-Bot.exe Entry Point Not Found</title>
+      <pubDate>Fri, 03 May 2024 14:47:43 +0000</pubDate>
+      <link>https://forum.fractalaudio.com/threads/fractal-bot-wont-open-says-fractal-bot-exe-entry-point-not-found.202738/</link>
+      <guid isPermaLink="false">urn:xenforo:thread:202738</guid>
+      <author>invalid@example.com (Lefty0one)</author>
+      <category domain="https://forum.fractalaudio.com/forums/fractal-bot.76/"><![CDATA[Fractal-Bot]]></category>
+      <dc:creator>Lefty0one</dc:creator>
+      <content:encoded><![CDATA[<div class="bbWrapper">When trying to open newest Fractal Bot  I can&#039;t get it any further than this. Box says &quot;procedure entry point RegisterSuspendResumeNotification could not be located in the dynamic link library USER32.dll<br />
+Can anyone help me troubleshoot? I have downloaded the newest FM3 Edit and installed it.</div>]]></content:encoded>
+      <slash:comments>11</slash:comments>
+    </item>
+    <item>
+      <title>Load empty preset</title>
+      <pubDate>Fri, 19 Apr 2024 20:46:52 +0000</pubDate>
+      <link>https://forum.fractalaudio.com/threads/load-empty-preset.203730/</link>
+      <guid isPermaLink="false">urn:xenforo:thread:203730</guid>
+      <author>invalid@example.com (rog)</author>
+      <category domain="https://forum.fractalaudio.com/forums/fractal-bot.76/"><![CDATA[Fractal-Bot]]></category>
+      <dc:creator>rog</dc:creator>
+      <content:encoded><![CDATA[<div class="bbWrapper">I just noticed this tonight, on Fractal-Bot, whilst updating my FM9T to 7.0:<br />
+<br />
+<a href="https://forum.fractalaudio.com/attachments/1713439233256-png.138936/"
+		target="_blank"><img src="https://forum.fractalaudio.com/data/attachments/127/127632-1905801db8e0831e910fc7aaf7a31a58.jpg?hash=GQWAHbjggx"
+		srcset=""
+		class="bbImage "
+		style=""
+		alt="1713439233256.png"
+		title="1713439233256.png"
+		width="902" height="100" loading="lazy" /></a><br />
+Why is that? Is it because CPU is being used with a non-empty preset, and using an empty one clears the CPU?</div>]]></content:encoded>
+      <slash:comments>7</slash:comments>
+    </item>
+    <item>
+      <title>Backing up Axe-FX II results in loops and feels bugged</title>
+      <pubDate>Tue, 16 Apr 2024 13:01:30 +0000</pubDate>
+      <link>https://forum.fractalaudio.com/threads/backing-up-axe-fx-ii-results-in-loops-and-feels-bugged.189010/</link>
+      <guid isPermaLink="false">urn:xenforo:thread:189010</guid>
+      <author>invalid@example.com (Brewce)</author>
+      <category domain="https://forum.fractalaudio.com/forums/fractal-bot.76/"><![CDATA[Fractal-Bot]]></category>
+      <dc:creator>Brewce</dc:creator>
+      <content:encoded><![CDATA[<div class="bbWrapper">I&#039;m wanting to back up everything before installing a new battery and possibly selling the II.<br />
+<br />
+IIRC, Fractal Bot has always worked fine for me in Win 7.  I&#039;m now in Win 10.<br />
+<br />
+I am on the latest firmware for the II and using the latest Fractal Bot from the site.<br />
+<br />
+It seems to connect fine, but the backing up seems to at least keep retrying everything three or more times.<br />
+When I tried to do it all in one go, I also got an error message for bank A.<br />
+<br />
+If I try it one step at a time, it seems to be...<br />
+<br />
+<a href="https://forum.fractalaudio.com/threads/backing-up-axe-fx-ii-results-in-loops-and-feels-bugged.189010/" class="link link--internal">Read more</a></div>]]></content:encoded>
+      <slash:comments>5</slash:comments>
+    </item>
+    <item>
+      <title>FM9 - Not Connecting to Fractal Bot or Edit (Mac OS X)</title>
+      <pubDate>Sun, 17 Mar 2024 15:17:18 +0000</pubDate>
+      <link>https://forum.fractalaudio.com/threads/fm9-not-connecting-to-fractal-bot-or-edit-mac-os-x.202681/</link>
+      <guid isPermaLink="false">urn:xenforo:thread:202681</guid>
+      <author>invalid@example.com (jtp1)</author>
+      <category domain="https://forum.fractalaudio.com/forums/fractal-bot.76/"><![CDATA[Fractal-Bot]]></category>
+      <dc:creator>jtp1</dc:creator>
+      <content:encoded><![CDATA[<div class="bbWrapper">FM9 connected to an old MacBook Pro (OS X 11.7 - Big Sur) is not connecting and no ability to select or change input port. Computer cannot install newer versions of OS X.<br />
+<br />
+FM9 shows up in the System Report under USB devices. But is not detected by Fractal Bot or FM9 Edit.<br />
+<br />
+Fractal Bot and FM9 Edit also seem to take a long time to open.<br />
+<br />
+Any suggestions?<br />
+<br />
+<br />
+<br />
+<a href="https://forum.fractalaudio.com/attachments/screen-shot-2024-03-17-at-9-12-13-am-png.137010/"
+		target="_blank"><img src="https://forum.fractalaudio.com/data/attachments/125/125706-a0134a0fb9d24636686fa999f81714a9.jpg?hash=oBNKD7nSRj"
+		srcset=""
+		class="bbImage "
+		style=""
+		alt="Screen Shot 2024-03-17 at 9.12.13 AM.png"
+		title="Screen Shot 2024-03-17 at 9.12.13 AM.png"
+		width="151" height="100" loading="lazy" /></a></div>]]></content:encoded>
+      <slash:comments>0</slash:comments>
+    </item>
+    <item>
+      <title>NO SPACE ON DISK ERROR</title>
+      <pubDate>Sat, 16 Mar 2024 16:21:13 +0000</pubDate>
+      <link>https://forum.fractalaudio.com/threads/no-space-on-disk-error.202202/</link>
+      <guid isPermaLink="false">urn:xenforo:thread:202202</guid>
+      <author>invalid@example.com (Steve Williams)</author>
+      <category domain="https://forum.fractalaudio.com/forums/fractal-bot.76/"><![CDATA[Fractal-Bot]]></category>
+      <dc:creator>Steve Williams</dc:creator>
+      <content:encoded><![CDATA[<div class="bbWrapper">Hi all, This error has been here for some time during backup. BOT is saying there is no space on the disk for all stages of backups. <br />
+<br />
+It does the task anyway, but looks as I have attached. <br />
+<br />
+Needs to be addressed.</div>]]></content:encoded>
+      <slash:comments>8</slash:comments>
+    </item>
+  </channel>
+</rss>

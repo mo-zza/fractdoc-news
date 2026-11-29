@@ -1,0 +1,42 @@
+{
+  "rows": [
+    {
+      "source": "forum",
+      "id": "forum:223991",
+      "title": "Axe-Fx III Firmware 34.00 Public Beta",
+      "url": "https://forum.fractalaudio.com/threads/axe-fx-iii-firmware-34-00-public-beta.223991/",
+      "author": "FractalAudio",
+      "forum": {
+        "id": 100,
+        "name": "Axe-Fx III Discussion"
+      },
+      "publishedAt": "2026-12-09T04:44:03.000Z",
+      "lastReplyAt": "2026-12-09T04:44:03.000Z",
+      "replies": 102,
+      "kind": "release",
+      "downloadUrl": "https://www.fractalaudio.com/downloads/firmware-presets/axe-fx-3/34p0/axefxiii_dsp_rel_34p00_beta1.zip",
+      "product": "Axe-Fx III",
+      "channel": "beta"
+    },
+    {
+      "source": "forum",
+      "id": "forum:223600",
+      "title": "Axe-Fx III Firmware 33.02 Release",
+      "url": "https://forum.fractalaudio.com/threads/axe-fx-iii-firmware-33-02-release.223600/",
+      "author": "FractalAudio",
+      "forum": {
+        "id": 100,
+        "name": "Axe-Fx III Discussion"
+      },
+      "publishedAt": "2026-12-08T23:10:53.000Z",
+      "lastReplyAt": "2026-12-08T23:10:53.000Z",
+      "replies": 206,
+      "kind": "release",
+      "downloadUrl": "https://www.fractalaudio.com/downloads/firmware-presets/axe-fx-3/33p0/axefxiii_dsp_rel_33p02.zip",
+      "product": "Axe-Fx III",
+      "channel": "stable"
+    }
+  ],
+  "raw": 20,
+  "okAt": "2026-12-09T06:02:29.318Z"
+}

@@ -1,0 +1,15 @@
+{
+  "forum.fractalaudio.com": {
+    "at": "2026-12-09T06:02:29.318Z",
+    "disallow": [
+      "/whats-new/",
+      "/account/",
+      "/attachments/",
+      "/goto/",
+      "/login/",
+      "/search/",
+      "/admin.php",
+      "/misc/*"
+    ]
+  }
+}
