@@ -1,4 +1,4 @@
-// 파일 상태 저장소: state/sources/<id>.json, state/robots.json, state/translations.json, public/feed.json (+ public/.nojekyll)
+// 저장소 구현: fileStore(로컬 디버그: state/…, public/feed.json), kvStore(Worker 운영)
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 import type { Store } from './run.ts'
@@ -53,5 +53,36 @@ export function fileStore(root: string): Store {
       if ((await readText(join(root, 'public', '.nojekyll'))) === undefined)
         await writeText(join(root, 'public', '.nojekyll'), '')
     },
+  }
+}
+
+/** Workers KV 저장소 (운영). 키: src:<id>, robots:<host>, feed, translations. 값은 JSON 문자열 */
+export interface KV {
+  get(key: string): Promise<string | null>
+  put(key: string, value: string): Promise<void>
+}
+
+export function kvStore(kv: KV): Store {
+  const get = async <T>(key: string): Promise<T | undefined> => {
+    const text = await kv.get(key)
+    if (!text) return undefined
+    try {
+      return JSON.parse(text) as T
+    } catch {
+      return undefined // 깨진 값은 없는 것으로 보고 새로 수집한다
+    }
+  }
+  const put = (key: string, v: unknown) => kv.put(key, JSON.stringify(v))
+  return {
+    readSource: (id) => get<SourceState>(`src:${id}`),
+    writeSource: (id, s) => put(`src:${id}`, s),
+    readRobots: (host) => get<RobotsState>(`robots:${host}`),
+    writeRobots: (host, r) => put(`robots:${host}`, r),
+    readTranslations: () => get<TranslationCache>('translations'),
+    writeTranslations: (c) => put('translations', c),
+    async readFeed() {
+      return (await kv.get('feed')) ?? undefined
+    },
+    writeFeed: (text) => kv.put('feed', text),
   }
 }

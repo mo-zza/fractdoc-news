@@ -1,0 +1,11 @@
+name = "fractdoc-news"
+main = "src/worker.ts"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[triggers]
+crons = ["*/30 * * * *"]
+
+[[kv_namespaces]]
+binding = "NEWS"
+id = "d52ba122c066419db5e0fdadaf91b3a5" # wrangler kv namespace create NEWS 의 id
