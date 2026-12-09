@@ -1,6 +1,6 @@
 {
   "v": 1,
-  "generatedAt": "2026-12-09T06:02:29.318Z",
+  "generatedAt": "2026-12-09T06:07:22.601Z",
   "news": {
     "items": [
       {
@@ -155,7 +155,7 @@
       }
     ],
     "sources": 2,
-    "failing": 0,
+    "failing": 2,
     "oldestOkAt": "2026-12-09T06:02:29.318Z"
   },
   "issues": {
@@ -175,7 +175,7 @@
         "replies": 39,
         "views": 752,
         "kind": "issue",
-        "score": 8.77
+        "score": 8.76
       },
       {
         "source": "forum",
@@ -192,7 +192,7 @@
         "replies": 36,
         "views": 790,
         "kind": "issue",
-        "score": 8.28
+        "score": 8.27
       },
       {
         "source": "forum",
@@ -209,7 +209,7 @@
         "replies": 17,
         "views": 482,
         "kind": "issue",
-        "score": 8.12
+        "score": 8.11
       },
       {
         "source": "forum",
@@ -226,7 +226,7 @@
         "replies": 15,
         "views": 279,
         "kind": "issue",
-        "score": 7.44
+        "score": 7.43
       },
       {
         "source": "forum",
@@ -243,7 +243,7 @@
         "replies": 8,
         "views": 204,
         "kind": "issue",
-        "score": 7.36
+        "score": 7.35
       },
       {
         "source": "forum",
@@ -260,7 +260,7 @@
         "replies": 10,
         "views": 461,
         "kind": "issue",
-        "score": 6.17
+        "score": 6.16
       },
       {
         "source": "forum",
@@ -277,7 +277,7 @@
         "replies": 5,
         "views": 118,
         "kind": "issue",
-        "score": 5.97
+        "score": 5.96
       },
       {
         "source": "forum",
@@ -294,11 +294,11 @@
         "replies": 2,
         "views": 104,
         "kind": "issue",
-        "score": 5.89
+        "score": 5.88
       }
     ],
     "sources": 7,
-    "failing": 0,
+    "failing": 7,
     "oldestOkAt": "2026-12-09T06:02:29.318Z"
   },
   "releases": {
@@ -447,7 +447,7 @@
       }
     ],
     "sources": 11,
-    "failing": 0,
+    "failing": 11,
     "oldestOkAt": "2026-12-09T06:02:29.318Z"
   }
 }
