@@ -32,6 +32,8 @@ jobs:
       # state/ 가 없으면(첫 실행) 전부 새로 수집한다. 의존성 설치 없음
       - name: Collect
         run: node src/cli.ts
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
 
       - name: Commit and push changes
         id: commit

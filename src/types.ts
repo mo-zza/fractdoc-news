@@ -17,6 +17,8 @@ export interface NewsItem {
   channel?: 'beta' | 'stable'
   downloadUrl?: string
   score?: number
+  /** 제목 번역(영어 원문은 title 그대로). 번역 실패·키 없음이면 없다. 릴리스는 번역하지 않는다 */
+  tr?: { ko?: string; ja?: string }
   /** 목록 HTML 전용. 피드에는 나가지 않는다 */
   sticky?: boolean
 }
@@ -54,4 +56,10 @@ export interface NewsFeed {
 export interface RobotsState {
   at: string
   disallow: string[]
+}
+
+/** 제목 번역 캐시 (`state/translations.json`, id별) */
+export interface TranslationCache {
+  v: 1
+  items: Record<string, { ko: string; ja: string; at: string }>
 }

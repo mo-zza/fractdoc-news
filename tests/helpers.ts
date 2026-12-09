@@ -1,7 +1,10 @@
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import type { Store } from '../src/run.ts'
-import type { RobotsState, SourceState } from '../src/types.ts'
+import type { RobotsState, SourceState, TranslationCache } from '../src/types.ts'
+
+// 로컬에 키가 있어도 테스트가 실제 번역 API를 부르지 않게 한다
+delete process.env.ANTHROPIC_API_KEY
 
 export const fx = (name: string) =>
   readFileSync(fileURLToPath(new URL(`./fixtures/${name}`, import.meta.url)), 'utf8')
@@ -11,16 +14,26 @@ export function memoryStore() {
   const sources = new Map<string, SourceState>()
   const robots = new Map<string, RobotsState>()
   let feed: string | undefined
+  let translations: TranslationCache | undefined
   const store: Store & {
     writes: number
     sources: Map<string, SourceState>
     robots: Map<string, RobotsState>
     feed: () => string | undefined
+    translations: () => TranslationCache | undefined
   } = {
     writes: 0,
     sources,
     robots,
     feed: () => feed,
+    translations: () => translations,
+    async readTranslations() {
+      return translations && structuredClone(translations)
+    },
+    async writeTranslations(c) {
+      store.writes++
+      translations = c
+    },
     async readSource(id) {
       return sources.get(id)
     },

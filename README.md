@@ -30,6 +30,9 @@ npm run typecheck      # tsc --noEmit
 - `.github/workflows/news.yml`: `*/30 * * * *` + 수동 실행. 수집 후 `state/`·`public/`에 변경이 있을 때만 `github-actions[bot]`이 커밋·푸시한다.
   피드(`public/`)가 바뀌었거나 수동 실행이면 Pages로 배포한다.
 - 변경 판정은 `generatedAt`과 이슈 `score`(시간 감쇠로 매번 달라짐)를 제외하고 비교한다. 소스별 `okAt`은 6시간마다만 갱신해 커밋 수를 억제한다.
+- 번역: 뉴스·이슈 제목(릴리스 제외)을 Claude API(`claude-haiku-5-5`)로 ko·ja 번역해 항목의 `tr: { ko?, ja? }`에 싣는다(`title`은 영어 원문 그대로).
+  캐시 `state/translations.json`에 없는 제목만 한 번에 최대 60건 1회 호출하며, 응답 검증에 하나라도 실패하면 그 배치는 버린다. 키가 없거나 실패하면 `tr` 없이 피드를 낸다.
+  하루 약 50건 기준 월 $0.3 이하. GitHub Actions secret 이름은 `ANTHROPIC_API_KEY`. 현재 피드에 없고 14일 지난 캐시는 지운다.
 - 첫 실행(`state/` 없음)은 전부 새로 수집한다.
 
 ## 데이터 모델
@@ -43,6 +46,7 @@ npm run typecheck      # tsc --noEmit
   - `failing` = 마지막 시도가 실패한 소스 수. 실패해도 마지막 성공본을 유지한다.
 - `state/sources/<id>.json`: 소스 20개(`rss-59`, `rss-all`, `list-*`, `rel-*`)별 `{ rows, raw, okAt?, err?, errAt?, probe? }`.
 - `state/robots.json`: 호스트별 robots.txt Disallow 캐시(7일).
+- `state/translations.json`: `{ v: 1, items: { [id]: { ko, ja, at } } }` 제목 번역 캐시.
 
 ## 포럼 robots.txt 준수
 

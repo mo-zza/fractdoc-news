@@ -1,8 +1,8 @@
-// 파일 상태 저장소: state/sources/<id>.json, state/robots.json, public/feed.json (+ public/.nojekyll)
+// 파일 상태 저장소: state/sources/<id>.json, state/robots.json, state/translations.json, public/feed.json (+ public/.nojekyll)
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 import type { Store } from './run.ts'
-import type { RobotsState, SourceState } from './types.ts'
+import type { RobotsState, SourceState, TranslationCache } from './types.ts'
 
 const readText = async (path: string): Promise<string | undefined> => {
   try {
@@ -32,6 +32,7 @@ const json = (v: unknown) => `${JSON.stringify(v, null, 2)}\n`
 export function fileStore(root: string): Store {
   const src = (id: string) => join(root, 'state', 'sources', `${id}.json`)
   const robotsFile = join(root, 'state', 'robots.json')
+  const trFile = join(root, 'state', 'translations.json')
   const feedFile = join(root, 'public', 'feed.json')
   return {
     readSource: (id) => readJson<SourceState>(src(id)),
@@ -43,6 +44,8 @@ export function fileStore(root: string): Store {
       const all = (await readJson<Record<string, RobotsState>>(robotsFile)) ?? {}
       await writeText(robotsFile, json({ ...all, [host]: r }))
     },
+    readTranslations: () => readJson<TranslationCache>(trFile),
+    writeTranslations: (c) => writeText(trFile, json(c)),
     readFeed: () => readText(feedFile),
     async writeFeed(text) {
       await writeText(feedFile, text)

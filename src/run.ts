@@ -11,7 +11,8 @@ import {
   ROBOTS_TTL_MS,
   toRelease,
 } from './rules.ts'
-import type { NewsFeed, NewsItem, RobotsState, SourceState } from './types.ts'
+import { emptyCache, type TranslateFetch, translateFeed } from './translate.ts'
+import type { NewsFeed, NewsItem, RobotsState, SourceState, TranslationCache } from './types.ts'
 
 export const UA = 'fractdoc-news/1.0 (+https://github.com/mo-zza/fractdoc-news)'
 export const REQUEST_GAP_MS = 2000
@@ -31,6 +32,8 @@ export interface Store {
   writeSource(id: string, s: SourceState): Promise<void>
   readRobots(host: string): Promise<RobotsState | undefined>
   writeRobots(host: string, r: RobotsState): Promise<void>
+  readTranslations(): Promise<TranslationCache | undefined>
+  writeTranslations(c: TranslationCache): Promise<void>
   readFeed(): Promise<string | undefined>
   writeFeed(text: string): Promise<void>
 }
@@ -40,6 +43,10 @@ export interface RunOptions {
   fetchFn?: FetchFn
   sleep?: (ms: number) => Promise<void>
   gapMs?: number
+  /** 번역 API 키. 없으면 process.env.ANTHROPIC_API_KEY. 둘 다 없으면 캐시만 적용 */
+  apiKey?: string
+  /** 번역 API 호출용 fetch (테스트 주입) */
+  translateFetchFn?: TranslateFetch
 }
 
 export interface SourceResult {
@@ -198,7 +205,16 @@ export async function runAll(store: Store, opts: RunOptions = {}): Promise<RunRe
     results.push({ id: job.id, outcome: 'updated' })
   }
 
-  const feed = buildFeed(states, now)
+  const built = buildFeed(states, now)
+  const cache = (await store.readTranslations()) ?? emptyCache()
+  const before = JSON.stringify(cache)
+  const feed = await translateFeed(built, {
+    apiKey: opts.apiKey ?? process.env.ANTHROPIC_API_KEY,
+    cache,
+    fetchFn: opts.translateFetchFn,
+    now,
+  })
+  if (JSON.stringify(cache) !== before) await store.writeTranslations(cache)
   const feedChanged = !sameFeed(await store.readFeed(), feed)
   if (feedChanged) await store.writeFeed(`${JSON.stringify(feed, null, 2)}\n`)
   return { feed, feedChanged, requests, results }
