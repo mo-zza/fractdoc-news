@@ -1,6 +1,6 @@
 {
   "v": 1,
-  "generatedAt": "2026-12-09T06:07:22.601Z",
+  "generatedAt": "2026-12-09T07:49:30.493Z",
   "news": {
     "items": [
       {
@@ -16,7 +16,11 @@
         "publishedAt": "2026-12-09T05:36:21.000Z",
         "lastReplyAt": "2026-12-09T05:36:21.000Z",
         "replies": 0,
-        "kind": "news"
+        "kind": "news",
+        "tr": {
+          "ko": "가능한 버그? 씬과 채널 관련 문제",
+          "ja": "バグの可能性？シーンとチャンネルの問題"
+        }
       },
       {
         "source": "forum",
@@ -31,7 +35,11 @@
         "publishedAt": "2026-12-09T04:33:03.000Z",
         "lastReplyAt": "2026-12-09T04:33:03.000Z",
         "replies": 15,
-        "kind": "news"
+        "kind": "news",
+        "tr": {
+          "ko": "최신 도구를 활용하세요: AI로 IR 믹스 만들기, 진짜입니다!",
+          "ja": "最新ツールを活用しよう：AIでIRミックスを作ろう、マジです！"
+        }
       },
       {
         "source": "forum",
@@ -46,7 +54,11 @@
         "publishedAt": "2026-12-09T04:04:50.000Z",
         "lastReplyAt": "2026-12-09T04:04:50.000Z",
         "replies": 12,
-        "kind": "news"
+        "kind": "news",
+        "tr": {
+          "ko": "Red Sound FRFR 스피커, 이제 Fractal Audio 온라인 스토어에서 구매 가능!",
+          "ja": "Red Sound FRFRスピーカーがFractal Audio Onlineストアで販売開始！"
+        }
       },
       {
         "source": "forum",
@@ -61,7 +73,11 @@
         "publishedAt": "2026-12-09T02:40:32.000Z",
         "lastReplyAt": "2026-12-09T02:40:32.000Z",
         "replies": 0,
-        "kind": "news"
+        "kind": "news",
+        "tr": {
+          "ko": "VP4를 사용한 새 페달보드 영상입니다.",
+          "ja": "VP4を使った新しいペダルボードの動画です。"
+        }
       },
       {
         "source": "forum",
@@ -76,7 +92,11 @@
         "publishedAt": "2026-12-09T01:19:35.000Z",
         "lastReplyAt": "2026-12-09T01:19:35.000Z",
         "replies": 0,
-        "kind": "news"
+        "kind": "news",
+        "tr": {
+          "ko": "FM3로 진행하는 블라인드 앰프 청음 테스트",
+          "ja": "FM3でブラインドアンプ試聴をやってみた"
+        }
       },
       {
         "source": "forum",
@@ -91,7 +111,11 @@
         "publishedAt": "2026-12-07T20:02:26.000Z",
         "lastReplyAt": "2026-12-09T05:22:53.000Z",
         "replies": 1,
-        "kind": "news"
+        "kind": "news",
+        "tr": {
+          "ko": "요청: Plex 딜레이 블록",
+          "ja": "要望：Plexディレイブロック"
+        }
       },
       {
         "source": "forum",
@@ -106,7 +130,11 @@
         "publishedAt": "2026-12-04T14:24:56.000Z",
         "lastReplyAt": "2026-12-09T05:38:01.000Z",
         "replies": 9,
-        "kind": "news"
+        "kind": "news",
+        "tr": {
+          "ko": "사운드가 크게 좋아졌어요!",
+          "ja": "音が大きく良くなりました！"
+        }
       },
       {
         "source": "forum",
@@ -121,7 +149,11 @@
         "publishedAt": "2026-11-02T20:33:10.000Z",
         "lastReplyAt": "2026-12-05T09:19:06.000Z",
         "replies": 28,
-        "kind": "news"
+        "kind": "news",
+        "tr": {
+          "ko": "Fractal Audio Blocks 가이드 업데이트 - 2026년 11월",
+          "ja": "Fractal Audio Blocksガイド更新 - 2026年11月"
+        }
       },
       {
         "source": "forum",
@@ -136,7 +168,11 @@
         "publishedAt": "2026-10-07T19:16:19.000Z",
         "lastReplyAt": "2026-12-09T03:02:49.000Z",
         "replies": 181,
-        "kind": "news"
+        "kind": "news",
+        "tr": {
+          "ko": "NAM도 나올 것 같나요?",
+          "ja": "NAMも来ると思いますか？"
+        }
       },
       {
         "source": "forum",
@@ -151,7 +187,11 @@
         "publishedAt": "2026-10-07T16:43:26.000Z",
         "lastReplyAt": "2026-12-09T02:24:07.000Z",
         "replies": 334,
-        "kind": "news"
+        "kind": "news",
+        "tr": {
+          "ko": "FM3/FM9에도 NAM Player 블록이 추가되나요?",
+          "ja": "FM3/FM9にNAM Playerブロックは追加されますか？"
+        }
       }
     ],
     "sources": 2,
@@ -175,7 +215,11 @@
         "replies": 39,
         "views": 752,
         "kind": "issue",
-        "score": 8.76
+        "score": 8.55,
+        "tr": {
+          "ko": "모델러를 쓸 때 선택 장애는 어떻게 극복하시나요?",
+          "ja": "モデラーで選択肢のパラドックスにどう対処していますか？"
+        }
       },
       {
         "source": "forum",
@@ -192,7 +236,11 @@
         "replies": 36,
         "views": 790,
         "kind": "issue",
-        "score": 8.27
+        "score": 8.07,
+        "tr": {
+          "ko": "공장 프리셋들은 왜 다들 이렇게 어둡게 들릴까요?",
+          "ja": "工場出荷プリセットがどれも暗く聞こえるのはなぜ？"
+        }
       },
       {
         "source": "forum",
@@ -209,7 +257,11 @@
         "replies": 17,
         "views": 482,
         "kind": "issue",
-        "score": 8.11
+        "score": 7.91,
+        "tr": {
+          "ko": "NAM 캘리브레이션?",
+          "ja": "NAMのキャリブレーション？"
+        }
       },
       {
         "source": "forum",
@@ -226,7 +278,11 @@
         "replies": 15,
         "views": 279,
         "kind": "issue",
-        "score": 7.43
+        "score": 7.25,
+        "tr": {
+          "ko": "NAM - 제가 뭔가 잘못하고 있나요?",
+          "ja": "NAM - 何か間違えていますか？"
+        }
       },
       {
         "source": "forum",
@@ -243,7 +299,11 @@
         "replies": 8,
         "views": 204,
         "kind": "issue",
-        "score": 7.35
+        "score": 7.17,
+        "tr": {
+          "ko": "Marshall 2203 톤과 함께 쓰는 H3000 스타일 피치 블록",
+          "ja": "Marshall 2203トーンと組み合わせたH3000風ピッチブロック"
+        }
       },
       {
         "source": "forum",
@@ -260,7 +320,11 @@
         "replies": 10,
         "views": 461,
         "kind": "issue",
-        "score": 6.16
+        "score": 6.01,
+        "tr": {
+          "ko": "가상 카포 덕분에 감사합니다",
+          "ja": "バーチャルカポをありがとう"
+        }
       },
       {
         "source": "forum",
@@ -277,7 +341,11 @@
         "replies": 5,
         "views": 118,
         "kind": "issue",
-        "score": 5.96
+        "score": 5.82,
+        "tr": {
+          "ko": "VP4와 AM4에서 각각 NAM 블록을 병렬로 실행하기?",
+          "ja": "VP4とAM4でそれぞれNAMブロックを並列で動かす？"
+        }
       },
       {
         "source": "forum",
@@ -294,7 +362,11 @@
         "replies": 2,
         "views": 104,
         "kind": "issue",
-        "score": 5.88
+        "score": 5.74,
+        "tr": {
+          "ko": "Split 모드",
+          "ja": "スプリットモード"
+        }
       }
     ],
     "sources": 7,
