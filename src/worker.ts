@@ -1,10 +1,13 @@
 // Cloudflare Worker: cron(30분)이 수집해 KV에 쓰고, fetch가 /feed.json으로 서빙한다.
+// 두 번째 cron(WIKI_CRON, 3시간)은 위키 → GitHub 동기화(src/wiki.ts). 상태는 /wiki-sync.json
 import { type RunOptions, runAll } from './run.ts'
 import { type KV, kvStore } from './store.ts'
+import { syncWiki, WIKI_CRON } from './wiki.ts'
 
 export interface Env {
   NEWS: KV
   ANTHROPIC_API_KEY?: string
+  GITHUB_TOKEN?: string
 }
 
 /** scheduled 본체. deps로 fetchFn·sleep 등을 주입한다(테스트) */
@@ -21,13 +24,19 @@ const FEED_HEADERS = {
 
 // workers-types는 Node 타입(URL 등)과 충돌해 쓰지 않고 필요한 모양만 적는다
 export default {
-  async scheduled(_event: unknown, env: Env, ctx: { waitUntil(p: Promise<unknown>): void }) {
-    ctx.waitUntil(handleScheduled(env))
+  async scheduled(event: { cron?: string }, env: Env, ctx: { waitUntil(p: Promise<unknown>): void }) {
+    ctx.waitUntil(event.cron === WIKI_CRON ? syncWiki(env) : handleScheduled(env))
   },
   async fetch(req: Request, env: Env) {
     if (req.method !== 'GET') return new Response('not found', { status: 404 })
     const { pathname } = new URL(req.url)
     if (pathname === '/') return Response.redirect(new URL('/feed.json', req.url).href, 302)
+    if (pathname === '/wiki-sync.json') {
+      const status = await env.NEWS.get('wiki:status')
+      return status
+        ? new Response(status, { headers: { ...FEED_HEADERS, 'cache-control': 'no-store' } })
+        : new Response('{"error":"no status yet"}', { status: 503, headers: { ...FEED_HEADERS, 'cache-control': 'no-store' } })
+    }
     if (pathname !== '/feed.json') return new Response('not found', { status: 404 })
     const feed = await env.NEWS.get('feed')
     if (!feed)

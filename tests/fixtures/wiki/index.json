@@ -1,0 +1,582 @@
+{
+"AM4 amp modeler": {
+"file": "AM4_amp_modeler.wiki",
+"revid": 106591,
+"kb": 42
+},
+"AX8 amp modeler and multi fx": {
+"file": "AX8_amp_modeler_and_multi_fx.wiki",
+"revid": 100254,
+"kb": 26
+},
+"Amp block": {
+"file": "Amp_block.wiki",
+"revid": 111759,
+"kb": 426
+},
+"Amp modeling progress": {
+"file": "Amp_modeling_progress.wiki",
+"revid": 104706,
+"kb": 101
+},
+"Amp models": {
+"file": "Amp_models.wiki",
+"revid": 106523,
+"kb": 342
+},
+"Audio I/O and amplification": {
+"file": "Audio_I_O_and_amplification.wiki",
+"revid": 106365,
+"kb": 180
+},
+"Auto-Engage": {
+"file": "Auto_Engage.wiki",
+"revid": 97921,
+"kb": 0
+},
+"Axe-Change": {
+"file": "Axe_Change.wiki",
+"revid": 105631,
+"kb": 0
+},
+"Axe-Fx III, FM9, FM3 processors": {
+"file": "Axe_Fx_III_FM9_FM3_processors.wiki",
+"revid": 106647,
+"kb": 77
+},
+"Axe-Fx II pre-amp and effects processor": {
+"file": "Axe_Fx_II_pre_amp_and_effects_processor.wiki",
+"revid": 104771,
+"kb": 253
+},
+"Axe-Fx Standard and Ultra pre-amp and effects processors": {
+"file": "Axe_Fx_Standard_and_Ultra_pre_amp_and_effects_processors.wiki",
+"revid": 111755,
+"kb": 1
+},
+"Axe-Fx Wiki Home": {
+"file": "Axe_Fx_Wiki_Home.wiki",
+"revid": 100562,
+"kb": 0
+},
+"Beginner's guide": {
+"file": "Beginner_s_guide.wiki",
+"revid": 104527,
+"kb": 6
+},
+"Blocks": {
+"file": "Blocks.wiki",
+"revid": 100488,
+"kb": 0
+},
+"CPU": {
+"file": "CPU.wiki",
+"revid": 105633,
+"kb": 11
+},
+"Cab-Lab": {
+"file": "Cab_Lab.wiki",
+"revid": 105641,
+"kb": 10
+},
+"Cab block": {
+"file": "Cab_block.wiki",
+"revid": 105930,
+"kb": 66
+},
+"Cab models": {
+"file": "Cab_models.wiki",
+"revid": 105664,
+"kb": 190
+},
+"Channels": {
+"file": "Channels.wiki",
+"revid": 100487,
+"kb": 0
+},
+"Chorus block": {
+"file": "Chorus_block.wiki",
+"revid": 105985,
+"kb": 15
+},
+"Compressor block": {
+"file": "Compressor_block.wiki",
+"revid": 105917,
+"kb": 34
+},
+"Crossover block": {
+"file": "Crossover_block.wiki",
+"revid": 105918,
+"kb": 2
+},
+"Delay block": {
+"file": "Delay_block.wiki",
+"revid": 105919,
+"kb": 34
+},
+"Describing sound": {
+"file": "Describing_sound.wiki",
+"revid": 101625,
+"kb": 0
+},
+"Drive block": {
+"file": "Drive_block.wiki",
+"revid": 105983,
+"kb": 285
+},
+"DynaCabs": {
+"file": "DynaCabs.wiki",
+"revid": 98710,
+"kb": 0
+},
+"Dynamic Distortion block": {
+"file": "Dynamic_Distortion_block.wiki",
+"revid": 105981,
+"kb": 1
+},
+"EQ-ing": {
+"file": "EQ_ing.wiki",
+"revid": 106000,
+"kb": 18
+},
+"EV-1 and EV-2 pedals": {
+"file": "EV_1_and_EV_2_pedals.wiki",
+"revid": 104715,
+"kb": 3
+},
+"Editors": {
+"file": "Editors.wiki",
+"revid": 106189,
+"kb": 75
+},
+"Effects list": {
+"file": "Effects_list.wiki",
+"revid": 105121,
+"kb": 5
+},
+"Emergency boot recovery": {
+"file": "Emergency_boot_recovery.wiki",
+"revid": 71963,
+"kb": 0
+},
+"Enhancer block": {
+"file": "Enhancer_block.wiki",
+"revid": 105931,
+"kb": 5
+},
+"Expression pedals and external switches": {
+"file": "Expression_pedals_and_external_switches.wiki",
+"revid": 105555,
+"kb": 13
+},
+"FAS-FX Reverb plugin": {
+"file": "FAS_FX_Reverb_plugin.wiki",
+"revid": 104711,
+"kb": 3
+},
+"FASLINK": {
+"file": "FASLINK.wiki",
+"revid": 105553,
+"kb": 7
+},
+"FC-6 and FC-12 foot controllers": {
+"file": "FC_6_and_FC_12_foot_controllers.wiki",
+"revid": 106645,
+"kb": 28
+},
+"FRFR": {
+"file": "FRFR.wiki",
+"revid": 101917,
+"kb": 0
+},
+"FX8 multi-effects pedalboard": {
+"file": "FX8_multi_effects_pedalboard.wiki",
+"revid": 101926,
+"kb": 34
+},
+"Factory presets": {
+"file": "Factory_presets.wiki",
+"revid": 104777,
+"kb": 118
+},
+"Filter block": {
+"file": "Filter_block.wiki",
+"revid": 105957,
+"kb": 11
+},
+"Firmware": {
+"file": "Firmware.wiki",
+"revid": 104872,
+"kb": 11
+},
+"Firmware Feature Parity": {
+"file": "Firmware_Feature_Parity.wiki",
+"revid": 111764,
+"kb": 65
+},
+"Firmware release notes AM4": {
+"file": "Firmware_release_notes_AM4.wiki",
+"revid": 101996,
+"kb": 12
+},
+"Firmware release notes Axe-Fx III": {
+"file": "Firmware_release_notes_Axe_Fx_III.wiki",
+"revid": 103458,
+"kb": 186
+},
+"Firmware release notes FM3": {
+"file": "Firmware_release_notes_FM3.wiki",
+"revid": 101854,
+"kb": 82
+},
+"Firmware release notes FM9": {
+"file": "Firmware_release_notes_FM9.wiki",
+"revid": 101806,
+"kb": 87
+},
+"Firmware release notes VP4": {
+"file": "Firmware_release_notes_VP4.wiki",
+"revid": 101995,
+"kb": 23
+},
+"Flanger block": {
+"file": "Flanger_block.wiki",
+"revid": 105955,
+"kb": 16
+},
+"Fletcher-Munson": {
+"file": "Fletcher_Munson.wiki",
+"revid": 104928,
+"kb": 0
+},
+"Formant block": {
+"file": "Formant_block.wiki",
+"revid": 105953,
+"kb": 2
+},
+"Fractal-Bot": {
+"file": "Fractal_Bot.wiki",
+"revid": 105333,
+"kb": 4
+},
+"Fractal Audio Support": {
+"file": "Fractal_Audio_Support.wiki",
+"revid": 105005,
+"kb": 0
+},
+"Fractal Audio Tech Notes": {
+"file": "Fractal_Audio_Tech_Notes.wiki",
+"revid": 105003,
+"kb": 0
+},
+"Fractal Audio Wiki Home": {
+"file": "Fractal_Audio_Wiki_Home.wiki",
+"revid": 101289,
+"kb": 0
+},
+"Fractal Audio wiki home": {
+"file": "Fractal_Audio_wiki_home.wiki",
+"revid": 101738,
+"kb": 0
+},
+"G66": {
+"file": "G66.wiki",
+"revid": 105007,
+"kb": 0
+},
+"Gate/Expander block and input gate": {
+"file": "Gate_Expander_block_and_input_gate.wiki",
+"revid": 105973,
+"kb": 15
+},
+"Global blocks": {
+"file": "Global_blocks.wiki",
+"revid": 105122,
+"kb": 5
+},
+"Graphic EQ block": {
+"file": "Graphic_EQ_block.wiki",
+"revid": 105079,
+"kb": 0
+},
+"Guitar speakers and microphones": {
+"file": "Guitar_speakers_and_microphones.wiki",
+"revid": 105092,
+"kb": 9
+},
+"ICONS plugins": {
+"file": "ICONS_plugins.wiki",
+"revid": 106202,
+"kb": 17
+},
+"IR Capture": {
+"file": "IR_Capture.wiki",
+"revid": 105999,
+"kb": 14
+},
+"IR Player block": {
+"file": "IR_Player_block.wiki",
+"revid": 105948,
+"kb": 4
+},
+"Impulse responses (IR)": {
+"file": "Impulse_responses_IR_.wiki",
+"revid": 105318,
+"kb": 77
+},
+"Input and impedance block": {
+"file": "Input_and_impedance_block.wiki",
+"revid": 105997,
+"kb": 11
+},
+"Library": {
+"file": "Library.wiki",
+"revid": 97677,
+"kb": 0
+},
+"Looper block": {
+"file": "Looper_block.wiki",
+"revid": 105933,
+"kb": 9
+},
+"MFC-101 MIDI foot controller": {
+"file": "MFC_101_MIDI_foot_controller.wiki",
+"revid": 100565,
+"kb": 32
+},
+"MIDI": {
+"file": "MIDI.wiki",
+"revid": 105418,
+"kb": 46
+},
+"MIDI SysEx": {
+"file": "MIDI_SysEx.wiki",
+"revid": 105458,
+"kb": 118
+},
+"MIDI foot controllers": {
+"file": "MIDI_foot_controllers.wiki",
+"revid": 104505,
+"kb": 168
+},
+"Megatap Delay block": {
+"file": "Megatap_Delay_block.wiki",
+"revid": 105935,
+"kb": 3
+},
+"Mixer block": {
+"file": "Mixer_block.wiki",
+"revid": 105993,
+"kb": 1
+},
+"Modifiers and controllers": {
+"file": "Modifiers_and_controllers.wiki",
+"revid": 105539,
+"kb": 17
+},
+"Multiband Compressor block": {
+"file": "Multiband_Compressor_block.wiki",
+"revid": 105992,
+"kb": 1
+},
+"Multiplexer block": {
+"file": "Multiplexer_block.wiki",
+"revid": 105940,
+"kb": 2
+},
+"Multitap Delay block": {
+"file": "Multitap_Delay_block.wiki",
+"revid": 105967,
+"kb": 6
+},
+"NAM Capture": {
+"file": "NAM_Capture.wiki",
+"revid": 105723,
+"kb": 0
+},
+"NAM block": {
+"file": "NAM_block.wiki",
+"revid": 106653,
+"kb": 17
+},
+"Output block": {
+"file": "Output_block.wiki",
+"revid": 106240,
+"kb": 4
+},
+"Owners Manuals": {
+"file": "Owners_Manuals.wiki",
+"revid": 103895,
+"kb": 5
+},
+"Parametric EQ block": {
+"file": "Parametric_EQ_block.wiki",
+"revid": 105735,
+"kb": 0
+},
+"Phaser block": {
+"file": "Phaser_block.wiki",
+"revid": 106242,
+"kb": 15
+},
+"Pitch block": {
+"file": "Pitch_block.wiki",
+"revid": 106655,
+"kb": 31
+},
+"Plex Delay block": {
+"file": "Plex_Delay_block.wiki",
+"revid": 105969,
+"kb": 3
+},
+"PowerX power supply": {
+"file": "PowerX_power_supply.wiki",
+"revid": 105897,
+"kb": 1
+},
+"Presets": {
+"file": "Presets.wiki",
+"revid": 106241,
+"kb": 73
+},
+"Realtime Analyzer block": {
+"file": "Realtime_Analyzer_block.wiki",
+"revid": 106232,
+"kb": 3
+},
+"Reset hardware": {
+"file": "Reset_hardware.wiki",
+"revid": 106264,
+"kb": 5
+},
+"Resonator block": {
+"file": "Resonator_block.wiki",
+"revid": 106268,
+"kb": 1
+},
+"Reverb block": {
+"file": "Reverb_block.wiki",
+"revid": 106311,
+"kb": 31
+},
+"Ring Modulator block": {
+"file": "Ring_Modulator_block.wiki",
+"revid": 106417,
+"kb": 4
+},
+"Rotary block": {
+"file": "Rotary_block.wiki",
+"revid": 106319,
+"kb": 8
+},
+"Scene MIDI block": {
+"file": "Scene_MIDI_block.wiki",
+"revid": 106322,
+"kb": 1
+},
+"Scenes": {
+"file": "Scenes.wiki",
+"revid": 100486,
+"kb": 0
+},
+"Send and Return blocks": {
+"file": "Send_and_Return_blocks.wiki",
+"revid": 106336,
+"kb": 3
+},
+"Setup menu": {
+"file": "Setup_menu.wiki",
+"revid": 106386,
+"kb": 25
+},
+"Songs and setlists": {
+"file": "Songs_and_setlists.wiki",
+"revid": 106338,
+"kb": 0
+},
+"Soon": {
+"file": "Soon.wiki",
+"revid": 100439,
+"kb": 0
+},
+"Speaker impedance curve": {
+"file": "Speaker_impedance_curve.wiki",
+"revid": 106650,
+"kb": 0
+},
+"Spillover": {
+"file": "Spillover.wiki",
+"revid": 100896,
+"kb": 0
+},
+"Synth block": {
+"file": "Synth_block.wiki",
+"revid": 106347,
+"kb": 6
+},
+"Tempo and metronome": {
+"file": "Tempo_and_metronome.wiki",
+"revid": 106345,
+"kb": 4
+},
+"Ten-Tap Delay block": {
+"file": "Ten_Tap_Delay_block.wiki",
+"revid": 106349,
+"kb": 1
+},
+"Third-party tools": {
+"file": "Third_party_tools.wiki",
+"revid": 106389,
+"kb": 15
+},
+"Tone Match block": {
+"file": "Tone_Match_block.wiki",
+"revid": 106399,
+"kb": 20
+},
+"Tremolo/Panner block": {
+"file": "Tremolo_Panner_block.wiki",
+"revid": 106416,
+"kb": 7
+},
+"Tuner": {
+"file": "Tuner.wiki",
+"revid": 106458,
+"kb": 9
+},
+"USB": {
+"file": "USB.wiki",
+"revid": 111762,
+"kb": 23
+},
+"VP4 virtual pedalboard": {
+"file": "VP4_virtual_pedalboard.wiki",
+"revid": 106593,
+"kb": 40
+},
+"Vocoder block": {
+"file": "Vocoder_block.wiki",
+"revid": 106596,
+"kb": 1
+},
+"Volume/Panner block": {
+"file": "Volume_Panner_block.wiki",
+"revid": 106635,
+"kb": 5
+},
+"Wah block": {
+"file": "Wah_block.wiki",
+"revid": 106640,
+"kb": 8
+},
+"X-Load LB-2 Reactive Load Box": {
+"file": "X_Load_LB_2_Reactive_Load_Box.wiki",
+"revid": 106644,
+"kb": 16
+},
+"Zery uninteresting wiki sandbox": {
+"file": "Zery_uninteresting_wiki_sandbox.wiki",
+"revid": 104772,
+"kb": 30
+}
+}

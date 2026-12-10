@@ -1,0 +1,6 @@
+# 위키 robots.txt 발췌 (2026-12-10 실측 형태)
+User-agent: *
+Crawl-delay: 5
+Disallow: /wiki/api.php
+Disallow: /wiki/index.php?
+Disallow: /wiki/Special:

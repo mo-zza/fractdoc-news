@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { type KV, kvStore } from '../src/store.ts'
 import worker, { type Env, handleScheduled } from '../src/worker.ts'
+import { WIKI_CRON } from '../src/wiki.ts'
 import { FIXTURE_ROUTES, fakeFetch, fx } from './helpers.ts'
 
 /** Map 기반 최소 KV */
@@ -64,6 +65,19 @@ describe('fetch 핸들러', () => {
     expect(res.headers.get('location')).toBe('https://news.example/feed.json')
   })
 
+  it('GET /wiki-sync.json: KV wiki:status를 no-store로, 없으면 503', async () => {
+    const e = env()
+    const none = await worker.fetch(get('/wiki-sync.json'), e)
+    expect(none.status).toBe(503)
+    expect(await none.json()).toEqual({ error: 'no status yet' })
+    e.NEWS.m.set('wiki:status', '{"v":1}')
+    const res = await worker.fetch(get('/wiki-sync.json'), e)
+    expect(res.status).toBe(200)
+    expect(await res.text()).toBe('{"v":1}')
+    expect(res.headers.get('cache-control')).toBe('no-store')
+    expect(res.headers.get('access-control-allow-origin')).toBe('*')
+  })
+
   it('그 외 경로와 POST /run 은 404', async () => {
     expect((await worker.fetch(get('/nope'), env())).status).toBe(404)
     expect((await worker.fetch(new Request('https://news.example/run', { method: 'POST' }), env())).status).toBe(404)
@@ -99,5 +113,39 @@ describe('scheduled', () => {
     } finally {
       globalThis.fetch = real
     }
+  }, 60_000)
+})
+
+describe('worker-dispatch', () => {
+  // 전역 fetch를 막고 호출 URL을 센다. 토큰이 없으면 syncWiki는 fetch 0회 + err 'no token'
+  const withFetch = async (cron: string | undefined) => {
+    const real = globalThis.fetch
+    const urls: string[] = []
+    globalThis.fetch = (async (u: string) => (urls.push(String(u)), new Response('', { status: 503 }))) as unknown as typeof fetch
+    const waited: Promise<unknown>[] = []
+    const e = env()
+    try {
+      await worker.scheduled({ cron }, e, { waitUntil: (p) => void waited.push(p) })
+      await Promise.all(waited)
+    } finally {
+      globalThis.fetch = real
+    }
+    return { e, urls, n: waited.length }
+  }
+
+  it('cron WIKI_CRON → syncWiki만 (뉴스 수집 없음)', async () => {
+    const { e, urls, n } = await withFetch(WIKI_CRON)
+    expect(n).toBe(1)
+    expect(urls).toEqual([])
+    expect(JSON.parse(e.NEWS.m.get('wiki:status') ?? '').err).toBe('no token')
+    expect([...e.NEWS.m.keys()].some((k) => k.startsWith('src:') || k.startsWith('robots:'))).toBe(false)
+  }, 60_000)
+
+  it('그 외 cron → runAll만 (wiki:status 없음)', async () => {
+    const { e, urls } = await withFetch('*/30 * * * *')
+    expect(urls.length).toBeGreaterThan(0)
+    expect(urls.every((u) => u.startsWith('https://forum.fractalaudio.com/'))).toBe(true)
+    expect(e.NEWS.m.has('wiki:status')).toBe(false)
+    expect(e.NEWS.m.has('robots:forum.fractalaudio.com')).toBe(true)
   }, 60_000)
 })

@@ -4,7 +4,7 @@ compatibility_date = "2026-12-01"
 workers_dev = true
 
 [triggers]
-crons = ["*/30 * * * *"]
+crons = ["*/30 * * * *", "15 */3 * * *"] # 두 번째 = WIKI_CRON(src/wiki.ts)
 
 [[kv_namespaces]]
 binding = "NEWS"

@@ -99,7 +99,7 @@ function sameFeed(prevText: string | undefined, next: NewsFeed): boolean {
 }
 
 /** robots.txt를 받아 저장한다. 이전 값 없이 5xx·네트워크 실패면 fail-closed(전체 불허) */
-async function refreshRobots(
+export async function refreshRobots(
   store: Store,
   host: string,
   now: number,

@@ -12,12 +12,15 @@ https://fractdoc-news.<계정>.workers.dev/feed.json
 
 `access-control-allow-origin: *`, `cache-control: public, max-age=300`. 피드가 아직 없으면 503 `{"error":"no feed yet"}`. `/`는 `/feed.json`으로 302. 수동 실행 엔드포인트는 없다.
 
+위키 동기화 상태: `GET /wiki-sync.json` (`cache-control: no-store`). 아직 없으면 503 `{"error":"no status yet"}`.
+
 ## 배포
 
 ```sh
 npm install
 npx wrangler kv namespace create NEWS      # 출력된 id를 wrangler.toml의 [[kv_namespaces]] id에 기입
 npx wrangler secret put ANTHROPIC_API_KEY  # 선택. 없으면 번역 없이 피드를 낸다
+npx wrangler secret put GITHUB_TOKEN       # 위키 동기화용 fine-grained PAT. 아래 '위키 동기화' 참조
 npm run deploy
 ```
 
@@ -44,6 +47,7 @@ npm run typecheck      # tsc --noEmit
   캐시(KV `translations`)에 없는 제목만 한 번에 최대 60건 1회 호출하며, 응답 검증에 하나라도 실패하면 그 배치는 버린다. 키가 없거나 실패하면 `tr` 없이 피드를 낸다.
   하루 약 50건 기준 월 $0.3 이하. Worker secret 이름은 `ANTHROPIC_API_KEY`. 현재 피드에 없고 14일 지난 캐시는 지운다.
 - 첫 실행(KV 비어 있음)은 전부 새로 수집한다.
+- 위키 동기화는 아래 '위키 동기화' 절.
 
 ## 데이터 모델
 
@@ -64,3 +68,23 @@ npm run typecheck      # tsc --noEmit
 - 시작 시 `robots.txt`를 받아 7일간 캐시하고, 우리 UA 그룹(없으면 `*`)의 `Disallow` 경로는 요청하지 않는다. `robots.txt`를 확인하지 못하면(5xx·네트워크 실패, 이전 값 없음) 확인될 때까지 전부 불허(fail-closed)하고 1시간 뒤 재시도한다.
 - 요청은 순차이며 요청 사이 2초 이상 둔다. 30분 주기로 20건 정도이며 공개 RSS와 포럼 목록 1페이지만 읽는다. 로그인·검색·`/whats-new/` 등은 건드리지 않는다.
 - 수집한 글의 제목·링크·작성자·수치만 저장하고 본문은 저장하지 않는다. 원문은 항상 포럼 링크로 연결한다.
+
+## 위키 동기화 (설계서 §18)
+
+두 번째 cron `15 */3 * * *`(`WIKI_CRON`, 3시간)이 `wiki.fractalaudio.com`의 추적 페이지 revid를 조회해 `mo-zza/fractdoc` main의 `data/raw/wiki/`에 **원자적 1커밋**(`.wiki` n개 + `index.json`)을 만든다. 재생성·배포는 Vercel 빌드가 한다. 뉴스 cron과 별도 invocation이라 서브요청 한도가 분리된다. 코드는 `src/wiki.ts`.
+
+흐름: GitHub `main` head·`data/raw/wiki/index.json`(마지막 동기화 revid의 유일한 원천) 읽기 → 위키 `api.php` revid 조회(50개 배치) → 바뀐 페이지만 본문 `revids=` 1회 → Git Data API(tree → commit → ref PATCH `force:false`) → KV status → 사이트 `/build.json`으로 배포 반영 판정. 커밋 제목은 `wiki-sync: n pages (…)`, author는 생략(토큰 소유자). 커밋이 실패하면 index.json이 그대로라 다음 틱이 같은 페이지를 다시 잡는다.
+
+- **틱당 본문 상한**: 기본 1MB(`CAP_MAX`). 넘으면 index 순서로 자르고 나머지는 `pending`(최소 1개는 항상 받는다).
+- **자가 회복**: 위험 작업 전에 KV `wiki:attempts.open`에 표식을 남긴다. 다음 틱에 표식이 남아 있으면 직전 실행이 죽은 것(CPU 초과 등)이다. cap을 절반(최소 100KB)으로 줄이고, 같은 페이지·같은 revid에서 3번 죽으면 `skipped`(`died 3x @<revid>`)로 건너뛴다. 위키에 새 revid가 생기면 다시 시도한다. 정상 커밋하면 cap이 2배로 회복된다.
+- `site`는 사이트 `/build.json`을 그대로 옮긴 값이다(`wikiTs`, `builtAt`, `orphans` = i18n 고아 키 수. 0이 아니면 정리가 필요하다는 경고).
+- 3xx 응답은 따라가지 않고 오류(`wiki 301`)로 처리한다(허락 범위 우회 방지). api.php가 200이라도 `query`가 없으면(레이트리밋 등) `wiki parse` 오류다.
+- **deploy**: `live`(사이트 `wikiTs` ≥ 커밋 `maxTs`) / `pending`(커밋 30분 이내) / `stale`(30분 넘게 미반영 = 빌드 실패·게이트 위반·Hobby Blocked). 사이트 조회 실패는 `deploy`를 갱신하지 않고 `err`로도 남기지 않는다.
+- **KV 키**: `wiki:status`(`/wiki-sync.json`), `wiki:attempts`, `robots:wiki.fractalaudio.com`(7일 캐시). 변경 없는 틱은 서브요청 약 7회(GitHub 3 + 위키 3 + 사이트 1), 변경 틱은 최대 12회.
+- **시크릿** `GITHUB_TOKEN`: fine-grained PAT, Resource owner `mo-zza`, 저장소 `mo-zza/fractdoc` 1개, **Contents: Read and write만**. 토큰은 `Authorization: Bearer`로만 보내고 로그·status에 남기지 않는다. 없으면 fetch 없이 status `err: "no token"`이다.
+- **status.err**: 단계와 상태코드만(`wiki 403`·`github 401 ref`·`github 422 ref`·`robots`·`no token`). 응답 본문은 담지 않는다. 오류가 나도 throw하지 않는다.
+- 위키 UA는 `WIKI_UA`(`src/wiki.ts` 상수 1곳). 위키 요청 사이 5초(Crawl-delay)를 둔다.
+
+### 위키 robots 예외와 근거
+
+위키 robots.txt는 `User-agent: *`에 `Disallow: /wiki/api.php`를 둔다. **wiki maintainer(포럼 닉 Yek)가 2026-12-10 Fractdoc 운영자에게 봇 접근을 허락했다**(범위: `/wiki/api.php`, 3시간마다 수 회 요청, Crawl-delay 준수). 그래서 코드의 `ROBOTS_CONSENT`에 **`wiki.fractalaudio.com` + `/wiki/api.php` 한 쌍만** 정확 일치로 통과시킨다(접두 `/wiki/api.php2`, 다른 호스트·경로는 통과하지 않는다). 그 외에는 기존대로 robots를 따르고 확인 실패 시 fail-closed다. 본문은 `index.php?action=raw`(robots 금지)가 아니라 허락된 api.php로만 받는다. 허락이 철회되면 `ROBOTS_CONSENT`의 항목을 지우고 배포한다(즉시 fail-closed).
