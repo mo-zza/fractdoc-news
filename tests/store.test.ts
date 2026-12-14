@@ -45,6 +45,16 @@ describe('파일 상태 저장소', () => {
     expect(existsSync(join(dir, 'public', '.nojekyll'))).toBe(true)
   })
 
+  it('아카이브는 public/archive/<name>.txt (콜론은 하이픈)', async () => {
+    const s = fileStore(dir)
+    expect(await s.readArchive('2026-12:w1')).toBeUndefined()
+    await s.writeArchive('2026-12:w1', 'x')
+    await s.writeArchive('index', '{}')
+    expect(await s.readArchive('2026-12:w1')).toBe('x')
+    expect(existsSync(join(dir, 'public', 'archive', '2026-12-w1.txt'))).toBe(true)
+    expect(existsSync(join(dir, 'public', 'archive', 'index.txt'))).toBe(true)
+  })
+
   it('실제 파일 위에서 전체 수집 → 두 번째 실행은 아무 파일도 바꾸지 않는다', async () => {
     const T0 = Date.parse('2026-12-09T05:10:00Z')
     const fetchFn = () =>

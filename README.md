@@ -12,6 +12,11 @@ https://fractdoc-news.<계정>.workers.dev/feed.json
 
 `access-control-allow-origin: *`, `cache-control: public, max-age=300`. 피드가 아직 없으면 503 `{"error":"no feed yet"}`. `/`는 `/feed.json`으로 302. 수동 실행 엔드포인트는 없다.
 
+아카이브(설계서 23.2.6): 피드에서 빠진 글도 월 단위로 남긴다. 월 = `publishedAt`(UTC).
+
+- `GET /archive/index.json` — `{ v: 1, months: [내림차순], counts: { 'YYYY-MM': { news, issues, releases } } }`. 아직 없으면 200 `{"v":1,"months":[],"counts":{}}`. `max-age=300`.
+- `GET /archive/YYYY-MM.json` — `{ v: 1, month, news, issues, releases }`(항목 = 피드 항목 − `views`·`score`·`sticky`, 섹션 안 publishedAt → id 내림차순). 없는 달은 404 `{"error":"no such month"}`. 현재 UTC 월 이상은 `max-age=300`, 과거월 200은 `max-age=86400, stale-while-revalidate=604800`, 404는 `max-age=300`. 형식이 틀린 경로(`2026-13` 등)는 기존 404 `not found`. 둘 다 CORS `*`.
+
 위키 동기화 상태: `GET /wiki-sync.json` (`cache-control: no-store`). 아직 없으면 503 `{"error":"no status yet"}`.
 
 ## 배포
@@ -61,6 +66,9 @@ npm run typecheck      # tsc --noEmit
 - KV `src:<id>`: 소스 20개(`rss-59`, `rss-all`, `list-*`, `rel-*`)별 `{ rows, raw, okAt?, err?, errAt?, probe? }`.
 - KV `robots:<host>`: 호스트별 robots.txt Disallow 캐시(7일).
 - KV `translations`: `{ v: 1, items: { [id]: { ko, ja, at } } }` 제목 번역 캐시.
+- KV `archive:<YYYY-MM>:w1..w5`: 주 단위 chunk(UTC 일 1–7 / 8–14 / 15–21 / 22–28 / 29–31). 3줄 텍스트 — 1줄 news, 2줄 issues, 3줄 releases, 각 줄은 compact JSON 배열. 라우트는 JSON 파싱 없이 줄을 이어 붙여 월 문서를 만든다(w5 → w1 = 최신순).
+- KV `archive:<YYYY-MM>:ids`: `{ id: [chunk 번호, 섹션] }`. 월 안 id는 유일하다 — 이미 있는 id는 처음 기록된 chunk·publishedAt을 유지한다(월 간 중복은 허용).
+- KV `archive:index`: 위 index 원문. 피드가 바뀐 run에서만 병합하고, 문자열이 바뀐 키만 쓴다(chunk → ids → index 순). 로컬 `node src/cli.ts`는 `public/archive/<name>.txt`에 쓴다.
 
 ## 포럼 robots.txt 준수
 

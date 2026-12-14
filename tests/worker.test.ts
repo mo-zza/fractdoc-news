@@ -84,6 +84,64 @@ describe('fetch 핸들러', () => {
   })
 })
 
+describe('archive 라우트', () => {
+  const cur = new Date().toISOString().slice(0, 7)
+  const chunk = (id: string) => `[{"id":"${id}"}]\n[]\n[]`
+  const seed = (e: ReturnType<typeof env>, m: string) => {
+    e.NEWS.m.set(`archive:${m}:w1`, chunk('a'))
+    e.NEWS.m.set(`archive:${m}:w3`, chunk('b'))
+  }
+
+  it('index: 없으면 200 빈 index, 있으면 원문. CORS·max-age=300', async () => {
+    const e = env()
+    const none = await worker.fetch(get('/archive/index.json'), e)
+    expect(none.status).toBe(200)
+    expect(await none.json()).toEqual({ v: 1, months: [], counts: {} })
+    expect(none.headers.get('access-control-allow-origin')).toBe('*')
+    expect(none.headers.get('cache-control')).toBe('public, max-age=300')
+    e.NEWS.m.set('archive:index', '{"v":1,"months":["2026-12"],"counts":{}}')
+    expect(await (await worker.fetch(get('/archive/index.json'), e)).text()).toBe('{"v":1,"months":["2026-12"],"counts":{}}')
+  })
+
+  it('월: chunk 5개를 조립해 200, 현재월은 max-age=300, 과거월은 86400+swr', async () => {
+    const e = env()
+    seed(e, cur)
+    seed(e, '2020-01')
+    const now = await worker.fetch(get(`/archive/${cur}.json`), e)
+    expect(now.status).toBe(200)
+    expect(await now.json()).toEqual({ v: 1, month: cur, news: [{ id: 'b' }, { id: 'a' }], issues: [], releases: [] })
+    expect(now.headers.get('cache-control')).toBe('public, max-age=300')
+    expect(now.headers.get('access-control-allow-origin')).toBe('*')
+    const past = await worker.fetch(get('/archive/2020-01.json'), e)
+    expect(past.headers.get('cache-control')).toBe('public, max-age=86400, stale-while-revalidate=604800')
+  })
+
+  it('없는 유효 월은 404 JSON + CORS + max-age=300 (과거월도), 형식 틀리면 기존 404 text', async () => {
+    const e = env()
+    for (const m of ['2099-01', '2020-01']) {
+      const res = await worker.fetch(get(`/archive/${m}.json`), e)
+      expect(res.status).toBe(404)
+      expect(await res.json()).toEqual({ error: 'no such month' })
+      expect(res.headers.get('access-control-allow-origin')).toBe('*')
+      expect(res.headers.get('cache-control')).toBe('public, max-age=300')
+    }
+    for (const p of ['/archive/2026-13.json', '/archive/x.json', '/archive/']) {
+      const res = await worker.fetch(get(p), e)
+      expect(res.status).toBe(404)
+      expect(await res.text()).toBe('not found')
+    }
+  })
+
+  it('kvStore 키 = archive:<name>', async () => {
+    const kv = fakeKv()
+    const s = kvStore(kv)
+    expect(await s.readArchive('2026-12:w1')).toBeUndefined()
+    await s.writeArchive('2026-12:w1', 'x')
+    expect(kv.m.get('archive:2026-12:w1')).toBe('x')
+    expect(await s.readArchive('2026-12:w1')).toBe('x')
+  })
+})
+
 describe('scheduled', () => {
   const deps = () => ({
     fetchFn: fakeFetch((u) => (FIXTURE_ROUTES[u] ? { body: fx(FIXTURE_ROUTES[u]) } : undefined)),

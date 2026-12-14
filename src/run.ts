@@ -1,4 +1,5 @@
 // 1회 전체 수집: robots 확인 → 소스 20개를 2초 간격으로 순차 요청 → 상태 파일 갱신 → public/feed.json 생성.
+import { archiveFeed } from './archive.ts'
 import { isAllowed, parseForumList, parseForumRss, parseRobots } from './parse.ts'
 import {
   buildFeed,
@@ -36,6 +37,9 @@ export interface Store {
   writeTranslations(c: TranslationCache): Promise<void>
   readFeed(): Promise<string | undefined>
   writeFeed(text: string): Promise<void>
+  /** name = 'index' | `${m}:w${n}` | `${m}:ids` (src/archive.ts) */
+  readArchive(name: string): Promise<string | undefined>
+  writeArchive(name: string, text: string): Promise<void>
 }
 
 export interface RunOptions {
@@ -217,5 +221,7 @@ export async function runAll(store: Store, opts: RunOptions = {}): Promise<RunRe
   if (JSON.stringify(cache) !== before) await store.writeTranslations(cache)
   const feedChanged = !sameFeed(await store.readFeed(), feed)
   if (feedChanged) await store.writeFeed(`${JSON.stringify(feed, null, 2)}\n`)
+  // writeFeed 뒤: 아카이브가 실패해도 피드는 이미 저장됐고, 다음 변경 run에 같은 항목이 들어와 회복된다
+  if (feedChanged) await archiveFeed(store, feed).catch((e) => console.log(`archive: ${e instanceof Error ? e.message.slice(0, 120) : 'error'}`))
   return { feed, feedChanged, requests, results }
 }

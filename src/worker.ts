@@ -1,5 +1,6 @@
 // Cloudflare Worker: cron(30분)이 수집해 KV에 쓰고, fetch가 /feed.json으로 서빙한다.
 // 두 번째 cron(WIKI_CRON, 3시간)은 위키 → GitHub 동기화(src/wiki.ts). 상태는 /wiki-sync.json
+import { joinMonth } from './archive.ts'
 import { type RunOptions, runAll } from './run.ts'
 import { type KV, kvStore } from './store.ts'
 import { syncWiki, WIKI_CRON } from './wiki.ts'
@@ -36,6 +37,19 @@ export default {
       return status
         ? new Response(status, { headers: { ...FEED_HEADERS, 'cache-control': 'no-store' } })
         : new Response('{"error":"no status yet"}', { status: 503, headers: { ...FEED_HEADERS, 'cache-control': 'no-store' } })
+    }
+    if (pathname === '/archive/index.json') {
+      const index = (await env.NEWS.get('archive:index')) ?? '{"v":1,"months":[],"counts":{}}'
+      return new Response(index, { headers: FEED_HEADERS })
+    }
+    const month = /^\/archive\/(\d{4}-(?:0[1-9]|1[0-2]))\.json$/.exec(pathname)?.[1]
+    if (month) {
+      const weeks = await Promise.all([1, 2, 3, 4, 5].map((n) => env.NEWS.get(`archive:${month}:w${n}`).then((t) => t ?? undefined)))
+      const body = joinMonth(month, weeks)
+      // 과거월 200만 길게 캐시한다(현재월 이상·404는 5분)
+      const past = month < new Date().toISOString().slice(0, 7)
+      const cache = body && past ? 'public, max-age=86400, stale-while-revalidate=604800' : FEED_HEADERS['cache-control']
+      return new Response(body ?? '{"error":"no such month"}', { status: body ? 200 : 404, headers: { ...FEED_HEADERS, 'cache-control': cache } })
     }
     if (pathname !== '/feed.json') return new Response('not found', { status: 404 })
     const feed = await env.NEWS.get('feed')

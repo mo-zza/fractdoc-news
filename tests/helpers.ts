@@ -13,6 +13,7 @@ export const fx = (name: string) =>
 export function memoryStore() {
   const sources = new Map<string, SourceState>()
   const robots = new Map<string, RobotsState>()
+  const archive = new Map<string, string>()
   let feed: string | undefined
   let translations: TranslationCache | undefined
   const store: Store & {
@@ -21,12 +22,21 @@ export function memoryStore() {
     robots: Map<string, RobotsState>
     feed: () => string | undefined
     translations: () => TranslationCache | undefined
+    archive: Map<string, string>
   } = {
     writes: 0,
     sources,
     robots,
     feed: () => feed,
     translations: () => translations,
+    archive,
+    async readArchive(name) {
+      return archive.get(name)
+    },
+    async writeArchive(name, text) {
+      store.writes++
+      archive.set(name, text)
+    },
     async readTranslations() {
       return translations && structuredClone(translations)
     },

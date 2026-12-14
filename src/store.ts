@@ -34,6 +34,7 @@ export function fileStore(root: string): Store {
   const robotsFile = join(root, 'state', 'robots.json')
   const trFile = join(root, 'state', 'translations.json')
   const feedFile = join(root, 'public', 'feed.json')
+  const archiveFile = (name: string) => join(root, 'public', 'archive', `${name.replaceAll(':', '-')}.txt`)
   return {
     readSource: (id) => readJson<SourceState>(src(id)),
     writeSource: (id, s) => writeText(src(id), json(s)),
@@ -46,6 +47,8 @@ export function fileStore(root: string): Store {
     },
     readTranslations: () => readJson<TranslationCache>(trFile),
     writeTranslations: (c) => writeText(trFile, json(c)),
+    readArchive: (name) => readText(archiveFile(name)),
+    writeArchive: (name, text) => writeText(archiveFile(name), text),
     readFeed: () => readText(feedFile),
     async writeFeed(text) {
       await writeText(feedFile, text)
@@ -56,7 +59,7 @@ export function fileStore(root: string): Store {
   }
 }
 
-/** Workers KV 저장소 (운영). 키: src:<id>, robots:<host>, feed, translations. 값은 JSON 문자열 */
+/** Workers KV 저장소 (운영). 키: src:<id>, robots:<host>, feed, translations, archive:index, archive:<m>:w1..w5, archive:<m>:ids. 값은 JSON 문자열 */
 export interface KV {
   get(key: string): Promise<string | null>
   put(key: string, value: string): Promise<void>
@@ -84,5 +87,9 @@ export function kvStore(kv: KV): Store {
       return (await kv.get('feed')) ?? undefined
     },
     writeFeed: (text) => kv.put('feed', text),
+    async readArchive(name) {
+      return (await kv.get(`archive:${name}`)) ?? undefined
+    },
+    writeArchive: (name, text) => kv.put(`archive:${name}`, text),
   }
 }

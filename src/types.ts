@@ -63,3 +63,11 @@ export interface TranslationCache {
   v: 1
   items: Record<string, { ko: string; ja: string; at: string }>
 }
+
+// 아카이브(설계서 23.2.6). 항목 = 피드 항목 − views·score·sticky
+export type ArchiveItem = Omit<NewsItem, 'views' | 'score' | 'sticky'>
+export type Section = 'news' | 'issues' | 'releases'
+export type Chunk = Record<Section, ArchiveItem[]>
+/** `archive:<m>:ids` — id → [주 chunk 번호 1..5, 섹션] */
+export type MonthIds = Record<string, [number, Section]>
+export type ArchiveIndex = { v: 1; months: string[]; counts: Record<string, Record<Section, number>> }
