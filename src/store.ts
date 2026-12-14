@@ -49,6 +49,8 @@ export function fileStore(root: string): Store {
     writeTranslations: (c) => writeText(trFile, json(c)),
     readArchive: (name) => readText(archiveFile(name)),
     writeArchive: (name, text) => writeText(archiveFile(name), text),
+    readWarm: () => readText(join(root, 'state', 'warm-builtat.txt')),
+    writeWarm: (t) => writeText(join(root, 'state', 'warm-builtat.txt'), t),
     readFeed: () => readText(feedFile),
     async writeFeed(text) {
       await writeText(feedFile, text)
@@ -59,7 +61,7 @@ export function fileStore(root: string): Store {
   }
 }
 
-/** Workers KV 저장소 (운영). 키: src:<id>, robots:<host>, feed, translations, archive:index, archive:<m>:w1..w5, archive:<m>:ids. 값은 JSON 문자열 */
+/** Workers KV 저장소 (운영). 키: src:<id>, robots:<host>, feed, translations, archive:index, archive:<m>:w1..w5, archive:<m>:ids, warm:builtAt(평문). 값은 JSON 문자열 */
 export interface KV {
   get(key: string): Promise<string | null>
   put(key: string, value: string): Promise<void>
@@ -91,5 +93,9 @@ export function kvStore(kv: KV): Store {
       return (await kv.get(`archive:${name}`)) ?? undefined
     },
     writeArchive: (name, text) => kv.put(`archive:${name}`, text),
+    async readWarm() {
+      return (await kv.get('warm:builtAt')) ?? undefined
+    },
+    writeWarm: (t) => kv.put('warm:builtAt', t),
   }
 }

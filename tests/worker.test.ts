@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { type KV, kvStore } from '../src/store.ts'
 import worker, { type Env, handleScheduled } from '../src/worker.ts'
+import { WARM_CRON } from '../src/warm.ts'
 import { WIKI_CRON } from '../src/wiki.ts'
 import { FIXTURE_ROUTES, fakeFetch, fx } from './helpers.ts'
 
@@ -197,6 +198,13 @@ describe('worker-dispatch', () => {
     expect(urls).toEqual([])
     expect(JSON.parse(e.NEWS.m.get('wiki:status') ?? '').err).toBe('no token')
     expect([...e.NEWS.m.keys()].some((k) => k.startsWith('src:') || k.startsWith('robots:'))).toBe(false)
+  }, 60_000)
+
+  it('cron WARM_CRON → warmSite만 (build.json 1건, 수집·위키 없음)', async () => {
+    const { e, urls, n } = await withFetch(WARM_CRON)
+    expect(n).toBe(1)
+    expect(urls).toEqual(['https://www.fractdoc.com/build.json'])
+    expect(e.NEWS.m.size).toBe(0)
   }, 60_000)
 
   it('그 외 cron → runAll만 (wiki:status 없음)', async () => {

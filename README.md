@@ -77,6 +77,11 @@ npm run typecheck      # tsc --noEmit
 - 요청은 순차이며 요청 사이 2초 이상 둔다. 30분 주기로 19건 정도이며 공개 RSS와 포럼 목록 1페이지만 읽는다. 로그인·검색·`/whats-new/` 등은 건드리지 않는다.
 - 수집한 글의 제목·링크·작성자·수치만 저장하고 본문은 저장하지 않는다. 원문은 항상 포럼 링크로 연결한다.
 
+## 캐시 워밍
+
+세 번째 cron `*/10 * * * *`(`WARM_CRON`)이 `https://www.fractdoc.com/build.json`의 `builtAt`을 KV `warm:builtAt`과 비교한다. 같으면 요청 1건으로 끝낸다. 바뀌었으면(= 새 배포) 사이트 빌드가 생성한 `/warm.txt`(줄마다 `/`로 시작하는 경로, `#` 주석 가능)의 URL을 5개씩 한 번씩 GET해 Vercel CDN 캐시를 채우고 `builtAt`을 저장한다. 배포 직후 첫 방문자가 느린 것을 막는 용도다.
+한도: 무료 플랜 서브요청 50회 → 목록은 앞 **45개**만 쓴다(build.json·warm.txt 포함 최대 47회). 개별 실패는 삼키고 `fail`로만 센다. build.json·warm.txt 조회 실패는 로그만 남기고 다음 틱에 다시 시도한다. 코드는 `src/warm.ts`.
+
 ## 위키 동기화 (설계서 §18)
 
 두 번째 cron `15 */3 * * *`(`WIKI_CRON`, 3시간)이 `wiki.fractalaudio.com`의 추적 페이지 revid를 조회해 `mo-zza/fractdoc` main의 `data/raw/wiki/`에 **원자적 1커밋**(`.wiki` n개 + `index.json`)을 만든다. 재생성·배포는 Vercel 빌드가 한다. 뉴스 cron과 별도 invocation이라 서브요청 한도가 분리된다. 코드는 `src/wiki.ts`.

@@ -40,6 +40,9 @@ export interface Store {
   /** name = 'index' | `${m}:w${n}` | `${m}:ids` (src/archive.ts) */
   readArchive(name: string): Promise<string | undefined>
   writeArchive(name: string, text: string): Promise<void>
+  /** 캐시 워밍을 마친 사이트 builtAt (src/warm.ts) */
+  readWarm(): Promise<string | undefined>
+  writeWarm(builtAt: string): Promise<void>
 }
 
 export interface RunOptions {

@@ -1,9 +1,11 @@
 // Cloudflare Worker: cron(30분)이 수집해 KV에 쓰고, fetch가 /feed.json으로 서빙한다.
 // 두 번째 cron(WIKI_CRON, 3시간)은 위키 → GitHub 동기화(src/wiki.ts). 상태는 /wiki-sync.json
+// 세 번째 cron(WARM_CRON, 10분)은 사이트 배포 변화 시 CDN 캐시 워밍(src/warm.ts)
 import { joinMonth } from './archive.ts'
 import { type RunOptions, runAll } from './run.ts'
 import { type KV, kvStore } from './store.ts'
 import { syncWiki, WIKI_CRON } from './wiki.ts'
+import { WARM_CRON, warmSite } from './warm.ts'
 
 export interface Env {
   NEWS: KV
@@ -26,6 +28,15 @@ const FEED_HEADERS = {
 // workers-types는 Node 타입(URL 등)과 충돌해 쓰지 않고 필요한 모양만 적는다
 export default {
   async scheduled(event: { cron?: string }, env: Env, ctx: { waitUntil(p: Promise<unknown>): void }) {
+    if (event.cron === WARM_CRON) {
+      ctx.waitUntil(
+        warmSite(kvStore(env.NEWS)).then(
+          (r) => console.log('warm', JSON.stringify(r)),
+          (e) => console.error('warm failed', e),
+        ),
+      )
+      return
+    }
     ctx.waitUntil(event.cron === WIKI_CRON ? syncWiki(env) : handleScheduled(env))
   },
   async fetch(req: Request, env: Env) {

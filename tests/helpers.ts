@@ -15,6 +15,7 @@ export function memoryStore() {
   const robots = new Map<string, RobotsState>()
   const archive = new Map<string, string>()
   let feed: string | undefined
+  let warm: string | undefined
   let translations: TranslationCache | undefined
   const store: Store & {
     writes: number
@@ -57,6 +58,13 @@ export function memoryStore() {
     async writeRobots(host, r) {
       store.writes++
       robots.set(host, r)
+    },
+    async readWarm() {
+      return warm
+    },
+    async writeWarm(t) {
+      store.writes++
+      warm = t
     },
     async readFeed() {
       return feed
