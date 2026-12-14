@@ -42,12 +42,12 @@ npm test               # 픽스처 기반 테스트
 npm run typecheck      # tsc --noEmit
 ```
 
-한 번 실행하면 요청 사이 2초를 두고 20건(robots.txt가 만료됐으면 +1건)을 순차로 보낸다. 약 45초 걸린다.
+한 번 실행하면 요청 사이 2초를 두고 19건(robots.txt가 만료됐으면 +1건)을 순차로 보낸다. 약 45초 걸린다.
 
 ## 동작
 
 - `src/worker.ts`: cron `*/30 * * * *`이 `runAll`을 돌려 KV(`src:<id>`, `robots:<host>`, `translations`, `feed`)를 갱신한다. fetch 핸들러는 KV `feed`를 서빙한다.
-- 변경 판정은 `generatedAt`과 이슈 `score`(시간 감쇠로 매번 달라짐)를 제외하고 비교한다. 소스별 `okAt`은 6시간마다만 갱신해 KV 쓰기를 억제한다.
+- 변경 판정은 `generatedAt`을 제외하고 비교한다. 소스별 `okAt`은 6시간마다만 갱신해 KV 쓰기를 억제한다.
 - 번역: 뉴스·이슈 제목(릴리스 제외)을 Claude API(`claude-haiku-5-5`)로 ko·ja 번역해 항목의 `tr: { ko?, ja? }`에 싣는다(`title`은 영어 원문 그대로).
   캐시(KV `translations`)에 없는 제목만 한 번에 최대 60건 1회 호출하며, 응답 검증에 하나라도 실패하면 그 배치는 버린다. 키가 없거나 실패하면 `tr` 없이 피드를 낸다.
   하루 약 50건 기준 월 $0.3 이하. Worker secret 이름은 `ANTHROPIC_API_KEY`. 현재 피드에 없고 14일 지난 캐시는 지운다.
@@ -59,11 +59,11 @@ npm run typecheck      # tsc --noEmit
 `src/types.ts`가 계약이다. 프론트는 `parseFeed`로 아래 모양을 검증한다.
 
 - `feed.json` = `{ v: 1, generatedAt, news, issues, releases }`. 각 섹션은 `{ items, sources, failing, oldestOkAt, status?, probe? }`.
-  - `news`: 전체 포럼 최신 + News 포럼 (릴리스·이슈에 이미 나온 글·잡담/거래/번역/벤더 포럼 제외), 최신순 10건.
-  - `issues`: 제품 포럼 목록 7개에서 고정글·72시간 넘게 조용한 글을 빼고 `(2·ln(1+replies) + ln(1+views)) · 0.5^(경과h/48)` 점수 상위 8건.
+  - `news`(=공지): News 게시판(`rss-59`)만. 마지막 활동 60일 이내, 릴리스로 분류된 글 제외, 마지막 활동 내림차순 8건(고정글 포함, `publishedAt`은 시작일).
+  - `issues`(=화제): 기기 토론 게시판 6개(News 제외)에서 고정글·공식 작성자·답글 3 미만·릴리스·공지 글을 빼고, 시작일 72시간 이내를 답글 수 내림차순(같으면 마지막 답글) 8건. 5건 미만이면 같은 규칙을 7일 창으로 다시 돌린다. 점수 없음.
   - `releases`: 공식 계정(`OFFICIAL`)의 펌웨어·편집기·Fractal-Bot 릴리스. 제목 정규식 + 작성자로 판별, 소스당 180일·20개 누적, 피드에는 최신 8건. 판별이 전부 실패하면 `status: "unclassified"` + `probe`.
   - `failing` = 마지막 시도가 실패한 소스 수. 실패해도 마지막 성공본을 유지한다.
-- KV `src:<id>`: 소스 20개(`rss-59`, `rss-all`, `list-*`, `rel-*`)별 `{ rows, raw, okAt?, err?, errAt?, probe? }`.
+- KV `src:<id>`: 소스 19개(`rss-59`, `list-*`, `rel-*`)별 `{ rows, raw, okAt?, err?, errAt?, probe? }`.
 - KV `robots:<host>`: 호스트별 robots.txt Disallow 캐시(7일).
 - KV `translations`: `{ v: 1, items: { [id]: { ko, ja, at } } }` 제목 번역 캐시.
 - KV `archive:<YYYY-MM>:w1..w5`: 주 단위 chunk(UTC 일 1–7 / 8–14 / 15–21 / 22–28 / 29–31). 3줄 텍스트 — 1줄 news, 2줄 issues, 3줄 releases, 각 줄은 compact JSON 배열. 라우트는 JSON 파싱 없이 줄을 이어 붙여 월 문서를 만든다(w5 → w1 = 최신순).
@@ -74,7 +74,7 @@ npm run typecheck      # tsc --noEmit
 
 - UA: `fractdoc-news/1.0 (+https://github.com/mo-zza/fractdoc-news)`.
 - 시작 시 `robots.txt`를 받아 7일간 캐시하고, 우리 UA 그룹(없으면 `*`)의 `Disallow` 경로는 요청하지 않는다. `robots.txt`를 확인하지 못하면(5xx·네트워크 실패, 이전 값 없음) 확인될 때까지 전부 불허(fail-closed)하고 1시간 뒤 재시도한다.
-- 요청은 순차이며 요청 사이 2초 이상 둔다. 30분 주기로 20건 정도이며 공개 RSS와 포럼 목록 1페이지만 읽는다. 로그인·검색·`/whats-new/` 등은 건드리지 않는다.
+- 요청은 순차이며 요청 사이 2초 이상 둔다. 30분 주기로 19건 정도이며 공개 RSS와 포럼 목록 1페이지만 읽는다. 로그인·검색·`/whats-new/` 등은 건드리지 않는다.
 - 수집한 글의 제목·링크·작성자·수치만 저장하고 본문은 저장하지 않는다. 원문은 항상 포럼 링크로 연결한다.
 
 ## 위키 동기화 (설계서 §18)

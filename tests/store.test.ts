@@ -62,7 +62,7 @@ describe('파일 상태 저장소', () => {
     const opts = { sleep: async () => {} }
     const r1 = await runAll(fileStore(dir), { ...opts, now: T0, fetchFn: fetchFn() })
     expect(r1.feedChanged).toBe(true)
-    expect(readdirSync(join(dir, 'state', 'sources')).sort()).toHaveLength(20)
+    expect(readdirSync(join(dir, 'state', 'sources')).sort()).toHaveLength(19)
 
     const snap = () =>
       [
@@ -75,7 +75,7 @@ describe('파일 상태 저장소', () => {
     const before = snap()
     const r2 = await runAll(fileStore(dir), { ...opts, now: T0 + 30 * 60_000, fetchFn: fetchFn() })
     expect(r2.feedChanged).toBe(false)
-    expect(r2.requests).toBe(20)
+    expect(r2.requests).toBe(19)
     expect(snap()).toBe(before)
   })
 })

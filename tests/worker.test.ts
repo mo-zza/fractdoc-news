@@ -151,7 +151,7 @@ describe('scheduled', () => {
   it('handleScheduled가 수집해 KV에 feed·robots·src를 채운다 (키 없으면 번역 없이)', async () => {
     const e = env()
     const r = await handleScheduled(e, deps())
-    expect(r.requests).toBe(21)
+    expect(r.requests).toBe(20)
     const feed = JSON.parse(e.NEWS.m.get('feed') ?? '')
     expect(feed.v).toBe(1)
     expect(feed.news.items.length).toBeGreaterThan(0)

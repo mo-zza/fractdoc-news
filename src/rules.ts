@@ -1,4 +1,4 @@
-// 순수 함수: 소스 목록·릴리스 판별·점수·피드 병합 (설계서 §16.4). I/O 없음.
+// 순수 함수: 소스 목록·릴리스 판별·피드 병합 (설계서 §16.4). I/O 없음.
 import type { ForumRef } from './parse.ts'
 import type { NewsFeed, NewsItem, NewsSection, SourceState } from './types.ts'
 
@@ -53,18 +53,9 @@ function forumJob(kind: 'rss' | 'list' | 'rel', fid: number): Job {
   }
 }
 
-/** 포럼 전체 최신 RSS (오늘의 뉴스 합류용) */
-const RSS_ALL_JOB: Job = {
-  id: 'rss-all',
-  kind: 'rss',
-  host: FORUM_HOST,
-  url: `https://${FORUM_HOST}/forums/-/index.rss`,
-}
-
-/** 20개 소스. 한 번 실행에 전부 수집한다 (rss 2 + list 7 + rel 11) */
+/** 19개 소스. 한 번 실행에 전부 수집한다 (rss 1 + list 7 + rel 11) */
 export const JOBS: Job[] = [
   forumJob('rss', 59),
-  RSS_ALL_JOB,
   ...LIST_IDS.map((f) => forumJob('list', f)),
   ...REL_IDS.map((f) => forumJob('rel', f)),
 ]
@@ -100,18 +91,6 @@ export function mergeReleases(prev: NewsItem[], fresh: NewsItem[], now: number):
     .filter((r) => now - Date.parse(r.publishedAt) <= 180 * DAY)
     .sort((a, b) => b.publishedAt.localeCompare(a.publishedAt))
     .slice(0, 20)
-}
-
-// ── 이슈 점수 ────────────────────────────────────────────────
-
-/** 잡담·거래·번역·벤더 포럼(카테고리 이름 기준). 이슈·오늘의 뉴스에서 뺀다 */
-export const EXCLUDED_FORUM =
-  /lounge|babel|translation|vendor|for[- ]?sale|classified|wanted|marketplace|off[- ]?topic/i
-
-/** (2·ln(1+replies) + ln(1+views)) · 0.5^(publishedAt 경과 h / 48) */
-export function issueScore(it: NewsItem, now: number): number {
-  const ageH = Math.max(0, (now - Date.parse(it.publishedAt)) / HOUR)
-  return (2 * Math.log(1 + (it.replies ?? 0)) + Math.log(1 + (it.views ?? 0))) * 0.5 ** (ageH / 48)
 }
 
 // ── 피드 병합 ────────────────────────────────────────────────
@@ -163,34 +142,45 @@ export function buildFeed(st: Record<string, SourceState | undefined>, nowMs: nu
       : {}),
   }
 
-  const issues = dedupe(idsOf('list').flatMap(rows))
-    .filter(
-      (r) =>
-        !r.sticky &&
-        !EXCLUDED_FORUM.test(r.forum?.name ?? '') &&
-        Date.parse(r.lastReplyAt ?? r.publishedAt) >= nowMs - 72 * HOUR,
-    )
-    .map((r) => ({
-      ...r,
-      kind: 'issue' as const,
-      score: Math.round(issueScore(r, nowMs) * 100) / 100,
-    }))
-    .sort((a, b) => (b.score ?? 0) - (a.score ?? 0))
+  // 공지 = News 게시판(rss-59)만. 마지막 활동 60일 이내, 마지막 활동 desc. 릴리스로 분류된 글은 뺀다
+  const activeAt = (r: NewsItem) => r.lastReplyAt ?? r.publishedAt
+  const relIdSet = new Set(releases.map((r) => r.id))
+  const newsAll = dedupe(idsOf('rss').flatMap(rows).map(withStart))
+    .filter((r) => !relIdSet.has(r.id) && Date.parse(activeAt(r)) >= nowMs - 60 * DAY)
+    .sort((a, b) => activeAt(b).localeCompare(activeAt(a)))
     .slice(0, 8)
-    .map(pub)
+  const noticeIds = new Set(newsAll.map((r) => r.id))
 
-  // 오늘의 뉴스 = 전체 포럼 최신(rss-all) ∪ News 포럼(rss-59). 위 두 섹션에 이미 나온 글은 뺀다
-  const shown = new Set([...relItems, ...issues].map((i) => i.id))
-  const news = dedupe(idsOf('rss').flatMap(rows).map(withStart).sort(byPublished))
-    .filter((r) => !shown.has(r.id) && !EXCLUDED_FORUM.test(r.forum?.name ?? ''))
-    .slice(0, 10)
-    .map(pub)
+  // 화제 = 기기 토론 게시판(News 제외) 글. 시작일 창 안, 답글 3+, 답글 desc → 마지막 답글 desc
+  const topicIds = idsOf('list').filter((id) => id !== 'list-59')
+  const topics = dedupe(topicIds.flatMap(rows)).filter(
+    (r) =>
+      !r.sticky &&
+      !(r.author && OFFICIAL.has(r.author)) &&
+      (r.replies ?? 0) >= 3 &&
+      !relIdSet.has(r.id) &&
+      !noticeIds.has(r.id),
+  )
+  const hot = (windowMs: number) =>
+    topics
+      .filter((r) => Date.parse(r.publishedAt) >= nowMs - windowMs)
+      .sort(
+        (a, b) =>
+          (b.replies ?? 0) - (a.replies ?? 0) || activeAt(b).localeCompare(activeAt(a)),
+      )
+      .slice(0, 8)
+  // 3일 창 결과가 5건 미만이면 7일 창 결과로 통째로 바꾼다 (7일 결과가 3일 결과를 포함하므로 손실 없음)
+  let issues = hot(72 * HOUR)
+  if (issues.length < 5) issues = hot(7 * DAY)
 
   return {
     v: 1,
     generatedAt: new Date(nowMs).toISOString(),
-    news: { items: news, ...meta(idsOf('rss'), st) },
-    issues: { items: issues, ...meta(idsOf('list'), st) },
+    news: { items: newsAll.map(pub), ...meta(idsOf('rss'), st) },
+    issues: {
+      items: issues.map((r) => pub({ ...r, kind: 'issue' as const })),
+      ...meta(topicIds, st),
+    },
     releases: relSection,
   }
 }

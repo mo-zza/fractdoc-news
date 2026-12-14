@@ -94,5 +94,4 @@ export const FIXTURE_ROUTES: Record<string, string> = {
   'https://forum.fractalaudio.com/forums/am4-discussion.164/index.rss': 'forum-164.rss',
   'https://forum.fractalaudio.com/forums/am4-discussion.164/': 'forum-164.html',
   'https://forum.fractalaudio.com/forums/fractal-bot.76/index.rss': 'forum-76.rss',
-  'https://forum.fractalaudio.com/forums/-/index.rss': 'forum-all.rss',
 }

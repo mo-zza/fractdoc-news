@@ -29,20 +29,20 @@ const seedRobots = (store: ReturnType<typeof memoryStore>, at = T0 - MIN, disall
 const src = (store: ReturnType<typeof memoryStore>, id: string) => store.sources.get(id) as SourceState
 
 describe('1회 전체 수집 — robots·요청 수·간격', () => {
-  it('robots 상태가 없으면 robots.txt를 먼저 받고 이어서 소스 20개를 JOBS 순서로 요청한다 (21건)', async () => {
+  it('robots 상태가 없으면 robots.txt를 먼저 받고 이어서 소스 19개를 JOBS 순서로 요청한다 (20건)', async () => {
     const store = memoryStore()
     const f = fixtureFetch()
     const r = await collect(store, f)
-    expect(r.requests).toBe(21)
+    expect(r.requests).toBe(20)
     expect(f.calls[0]).toBe(ROBOTS_URL)
     expect(f.calls.slice(1)).toEqual(JOBS.map((j) => j.url))
     expect(store.robots.get(FORUM_HOST)?.disallow).toContain('/whats-new/')
   })
 
-  it('요청 사이에 2초를 둔다 (21건이면 20번 대기, 첫 요청 전에는 대기 없음)', async () => {
+  it('요청 사이에 2초를 둔다 (20건이면 19번 대기, 첫 요청 전에는 대기 없음)', async () => {
     expect(REQUEST_GAP_MS).toBe(2000)
     const r = await collect(memoryStore(), fixtureFetch())
-    expect(r.sleeps).toHaveLength(20)
+    expect(r.sleeps).toHaveLength(19)
     expect(r.sleeps.every((ms) => ms === 2000)).toBe(true)
   })
 
@@ -53,17 +53,17 @@ describe('1회 전체 수집 — robots·요청 수·간격', () => {
     expect(new Set(f.agents)).toEqual(new Set([UA]))
   })
 
-  it('robots는 7일 유효: 다음 실행은 소스 20건만, 7일이 지나면 다시 받는다', async () => {
+  it('robots는 7일 유효: 다음 실행은 소스 19건만, 7일이 지나면 다시 받는다', async () => {
     const store = memoryStore()
     await collect(store, fixtureFetch())
     const f2 = fixtureFetch()
-    expect((await collect(store, f2, T0 + 30 * MIN)).requests).toBe(20)
+    expect((await collect(store, f2, T0 + 30 * MIN)).requests).toBe(19)
     expect(f2.calls).not.toContain(ROBOTS_URL)
 
     const f3 = fixtureFetch()
     await collect(store, f3, T0 + ROBOTS_TTL_MS + 2 * MIN)
     expect(f3.calls[0]).toBe(ROBOTS_URL)
-    expect(f3.calls).toHaveLength(21)
+    expect(f3.calls).toHaveLength(20)
   })
 
   it('robots가 경로를 막으면 소스를 요청하지 않고 전부 err=robots로 기록한다', async () => {
@@ -205,7 +205,7 @@ describe('1회 전체 수집 — robots fail-closed', () => {
     const down = fakeFetch(() => ({ status: 503 }))
     const r1 = await collect(store, down, T0)
     expect(down.calls).toEqual([ROBOTS_URL]) // 소스 요청 없음
-    expect(r1.results).toHaveLength(20)
+    expect(r1.results).toHaveLength(19)
     expect(r1.results.every((x) => x.err === 'robots')).toBe(true)
     expect(src(store, 'list-164').err).toBe('robots')
 
@@ -218,7 +218,7 @@ describe('1회 전체 수집 — robots fail-closed', () => {
     const f = fixtureFetch()
     const r3 = await collect(store, f, T0 + 61 * MIN)
     expect(f.calls[0]).toBe(ROBOTS_URL)
-    expect(r3.requests).toBe(21)
+    expect(r3.requests).toBe(20)
     expect(src(store, 'list-164').err).toBeUndefined()
     expect(src(store, 'list-164').rows.length).toBeGreaterThan(0)
   })
@@ -231,7 +231,7 @@ describe('1회 전체 수집 — robots fail-closed', () => {
     )
     const r = await collect(store, f, T0)
     expect(store.robots.get(FORUM_HOST)?.disallow).toEqual(['/whats-new/'])
-    expect(r.requests).toBe(21)
+    expect(r.requests).toBe(20)
     expect(src(store, 'rss-59').rows).toHaveLength(20)
   })
 
@@ -251,7 +251,7 @@ describe('1회 전체 수집 — 피드(프론트 계약)', () => {
     const store = memoryStore()
     const f = fixtureFetch()
     const { feed } = await collect(store, f)
-    expect(f.calls).toHaveLength(21) // robots 1 + 소스 20
+    expect(f.calls).toHaveLength(20) // robots 1 + 소스 19
 
     expect(feed.v).toBe(1)
     expect(feed.generatedAt).toBe(new Date(T0).toISOString())
@@ -260,7 +260,7 @@ describe('1회 전체 수집 — 피드(프론트 계약)', () => {
     expect(feed.issues.items.length).toBeGreaterThan(0)
     expect(feed.releases.items.length).toBeGreaterThan(0)
     expect(feed.releases.status).toBeUndefined()
-    expect(feed.news).toMatchObject({ sources: 2, failing: 0 })
+    expect(feed.news).toMatchObject({ sources: 1, failing: 0 })
     expect(
       feed.releases.items.some((i) => i.id === 'forum:223681' || i.title.includes('Fractal-Bot')),
     ).toBe(true)

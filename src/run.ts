@@ -1,4 +1,4 @@
-// 1회 전체 수집: robots 확인 → 소스 20개를 2초 간격으로 순차 요청 → 상태 파일 갱신 → public/feed.json 생성.
+// 1회 전체 수집: robots 확인 → 소스 19개를 2초 간격으로 순차 요청 → 상태 파일 갱신 → public/feed.json 생성.
 import { archiveFeed } from './archive.ts'
 import { isAllowed, parseForumList, parseForumRss, parseRobots } from './parse.ts'
 import {
@@ -86,11 +86,7 @@ function sameState(prev: SourceState | undefined, next: SourceState, now: number
 
 /** 시각(generatedAt)과 점수(시간 감쇠로 매번 달라짐)를 뺀 비교용 문자열 */
 function feedFingerprint(f: NewsFeed): string {
-  return JSON.stringify({
-    ...f,
-    generatedAt: '',
-    issues: { ...f.issues, items: f.issues.items.map(({ score: _s, ...r }) => r) },
-  })
+  return JSON.stringify({ ...f, generatedAt: '' })
 }
 
 function sameFeed(prevText: string | undefined, next: NewsFeed): boolean {
@@ -129,7 +125,7 @@ export async function refreshRobots(
   return next
 }
 
-/** 소스 20개를 한 번씩 수집해 피드를 만든다. 요청은 순차, 요청 사이 gapMs 대기 */
+/** 소스 19개를 한 번씩 수집해 피드를 만든다. 요청은 순차, 요청 사이 gapMs 대기 */
 export async function runAll(store: Store, opts: RunOptions = {}): Promise<RunResult> {
   const now = opts.now ?? Date.now()
   const nowIso = new Date(now).toISOString()

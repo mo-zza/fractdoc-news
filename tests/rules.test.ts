@@ -3,7 +3,6 @@ import { parseForumList, parseForumRss } from '../src/parse.ts'
 import {
   buildFeed,
   isRelease,
-  issueScore,
   JOBS,
   mergeReleases,
   OFFICIAL,
@@ -34,66 +33,138 @@ const state = (rows: NewsItem[], o: Partial<SourceState> = {}): SourceState => (
 })
 
 describe('news rules — 소스 목록', () => {
-  it('JOBS는 20개(rss 2 + list 7 + rel 11)이고 id·URL이 모두 다르다', () => {
-    expect(JOBS).toHaveLength(20)
-    expect(JOBS.slice(0, 2).map((j) => j.id)).toEqual(['rss-59', 'rss-all'])
-    expect(new Set(JOBS.map((j) => j.id)).size).toBe(20)
-    expect(new Set(JOBS.map((j) => j.url)).size).toBe(20)
+  it('JOBS는 19개(rss 1 + list 7 + rel 11)이고 id·URL이 모두 다르다. 포럼 전체 RSS는 없다', () => {
+    expect(JOBS).toHaveLength(19)
+    expect(JOBS[0]?.id).toBe('rss-59')
+    expect(JOBS.some((j) => j.id === 'rss-all')).toBe(false)
+    expect(new Set(JOBS.map((j) => j.id)).size).toBe(19)
+    expect(new Set(JOBS.map((j) => j.url)).size).toBe(19)
     expect(JOBS.some((j) => j.id.startsWith('yt'))).toBe(false)
-    expect(JOBS.filter((j) => j.kind === 'rss')).toHaveLength(2)
+    expect(JOBS.filter((j) => j.kind === 'rss')).toHaveLength(1)
     expect(JOBS.filter((j) => j.kind === 'list')).toHaveLength(7)
     expect(JOBS.filter((j) => j.kind === 'rel')).toHaveLength(11)
   })
 })
 
-describe('news rules — 이슈 점수', () => {
-  it('score = (2ln(1+replies)+ln(1+views))·0.5^(publishedAt 경과 h/48)', () => {
-    const it0 = item({ id: 'a', replies: 10, views: 1000, publishedAt: iso(0) })
-    expect(issueScore(it0, NOW)).toBeCloseTo(2 * Math.log(11) + Math.log(1001), 10)
-    const it48 = { ...it0, publishedAt: iso(48 * H) }
-    expect(issueScore(it48, NOW)).toBeCloseTo(issueScore(it0, NOW) / 2, 10)
-  })
+const D = 24 * H
+const topic = (id: string, replies: number, o: Partial<NewsItem> = {}) =>
+  item({ id, replies, publishedAt: iso(H), lastReplyAt: iso(H), ...o })
+const ids = (xs: NewsItem[]) => xs.map((i) => i.id)
 
-  it('오래된 대형 스레드는 시작일 기준으로 감쇠해 새 스레드보다 아래로 간다 (최근 답글이 있어도)', () => {
-    const old = item({
-      id: 'old',
-      replies: 600,
-      views: 70000,
-      publishedAt: iso(60 * 24 * H),
-      lastReplyAt: iso(H),
-    })
-    const fresh = item({
-      id: 'fresh',
-      replies: 30,
-      views: 2000,
-      publishedAt: iso(6 * H),
-      lastReplyAt: iso(H),
-    })
-    const feed = buildFeed({ 'list-164': state([old, fresh]) }, NOW)
-    expect(feed.issues.items.map((i) => i.id)).toEqual(['fresh', 'old'])
-    expect(feed.issues.items[0]?.score).toBeGreaterThan(feed.issues.items[1]?.score ?? 0)
-  })
-
-  it('고정글·제외 포럼·72h 넘게 조용한 스레드는 이슈에서 뺀다', () => {
+describe('news rules — 화제(issues)', () => {
+  it('고정글·공식 작성자·답글 3 미만·시작일 72h 밖·News 게시판 글은 뺀다', () => {
     const rows = [
-      item({ id: 'ok', replies: 5, views: 100 }),
-      item({ id: 'sticky', replies: 900, views: 90000, sticky: true }),
-      item({ id: 'lounge', replies: 900, views: 90000, forum: { id: 41, name: 'The Lounge' } }),
-      item({ id: 'quiet', replies: 900, views: 90000, lastReplyAt: iso(73 * H) }),
+      topic('ok', 5),
+      topic('edge', 3),
+      topic('sticky', 900, { sticky: true }),
+      topic('official', 900, { author: 'Michael Pickens' }),
+      topic('few', 2),
+      topic('old', 900, { publishedAt: iso(73 * H), lastReplyAt: iso(H) }),
+    ]
+    const news59 = topic('n59', 50, { forum: { id: 59, name: 'News' } })
+    const feed = buildFeed({ 'list-164': state(rows), 'list-59': state([news59]) }, NOW)
+    // 5건 미만이라 7일 fallback이 돌아도 위 제외 규칙은 그대로, 73h 글만 들어온다
+    expect(ids(feed.issues.items)).toEqual(['old', 'ok', 'edge'])
+    expect(feed.issues.items[0]).not.toHaveProperty('sticky')
+    expect(feed.issues.items.every((i) => i.kind === 'issue' && !('score' in i))).toBe(true)
+  })
+
+  it('72h 창에서 5건 이상이면 7일 글은 쓰지 않는다', () => {
+    const rows = [
+      ...Array.from({ length: 5 }, (_, i) => topic(`n${i}`, 10 + i)),
+      topic('week', 500, { publishedAt: iso(5 * D) }),
     ]
     const feed = buildFeed({ 'list-164': state(rows) }, NOW)
-    expect(feed.issues.items.map((i) => i.id)).toEqual(['ok'])
-    expect(feed.issues.items[0]).not.toHaveProperty('sticky')
+    expect(ids(feed.issues.items)).toEqual(['n4', 'n3', 'n2', 'n1', 'n0'])
   })
 
-  it('목록 7개의 합집합을 id로 중복 제거하고 상위 8개만 남긴다', () => {
-    const many = Array.from({ length: 12 }, (_, i) =>
-      item({ id: `t${i}`, replies: i, views: i * 10 }),
+  it('72h 창에서 5건 미만이면 7일 창으로 다시 뽑는다 (7일 밖은 여전히 제외)', () => {
+    const rows = [
+      topic('a', 4),
+      topic('b', 9, { publishedAt: iso(4 * D) }),
+      topic('c', 20, { publishedAt: iso(6 * D) }),
+      topic('x', 99, { publishedAt: iso(8 * D) }),
+    ]
+    const feed = buildFeed({ 'list-164': state(rows) }, NOW)
+    expect(ids(feed.issues.items)).toEqual(['c', 'b', 'a'])
+  })
+
+  it('정렬은 답글 desc, 같으면 마지막 답글 desc. 목록 6개 합집합을 id 중복 없이 8건', () => {
+    const tie1 = topic('tie-old', 7, { lastReplyAt: iso(5 * H) })
+    const tie2 = topic('tie-new', 7, { lastReplyAt: iso(2 * H) })
+    const many = Array.from({ length: 12 }, (_, i) => topic(`t${i}`, 10 + i))
+    const feed = buildFeed(
+      { 'list-164': state([tie1, tie2, ...many]), 'list-100': state(many.slice(0, 3)) },
+      NOW,
     )
-    const feed = buildFeed({ 'list-164': state(many), 'list-100': state(many.slice(0, 3)) }, NOW)
     expect(feed.issues.items).toHaveLength(8)
-    expect(new Set(feed.issues.items.map((i) => i.id)).size).toBe(8)
-    expect(feed.issues.items[0]?.id).toBe('t11')
+    expect(new Set(ids(feed.issues.items)).size).toBe(8)
+    expect(ids(feed.issues.items).slice(0, 2)).toEqual(['t11', 't10'])
+    const tail = buildFeed({ 'list-164': state([tie1, tie2]) }, NOW)
+    expect(ids(tail.issues.items)).toEqual(['tie-new', 'tie-old'])
+  })
+
+  it('릴리스·공지와 id가 겹치면 화제에서 뺀다 (우선순위 릴리스 > 공지 > 화제)', () => {
+    const rel = item({ id: 'r1', kind: 'release', product: 'AM4' })
+    const notice = item({ id: 'n1', kind: 'news', replies: 80, forum: { id: 59, name: 'News' } })
+    const feed = buildFeed(
+      {
+        'rel-164': state([rel]),
+        'rss-59': state([notice]),
+        'list-164': state([topic('r1', 50), topic('n1', 60), topic('h', 4)]),
+      },
+      NOW,
+    )
+    expect(ids(feed.releases.items)).toEqual(['r1'])
+    expect(ids(feed.news.items)).toEqual(['n1'])
+    expect(ids(feed.issues.items)).toEqual(['h'])
+  })
+})
+
+describe('news rules — 공지(news)', () => {
+  const nw = (id: string, o: Partial<NewsItem> = {}) =>
+    item({ id, kind: 'news', forum: { id: 59, name: 'News' }, ...o })
+
+  it('rss-59만 쓴다. rss-all 상태가 KV에 남아 있어도 읽지 않는다', () => {
+    const feed = buildFeed(
+      { 'rss-59': state([nw('a')]), 'rss-all': state([nw('stray')]) },
+      NOW,
+    )
+    expect(ids(feed.news.items)).toEqual(['a'])
+    expect(feed.news.sources).toBe(1)
+  })
+
+  it('마지막 활동 desc로 정렬하고(시작일 무관) 고정글도 포함한다. publishedAt에는 시작일을 보존한다', () => {
+    const rss = [
+      nw('new-start', { publishedAt: iso(H), lastReplyAt: iso(H) }),
+      nw('old-start-hot', { publishedAt: iso(30 * D), lastReplyAt: iso(H / 2) }),
+      nw('stuck', { publishedAt: iso(40 * D), lastReplyAt: iso(3 * H) }),
+    ]
+    const list = [nw('old-start-hot', { publishedAt: iso(30 * D) }), nw('stuck', { publishedAt: iso(40 * D), sticky: true })]
+    const feed = buildFeed({ 'rss-59': state(rss), 'list-59': state(list) }, NOW)
+    expect(ids(feed.news.items)).toEqual(['old-start-hot', 'new-start', 'stuck'])
+    expect(feed.news.items[0]?.publishedAt).toBe(iso(30 * D))
+    expect(feed.news.items[2]).not.toHaveProperty('sticky')
+  })
+
+  it('마지막 활동이 60일보다 오래됐으면 뺀다. 활동 시각이 없으면 시작일로 본다', () => {
+    const rows = [
+      nw('in', { publishedAt: iso(100 * D), lastReplyAt: iso(59 * D) }),
+      nw('out', { publishedAt: iso(100 * D), lastReplyAt: iso(61 * D) }),
+      nw('nolast-in', { publishedAt: iso(10 * D), lastReplyAt: undefined }),
+      nw('nolast-out', { publishedAt: iso(70 * D), lastReplyAt: undefined }),
+    ]
+    const feed = buildFeed({ 'rss-59': state(rows) }, NOW)
+    expect(ids(feed.news.items)).toEqual(['nolast-in', 'in'])
+  })
+
+  it('릴리스로 분류된 id는 빼고 최대 8건만 남긴다', () => {
+    const rel = item({ id: 'r1', kind: 'release', product: 'AM4' })
+    const rows = [nw('r1'), ...Array.from({ length: 10 }, (_, i) => nw(`n${i}`, { lastReplyAt: iso((i + 2) * H) }))]
+    const feed = buildFeed({ 'rss-59': state(rows), 'rel-164': state([rel]) }, NOW)
+    expect(feed.news.items).toHaveLength(8)
+    expect(ids(feed.news.items)).not.toContain('r1')
+    expect(ids(feed.news.items)[0]).toBe('n0')
   })
 })
 
@@ -170,55 +241,9 @@ describe('news rules — 릴리스 누적', () => {
 describe('news rules — 피드 병합', () => {
   it('RSS 항목의 publishedAt을 같은 스레드의 목록 시작일로 보정한다(RSS pubDate=마지막 글)', () => {
     const rss = item({ id: 'forum:1', kind: 'news', publishedAt: iso(H), lastReplyAt: iso(H) })
-    const list = item({ id: 'forum:1', publishedAt: iso(500 * H), sticky: true }) // 이슈에는 안 나옴(고정글)
+    const list = item({ id: 'forum:1', publishedAt: iso(500 * H), sticky: true })
     const feed = buildFeed({ 'rss-59': state([rss]), 'list-59': state([list]) }, NOW)
     expect(feed.news.items[0]?.publishedAt).toBe(iso(500 * H))
-  })
-
-  it('오늘의 뉴스: 잡담·거래·번역·벤더 포럼 글은 뺀다', () => {
-    const f = (id: number, name: string) => ({ id, name })
-    const rows = [
-      item({ id: 'ok', kind: 'news', forum: f(164, 'AM4 Discussion') }),
-      item({ id: 'lounge', kind: 'news', forum: f(41, 'The Lounge') }),
-      item({ id: 'babel', kind: 'news', forum: f(47, "Babel's Corner") }),
-      item({ id: 'tr', kind: 'news', forum: f(97, 'Translations') }),
-      item({ id: 'vendor', kind: 'news', forum: f(137, 'Vendors') }),
-      item({ id: 'sale', kind: 'news', forum: f(1, 'Gear For Sale') }),
-    ]
-    const feed = buildFeed({ 'rss-all': state(rows) }, NOW)
-    expect(feed.news.items.map((i) => i.id)).toEqual(['ok'])
-  })
-
-  it('오늘의 뉴스 = rss-all ∪ rss-59 중 릴리스·이슈에 이미 나온 id는 빼고, id 중복 제거 후 최신순 10건', () => {
-    const rel = item({ id: 'r1', kind: 'release', product: 'AM4', publishedAt: iso(H) })
-    const hot = item({ id: 'i1', replies: 50, views: 5000 })
-    const mk = (id: string, ageH: number): NewsItem =>
-      item({ id, kind: 'news', publishedAt: iso(ageH * H), lastReplyAt: iso(ageH * H) })
-    const rssAll = [
-      mk('r1', 1),
-      mk('i1', 1),
-      ...Array.from({ length: 8 }, (_, i) => mk(`a${i}`, i + 2)),
-    ]
-    const rss59 = [mk('a0', 2), ...Array.from({ length: 4 }, (_, i) => mk(`b${i}`, i + 12))]
-    const feed = buildFeed(
-      {
-        'rss-all': state(rssAll),
-        'rss-59': state(rss59),
-        'rel-164': state([rel]),
-        'list-164': state([hot]),
-      },
-      NOW,
-    )
-    const ids = feed.news.items.map((i) => i.id)
-    expect(ids).not.toContain('r1')
-    expect(ids).not.toContain('i1')
-    expect(feed.releases.items.map((i) => i.id)).toEqual(['r1'])
-    expect(feed.issues.items.map((i) => i.id)).toEqual(['i1'])
-    expect(ids.filter((i) => i === 'a0')).toHaveLength(1)
-    expect(ids).toHaveLength(10)
-    expect(ids.slice(0, 3)).toEqual(['a0', 'a1', 'a2'])
-    const times = feed.news.items.map((i) => i.publishedAt)
-    expect([...times].sort().reverse()).toEqual(times)
   })
 
   it('릴리스 소스 raw 합 > 0인데 매칭 0건이면 unclassified + probe 5건', () => {
@@ -248,16 +273,17 @@ describe('news rules — 피드 병합', () => {
   it('stale: failing = errAt > okAt 인 소스 수, oldestOkAt = 가장 오래된 okAt, 시간 기반 stale은 없다', () => {
     const feed = buildFeed(
       {
-        'list-59': state([], { okAt: iso(3 * H), errAt: iso(H), err: 'http 503' }), // failing
+        'list-59': state([], { okAt: iso(3 * H), errAt: iso(H), err: 'http 503' }), // News 게시판: 화제 메타에 안 들어감
+        'list-164': state([], { okAt: iso(3 * H), errAt: iso(H), err: 'http 503' }), // failing
         'list-100': state([], { okAt: iso(2 * H), errAt: iso(5 * H), err: 'old' }), // 이후 성공
         'list-139': state([], { okAt: iso(10 * H) }), // 오래됐지만 정상
         'list-114': state([], { okAt: undefined, errAt: iso(H), err: 'robots' }), // 한 번도 성공 못 함
       },
       NOW,
     )
-    expect(feed.issues).toMatchObject({ sources: 7, failing: 2, oldestOkAt: iso(10 * H) })
-    expect(buildFeed({}, NOW).issues).toMatchObject({ sources: 7, failing: 0, oldestOkAt: null })
-    expect(feed.news.sources).toBe(2)
+    expect(feed.issues).toMatchObject({ sources: 6, failing: 2, oldestOkAt: iso(10 * H) })
+    expect(buildFeed({}, NOW).issues).toMatchObject({ sources: 6, failing: 0, oldestOkAt: null })
+    expect(feed.news.sources).toBe(1)
     expect(feed.releases.sources).toBe(11)
   })
 })
