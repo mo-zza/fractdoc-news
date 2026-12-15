@@ -46,13 +46,25 @@ npm run typecheck      # tsc --noEmit
 
 ## 동작
 
-- `src/worker.ts`: cron `*/30 * * * *`이 `runAll`을 돌려 KV(`src:<id>`, `robots:<host>`, `translations`, `feed`)를 갱신한다. fetch 핸들러는 KV `feed`를 서빙한다.
+- `src/worker.ts`: cron `*/30 * * * *`이 `runAll`을 돌려 KV(`sources`(소스 상태 묶음, 실행당 1회 put; 구 `src:<id>`는 읽기 fallback), `robots:<host>`, `translations`, `feed`, `run:at`)를 갱신한다. fetch 핸들러는 KV `feed`를 서빙한다.
 - 변경 판정은 `generatedAt`을 제외하고 비교한다. 소스별 `okAt`은 6시간마다만 갱신해 KV 쓰기를 억제한다.
 - 번역: 뉴스·이슈 제목(릴리스 제외)을 Claude API(`claude-haiku-5-5`)로 ko·ja 번역해 항목의 `tr: { ko?, ja? }`에 싣는다(`title`은 영어 원문 그대로).
   캐시(KV `translations`)에 없는 제목만 한 번에 최대 60건 1회 호출하며, 응답 검증에 하나라도 실패하면 그 배치는 버린다. 키가 없거나 실패하면 `tr` 없이 피드를 낸다.
   하루 약 50건 기준 월 $0.3 이하. Worker secret 이름은 `ANTHROPIC_API_KEY`. 현재 피드에 없고 14일 지난 캐시는 지운다.
 - 첫 실행(KV 비어 있음)은 전부 새로 수집한다.
 - 위키 동기화는 아래 '위키 동기화' 절.
+
+## Slack 알림
+
+```sh
+npx wrangler secret put SLACK_WEBHOOK   # https://hooks.slack.com/services/… (Incoming Webhook URL)
+```
+
+없으면 알림 없이 동작한다. 조건 3개, 같은 종류는 6시간에 한 번만(KV `alert:<kind>`):
+
+- `crash:<cron>`: cron 분기(수집·위키·워밍)가 예외로 끝남
+- `all-failed`: 수집에서 전 소스가 실패
+- `stale`: 워밍 cron(10분)이 보니 마지막 수집 실행 시각(KV `run:at`, 실행마다 기록)이 90분 넘게 멈춤
 
 ## 데이터 모델
 

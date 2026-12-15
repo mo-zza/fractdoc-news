@@ -9,3 +9,5 @@ crons = ["*/30 * * * *", "15 */3 * * *", "*/10 * * * *"] # 두 번째 = WIKI_CRO
 [[kv_namespaces]]
 binding = "NEWS"
 id = "d52ba122c066419db5e0fdadaf91b3a5" # wrangler kv namespace create NEWS 의 id
+
+# SLACK_WEBHOOK: `wrangler secret put SLACK_WEBHOOK`

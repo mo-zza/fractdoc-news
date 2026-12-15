@@ -16,9 +16,12 @@ export function memoryStore() {
   const archive = new Map<string, string>()
   let feed: string | undefined
   let warm: string | undefined
+  let runAt: string | undefined
   let translations: TranslationCache | undefined
   const store: Store & {
     writes: number
+    flushes: number
+    runAts: string[]
     sources: Map<string, SourceState>
     robots: Map<string, RobotsState>
     feed: () => string | undefined
@@ -26,6 +29,18 @@ export function memoryStore() {
     archive: Map<string, string>
   } = {
     writes: 0,
+    flushes: 0,
+    runAts: [],
+    async readRunAt() {
+      return runAt
+    },
+    async writeRunAt(t) {
+      runAt = t
+      store.runAts.push(t)
+    },
+    async flush() {
+      store.flushes++
+    },
     sources,
     robots,
     feed: () => feed,

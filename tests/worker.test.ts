@@ -27,12 +27,41 @@ describe('kvStore', () => {
     await s.writeRobots('a.example', { at: 'x', disallow: ['/a'] })
     await s.writeTranslations({ v: 1, items: {} })
     await s.writeFeed('{"v":1}\n')
+    await s.flush()
     expect(await s.readSource('rss-59')).toEqual({ rows: [], raw: 3 })
     expect(await s.readRobots('a.example')).toEqual({ at: 'x', disallow: ['/a'] })
     expect(await s.readRobots('b.example')).toBeUndefined()
     expect(await s.readTranslations()).toEqual({ v: 1, items: {} })
     expect(await s.readFeed()).toBe('{"v":1}\n')
-    expect([...kv.m.keys()].sort()).toEqual(['feed', 'robots:a.example', 'src:rss-59', 'translations'])
+    expect([...kv.m.keys()].sort()).toEqual(['feed', 'robots:a.example', 'sources', 'translations'])
+  })
+
+  it('writeSource 3회 → put 0회, flush → sources 1회, 재flush no-op', async () => {
+    const kv = fakeKv()
+    const puts: string[] = []
+    const put = kv.put
+    kv.put = async (k, v) => (puts.push(k), put(k, v))
+    const s = kvStore(kv)
+    for (const id of ['a', 'b', 'c']) {
+      await s.readSource(id) // runAll과 같은 순서: 읽고 쓴다
+      await s.writeSource(id, { rows: [], raw: 1 })
+    }
+    expect(puts).toEqual([])
+    await s.flush()
+    expect(puts).toEqual(['sources'])
+    await s.flush()
+    expect(puts).toEqual(['sources'])
+    expect(Object.keys(JSON.parse(kv.m.get('sources') ?? ''))).toEqual(['a', 'b', 'c'])
+  })
+
+  it('묶음에 없으면 구 src:<id>를 읽고 flush로 sources에 이행한다(구 키는 안 지움)', async () => {
+    const kv = fakeKv()
+    kv.m.set('src:x', '{"rows":[],"raw":7}')
+    const s = kvStore(kv)
+    expect(await s.readSource('x')).toEqual({ rows: [], raw: 7 })
+    await s.flush()
+    expect(JSON.parse(kv.m.get('sources') ?? '')).toEqual({ x: { rows: [], raw: 7 } })
+    expect(kv.m.has('src:x')).toBe(true)
   })
 
   it('깨진 JSON은 없는 것으로 본다', async () => {
@@ -143,6 +172,11 @@ describe('archive 라우트', () => {
   })
 })
 
+const fixtureDeps = () => ({
+  fetchFn: fakeFetch((u) => (FIXTURE_ROUTES[u] ? { body: fx(FIXTURE_ROUTES[u]) } : undefined)),
+  sleep: async () => {},
+})
+
 describe('scheduled', () => {
   const deps = () => ({
     fetchFn: fakeFetch((u) => (FIXTURE_ROUTES[u] ? { body: fx(FIXTURE_ROUTES[u]) } : undefined)),
@@ -157,7 +191,7 @@ describe('scheduled', () => {
     expect(feed.v).toBe(1)
     expect(feed.news.items.length).toBeGreaterThan(0)
     expect(e.NEWS.m.has('robots:forum.fractalaudio.com')).toBe(true)
-    expect(e.NEWS.m.has('src:rss-59')).toBe(true)
+    expect(Object.keys(JSON.parse(e.NEWS.m.get('sources') ?? '')).length).toBe(19)
   })
 
   it('scheduled 훅은 ctx.waitUntil에 수집 Promise를 넘긴다', async () => {
@@ -197,7 +231,7 @@ describe('worker-dispatch', () => {
     expect(n).toBe(1)
     expect(urls).toEqual([])
     expect(JSON.parse(e.NEWS.m.get('wiki:status') ?? '').err).toBe('no token')
-    expect([...e.NEWS.m.keys()].some((k) => k.startsWith('src:') || k.startsWith('robots:'))).toBe(false)
+    expect([...e.NEWS.m.keys()].some((k) => k === 'sources' || k.startsWith('robots:'))).toBe(false)
   }, 60_000)
 
   it('cron WARM_CRON → warmSite만 (build.json 1건, 수집·위키 없음)', async () => {
@@ -213,5 +247,78 @@ describe('worker-dispatch', () => {
     expect(urls.every((u) => u.startsWith('https://forum.fractalaudio.com/'))).toBe(true)
     expect(e.NEWS.m.has('wiki:status')).toBe(false)
     expect(e.NEWS.m.has('robots:forum.fractalaudio.com')).toBe(true)
+  }, 60_000)
+})
+
+describe('Slack 알림 연동', () => {
+  const HOOK = 'https://hooks.example/test'
+  const slackEnv = (kv = fakeKv()): Env & { NEWS: ReturnType<typeof fakeKv> } => ({ NEWS: kv, SLACK_WEBHOOK: HOOK })
+  /** 전역 fetch를 막고 웹훅 본문만 모은다. 그 외 요청은 status로 응답 */
+  const run = async (fn: () => Promise<unknown>, status = 503) => {
+    const real = globalThis.fetch
+    const hooks: string[] = []
+    globalThis.fetch = (async (u: string, init?: { body?: string }) => {
+      if (String(u) === HOOK) hooks.push(init?.body ?? '')
+      return new Response('', { status })
+    }) as unknown as typeof fetch
+    try {
+      await fn()
+    } finally {
+      globalThis.fetch = real
+    }
+    return hooks
+  }
+  const sched = (e: Env, cron?: string) => {
+    const waited: Promise<unknown>[] = []
+    return worker.scheduled({ cron }, e, { waitUntil: (p) => void waited.push(p) }).then(() => Promise.all(waited))
+  }
+
+  it('전 소스 실패 → all-failed 1회 (재실행은 6시간 억제)', async () => {
+    const e = slackEnv()
+    const hooks = await run(async () => {
+      await sched(e, '*/30 * * * *')
+      await sched(e, '*/30 * * * *')
+    })
+    expect(hooks).toHaveLength(1)
+    expect(hooks[0]).toContain('전 소스 실패')
+    expect(e.NEWS.m.has('alert:all-failed')).toBe(true)
+  }, 60_000)
+
+  it('일부만 실패하면 알림 없음', async () => {
+    const e = slackEnv()
+    const hooks = await run(() => handleScheduled(e, { ...fixtureDeps(), now: Date.now() }))
+    expect(hooks).toEqual([])
+  })
+
+  it('워밍 cron: run:at 90분 초과 → stale, 이내/없음 → 알림 없음', async () => {
+    const ago = (min: number) => new Date(Date.now() - min * 60_000).toISOString()
+    const stale = slackEnv()
+    stale.NEWS.m.set('run:at', ago(100))
+    const fresh = slackEnv()
+    fresh.NEWS.m.set('run:at', ago(10))
+    const none = slackEnv()
+    const hooks = await run(async () => {
+      await sched(fresh, WARM_CRON)
+      await sched(none, WARM_CRON)
+    })
+    expect(hooks.filter((h) => h.includes('수집 정체'))).toEqual([])
+    // warmSite가 503으로 실패해도 stale 확인은 돈다
+    const hooks2 = await run(() => sched(stale, WARM_CRON))
+    expect(hooks2.some((h) => h.includes('수집 정체 100분'))).toBe(true)
+  }, 60_000)
+
+  it('cron 분기 예외 → crash:<cron> 알림(앞 200자), 재throw 없음', async () => {
+    const e = slackEnv()
+    const get = e.NEWS.get
+    e.NEWS.get = async (k) => {
+      if (k === 'sources') throw new Error('kv down '.repeat(60))
+      return get(k)
+    }
+    const hooks = await run(() => sched(e, '*/30 * * * *'))
+    expect(hooks).toHaveLength(1)
+    const text = (JSON.parse(hooks[0] ?? '') as { text: string }).text
+    expect(text).toContain('*/30 * * * * 실패: kv down')
+    expect(text.length).toBeLessThan(260)
+    expect(e.NEWS.m.has('alert:crash:*/30 * * * *')).toBe(true)
   }, 60_000)
 })

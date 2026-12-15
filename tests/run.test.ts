@@ -276,3 +276,51 @@ describe('1회 전체 수집 — 피드(프론트 계약)', () => {
     expect(store.feed()?.endsWith('\n')).toBe(true)
   })
 })
+
+describe('flush', () => {
+  it('잡 하나가 fetch 예외여도 나머지는 정상, flush 1회', async () => {
+    const store = memoryStore()
+    seedRobots(store)
+    const inner = fakeFetch((u) => (FIXTURE_ROUTES[u] ? { body: fx(FIXTURE_ROUTES[u]) } : undefined))
+    const fetchFn = ((u: string, i: Parameters<typeof inner>[1]) => {
+      if (u.includes('forum-59') || u.includes('/news.59/index.rss')) throw new Error('boom')
+      return inner(u, i)
+    }) as typeof inner
+    const r = await collect(store, fetchFn)
+    expect(r.results.filter((x) => x.outcome === 'failed').length).toBeGreaterThan(0)
+    expect(r.results.filter((x) => x.outcome === 'updated').length).toBeGreaterThan(0)
+    expect(store.flushes).toBe(1)
+  })
+
+  it('수집 중 예외가 나도 flush하고, flush 예외는 전파한다', async () => {
+    const store = memoryStore()
+    store.readTranslations = async () => {
+      throw new Error('mid')
+    }
+    seedRobots(store)
+    await expect(collect(store, fixtureFetch())).rejects.toThrow('mid')
+    expect(store.flushes).toBe(1)
+
+    const bad = memoryStore()
+    seedRobots(bad)
+    bad.flush = async () => {
+      throw new Error('flush fail')
+    }
+    await expect(collect(bad, fixtureFetch())).rejects.toThrow('flush fail')
+  })
+
+  it('성공·예외 양쪽 모두 run:at 1회 기록', async () => {
+    const ok = memoryStore()
+    seedRobots(ok)
+    await collect(ok, fixtureFetch())
+    expect(ok.runAts).toEqual([new Date(T0).toISOString()])
+
+    const bad = memoryStore()
+    bad.readTranslations = async () => {
+      throw new Error('mid')
+    }
+    seedRobots(bad)
+    await expect(collect(bad, fixtureFetch())).rejects.toThrow('mid')
+    expect(bad.runAts).toHaveLength(1)
+  })
+})

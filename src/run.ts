@@ -31,6 +31,8 @@ const defaultSleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms))
 export interface Store {
   readSource(id: string): Promise<SourceState | undefined>
   writeSource(id: string, s: SourceState): Promise<void>
+  /** 모아 둔 소스 상태를 저장한다(KV는 실행당 1회). 변경 없으면 no-op */
+  flush(): Promise<void>
   readRobots(host: string): Promise<RobotsState | undefined>
   writeRobots(host: string, r: RobotsState): Promise<void>
   readTranslations(): Promise<TranslationCache | undefined>
@@ -43,6 +45,9 @@ export interface Store {
   /** 캐시 워밍을 마친 사이트 builtAt (src/warm.ts) */
   readWarm(): Promise<string | undefined>
   writeWarm(builtAt: string): Promise<void>
+  /** 마지막 수집 실행 시각 ISO (성공·예외 무관, 정체 알림용) */
+  readRunAt(): Promise<string | undefined>
+  writeRunAt(iso: string): Promise<void>
 }
 
 export interface RunOptions {
@@ -130,6 +135,15 @@ export async function refreshRobots(
 
 /** 소스 19개를 한 번씩 수집해 피드를 만든다. 요청은 순차, 요청 사이 gapMs 대기 */
 export async function runAll(store: Store, opts: RunOptions = {}): Promise<RunResult> {
+  try {
+    return await collectAll(store, opts)
+  } finally {
+    await store.flush() // 예외가 나도 모인 소스 상태는 저장. flush 자체 예외는 전파
+    await store.writeRunAt(new Date(opts.now ?? Date.now()).toISOString()) // 심장박동(src/worker.ts checkStale)
+  }
+}
+
+async function collectAll(store: Store, opts: RunOptions): Promise<RunResult> {
   const now = opts.now ?? Date.now()
   const nowIso = new Date(now).toISOString()
   const fetchFn = opts.fetchFn ?? defaultFetch
