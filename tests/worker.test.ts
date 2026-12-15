@@ -1,6 +1,6 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { type KV, kvStore } from '../src/store.ts'
-import worker, { type Env, handleScheduled } from '../src/worker.ts'
+import worker, { checkStale, type Env, handleScheduled } from '../src/worker.ts'
 import { WARM_CRON } from '../src/warm.ts'
 import { WIKI_CRON } from '../src/wiki.ts'
 import { FIXTURE_ROUTES, fakeFetch, fx } from './helpers.ts'
@@ -16,6 +16,31 @@ const fakeKv = () => {
 }
 const env = (kv = fakeKv()): Env & { NEWS: ReturnType<typeof fakeKv> } => ({ NEWS: kv })
 const get = (path: string) => new Request(`https://news.example${path}`)
+
+describe('checkStale 임계 창', () => {
+  const RUN = Date.parse('2026-12-15T00:00:00Z')
+  const hits = async (afterMin: number) => {
+    const kv = fakeKv()
+    kv.m.set('run:at', new Date(RUN).toISOString())
+    const f = vi.fn(async () => new Response('ok'))
+    vi.stubGlobal('fetch', f)
+    await checkStale({ NEWS: kv, SLACK_WEBHOOK: 'https://hooks.example/x' }, RUN + afterMin * 60_000)
+    vi.unstubAllGlobals()
+    return f.mock.calls.length
+  }
+  it('20분 창 경계: 89:59→100:03 발송, 90:00·109:59 발송, 110:00 미발송', async () => {
+    expect(await hits(89.98)).toBe(0)
+    expect(await hits(100.05)).toBe(1)
+    expect(await hits(90)).toBe(1)
+    expect(await hits(109 + 59 / 60)).toBe(1)
+    expect(await hits(110)).toBe(0)
+  })
+  it('91분 1회, 111분 0회(임계 90 창 밖), 181분 1회', async () => {
+    expect(await hits(91)).toBe(1)
+    expect(await hits(111)).toBe(0)
+    expect(await hits(181)).toBe(1)
+  })
+})
 
 describe('kvStore', () => {
   it('소스·robots·번역·피드를 약속한 키로 쓰고 되읽는다', async () => {
@@ -259,7 +284,7 @@ describe('Slack 알림 연동', () => {
     const hooks: string[] = []
     globalThis.fetch = (async (u: string, init?: { body?: string }) => {
       if (String(u) === HOOK) hooks.push(init?.body ?? '')
-      return new Response('', { status })
+      return new Response('', { status: String(u) === HOOK ? 200 : status })
     }) as unknown as typeof fetch
     try {
       await fn()
@@ -293,7 +318,7 @@ describe('Slack 알림 연동', () => {
   it('워밍 cron: run:at 90분 초과 → stale, 이내/없음 → 알림 없음', async () => {
     const ago = (min: number) => new Date(Date.now() - min * 60_000).toISOString()
     const stale = slackEnv()
-    stale.NEWS.m.set('run:at', ago(100))
+    stale.NEWS.m.set('run:at', ago(95))
     const fresh = slackEnv()
     fresh.NEWS.m.set('run:at', ago(10))
     const none = slackEnv()
@@ -304,7 +329,7 @@ describe('Slack 알림 연동', () => {
     expect(hooks.filter((h) => h.includes('수집 정체'))).toEqual([])
     // warmSite가 503으로 실패해도 stale 확인은 돈다
     const hooks2 = await run(() => sched(stale, WARM_CRON))
-    expect(hooks2.some((h) => h.includes('수집 정체 100분'))).toBe(true)
+    expect(hooks2.some((h) => h.includes('수집 정체 95분'))).toBe(true)
   }, 60_000)
 
   it('cron 분기 예외 → crash:<cron> 알림(앞 200자), 재throw 없음', async () => {

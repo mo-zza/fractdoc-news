@@ -121,6 +121,26 @@ describe('1회 전체 수집 — 실패·변경 없음', () => {
     expect(healed.feed.news.failing).toBe(0)
   })
 
+  it('아카이브 쓰기가 한 번 실패해도 피드가 같은 다음 실행에서 회복한다', async () => {
+    const store = memoryStore()
+    seedRobots(store, T0)
+    const orig = store.writeArchive
+    let failed = false
+    store.writeArchive = async (n, t) => {
+      if (!failed) {
+        failed = true
+        throw new Error('quota')
+      }
+      return orig(n, t)
+    }
+    const first = await collect(store, fixtureFetch(), T0)
+    expect(store.archive.size).toBe(0)
+    const again = await collect(store, fixtureFetch(), T0 + 30 * MIN)
+    expect(again.feedChanged).toBe(false)
+    expect(store.archive.size).toBeGreaterThan(0)
+    expect(first.feed.news.items.length).toBeGreaterThan(0)
+  })
+
   it('내용이 같으면 파일 쓰기 0회·피드 미갱신 (okAt 갱신은 6시간 간격)', async () => {
     const store = memoryStore()
     seedRobots(store, T0)

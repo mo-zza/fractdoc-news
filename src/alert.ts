@@ -15,12 +15,15 @@ export async function notify(
   try {
     const last = Date.parse((await kv.get(`alert:${kind}`)) ?? '')
     if (now - last < ALERT_QUIET_MS) return false
-    await fetchFn(env.SLACK_WEBHOOK, {
+    const res = await fetchFn(env.SLACK_WEBHOOK, {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify({ text: `[fractdoc-news] ${text}` }),
+      signal: AbortSignal.timeout(5000),
     })
-    await kv.put(`alert:${kind}`, new Date(now).toISOString())
+    if (!res.ok) return false // 전송 실패: 억제 키를 쓰지 않아 다음 트리거에 재시도
+    // 전송은 이미 성공: 억제 키 쓰기 실패(KV 한도 등)는 무시
+    await kv.put(`alert:${kind}`, new Date(now).toISOString()).catch(() => {})
     return true
   } catch {
     return false

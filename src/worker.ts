@@ -31,7 +31,12 @@ export const STALE_MS = 90 * 60_000
 export async function checkStale(env: Env, now = Date.now()) {
   const text = await kvStore(env.NEWS).readRunAt()
   const at = Date.parse(text ?? '')
-  if (Number.isNaN(at) || now - at <= STALE_MS) return
+  const d = now - at
+  if (Number.isNaN(at) || d < STALE_MS) return
+  // 상태 없는 억제: 임계 90·180·360…분을 막 넘은 첫 20분(워밍 cron 10분 ×2: 지터·틱 누락 여유) 창에서만 알린다. KV 쓰기가 막혀도 반복되지 않는다
+  let t = STALE_MS
+  while (t * 2 <= d) t *= 2
+  if (d - t >= 20 * 60_000) return
   await notify(env, env.NEWS, 'stale', `수집 정체 ${Math.round((now - at) / 60_000)}분 (runAt=${new Date(at).toISOString()})`, now)
 }
 

@@ -33,6 +33,16 @@ describe('notify', () => {
     expect(f.bodies).toHaveLength(3)
   })
 
+  it('웹훅이 비-2xx면 false·억제 키 없음, 전송 성공 후 put 실패는 true', async () => {
+    const env = { SLACK_WEBHOOK: 'https://hooks.example/x' }
+    const store = kv()
+    const bad = (async () => new Response('', { status: 500 })) as unknown as typeof fetch
+    expect(await notify(env, store, 'x', 't', T, bad)).toBe(false)
+    expect(store.m.has('alert:x')).toBe(false)
+    const broken = { ...kv(), put: async () => { throw new Error('quota') } }
+    expect(await notify(env, broken, 'x', 't', T, spy().fn)).toBe(true)
+  })
+
   it('fetch가 reject돼도 예외 없이 false, 억제 시각은 기록 안 함', async () => {
     const store = kv()
     const fn = (async () => {

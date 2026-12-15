@@ -79,8 +79,9 @@ npx wrangler secret put SLACK_WEBHOOK   # https://hooks.slack.com/services/… (
 - KV `robots:<host>`: 호스트별 robots.txt Disallow 캐시(7일).
 - KV `translations`: `{ v: 1, items: { [id]: { ko, ja, at } } }` 제목 번역 캐시.
 - KV `archive:<YYYY-MM>:w1..w5`: 주 단위 chunk(UTC 일 1–7 / 8–14 / 15–21 / 22–28 / 29–31). 3줄 텍스트 — 1줄 news, 2줄 issues, 3줄 releases, 각 줄은 compact JSON 배열. 라우트는 JSON 파싱 없이 줄을 이어 붙여 월 문서를 만든다(w5 → w1 = 최신순).
-- KV `archive:<YYYY-MM>:ids`: `{ id: [chunk 번호, 섹션] }`. 월 안 id는 유일하다 — 이미 있는 id는 처음 기록된 chunk·publishedAt을 유지한다(월 간 중복은 허용).
-- KV `archive:index`: 위 index 원문. 피드가 바뀐 run에서만 병합하고, 문자열이 바뀐 키만 쓴다(chunk → ids → index 순). 로컬 `node src/cli.ts`는 `public/archive/<name>.txt`에 쓴다.
+- KV `archive:<YYYY-MM>:ids`: `{ id: [chunk 번호, 섹션] }`. 월 안 id는 유일하다 — 이미 있는 id는 처음 기록된 chunk·publishedAt을 유지한다(월 간 중복은 `archive:months`로 막는다).
+- KV `archive:months`: `{ id: 'YYYY-MM' }` 최초 관측 월. 피드 publishedAt이 다른 달로 움직여도 id는 이 월에만 기록한다(months → chunk → ids → index 순, 바뀔 때만 쓴다).
+- KV `archive:index`: 위 index 원문. 매 run 병합하되(피드가 같으면 쓰기 0, 읽기만), 문자열이 바뀐 키만 쓴다(chunk → ids → index 순). 로컬 `node src/cli.ts`는 `public/archive/<name>.txt`에 쓴다.
 
 ## 포럼 robots.txt 준수
 

@@ -86,10 +86,16 @@ const countsOf = (ids: MonthIds) => {
 
 /** 최종 feed를 월·주 chunk로 병합 저장. 쓴 이름 목록을 돌려준다. 쓰기 순서 chunk → ids → index, 바뀐 문자열만 쓴다 */
 export async function archiveFeed(store: Store, feed: NewsFeed): Promise<string[]> {
+  const monthsText = await store.readArchive('months')
+  const parsed = parseOr<unknown>(monthsText, {})
+  const firstMonth = (parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {}) as Record<string, string> // id → 최초 관측 월(피드 publishedAt이 월 경계를 넘어 움직여도 한 달에만 기록)
   const byMonth = new Map<string, NewsItem[]>()
   for (const it of [...feed.releases.items, ...feed.issues.items, ...feed.news.items]) {
-    const m = it.publishedAt.slice(0, 7)
-    if (MONTH.test(m)) byMonth.set(m, [...(byMonth.get(m) ?? []), it])
+    const own = Object.hasOwn(firstMonth, it.id) ? firstMonth[it.id] : undefined
+    const m = own ?? it.publishedAt.slice(0, 7)
+    if (!MONTH.test(m)) continue
+    firstMonth[it.id] = m
+    byMonth.set(m, [...(byMonth.get(m) ?? []), it])
   }
   const wrote: string[] = []
   const put = async (name: string, next: string, prev: string | undefined) => {
@@ -97,6 +103,8 @@ export async function archiveFeed(store: Store, feed: NewsFeed): Promise<string[
     await store.writeArchive(name, next)
     wrote.push(name)
   }
+  // months 먼저: 이후 중간 실패해도 다음 실행이 같은 월로 기록해 월 간 중복이 없다
+  if (byMonth.size) await put('months', JSON.stringify(firstMonth), monthsText)
   const indexText = await store.readArchive('index')
   const counts = { ...parseOr<ArchiveIndex>(indexText, { v: 1, months: [], counts: {} }).counts }
 

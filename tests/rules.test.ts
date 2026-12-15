@@ -64,7 +64,7 @@ describe('news rules — 화제(issues)', () => {
     const news59 = topic('n59', 50, { forum: { id: 59, name: 'News' } })
     const feed = buildFeed({ 'list-164': state(rows), 'list-59': state([news59]) }, NOW)
     // 5건 미만이라 7일 fallback이 돌아도 위 제외 규칙은 그대로, 73h 글만 들어온다
-    expect(ids(feed.issues.items)).toEqual(['old', 'ok', 'edge'])
+    expect(ids(feed.issues.items)).toEqual(['ok', 'edge', 'old'])
     expect(feed.issues.items[0]).not.toHaveProperty('sticky')
     expect(feed.issues.items.every((i) => i.kind === 'issue' && !('score' in i))).toBe(true)
   })
@@ -86,7 +86,17 @@ describe('news rules — 화제(issues)', () => {
       topic('x', 99, { publishedAt: iso(8 * D) }),
     ]
     const feed = buildFeed({ 'list-164': state(rows) }, NOW)
-    expect(ids(feed.issues.items)).toEqual(['c', 'b', 'a'])
+    expect(ids(feed.issues.items)).toEqual(['a', 'c', 'b'])
+  })
+
+  it('7일 보충은 3일 창 글을 먼저 두고 8개까지 채운다 (오래된 고답글 글이 최근 글을 밀어내지 않음)', () => {
+    const rows = [
+      topic('fresh', 3, { publishedAt: iso(H), lastReplyAt: iso(H) }),
+      ...Array.from({ length: 8 }, (_, i) => topic(`old${i}`, 100 + i, { publishedAt: iso((4 + (i % 3)) * D) })),
+    ]
+    const got = ids(buildFeed({ 'list-100': state(rows) }, NOW).issues.items)
+    expect(got).toHaveLength(8)
+    expect(got[0]).toBe('fresh')
   })
 
   it('정렬은 답글 desc, 같으면 마지막 답글 desc. 목록 6개 합집합을 id 중복 없이 8건', () => {

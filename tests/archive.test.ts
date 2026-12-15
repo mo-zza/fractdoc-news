@@ -37,7 +37,7 @@ describe('chunkOf', () => {
   it('월 경계: 11-30T23:59:59Z는 2026-11 w5, 12-01T00:00Z는 2026-12 w1', async () => {
     const s = memoryStore()
     await archiveFeed(s, feedOf(item('a', '2026-11-30T23:59:59.000Z'), item('b', '2026-12-01T00:00:00.000Z')))
-    expect([...s.archive.keys()].sort()).toEqual(['2026-11:ids', '2026-11:w5', '2026-12:ids', '2026-12:w1', 'index'])
+    expect([...s.archive.keys()].sort()).toEqual(['2026-11:ids', '2026-11:w5', '2026-12:ids', '2026-12:w1', 'index', 'months'])
     expect(index(s).months).toEqual(['2026-12', '2026-11'])
   })
 })
@@ -172,6 +172,23 @@ describe('archiveFeed', () => {
     s.archive.set('2026-12:w1', 'broken')
     expect(await archiveFeed(s, f)).toEqual(['2026-12:w1'])
     expect(decodeChunk(s.archive.get('2026-12:w1')).news.map((i) => i.id)).toEqual(['1'])
+  })
+
+  it('피드 publishedAt이 다른 달로 이동해도 최초 월에만 기록된다', async () => {
+    const s = memoryStore()
+    await archiveFeed(s, feedOf(item('forum:1', '2026-01-31T10:00:00Z')))
+    await archiveFeed(s, feedOf(item('forum:1', '2026-02-02T10:00:00Z')))
+    expect(Object.keys(ids(s, '2026-01'))).toEqual(['forum:1'])
+    expect(s.archive.has('2026-02:ids')).toBe(false)
+    const c = index(s).counts
+    expect(Object.values(c).reduce((n, x) => n + x.news, 0)).toBe(1)
+  })
+
+  it('months 맵이 깨졌으면 {}로 폴백, 형식 틀린 월은 맵에 넣지 않는다', async () => {
+    const s = memoryStore()
+    s.archive.set('months', '[1]')
+    await archiveFeed(s, feedOf(item('1', '2026-01-05T00:00:00Z'), item('2', 'garbage')))
+    expect(JSON.parse(s.archive.get('months') ?? '')).toEqual({ '1': '2026-01' })
   })
 
   it('형식이 틀린 publishedAt은 건너뛴다', async () => {

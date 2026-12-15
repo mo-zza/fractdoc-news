@@ -168,10 +168,12 @@ export function buildFeed(st: Record<string, SourceState | undefined>, nowMs: nu
         (a, b) =>
           (b.replies ?? 0) - (a.replies ?? 0) || activeAt(b).localeCompare(activeAt(a)),
       )
-      .slice(0, 8)
-  // 3일 창 결과가 5건 미만이면 7일 창 결과로 통째로 바꾼다 (7일 결과가 3일 결과를 포함하므로 손실 없음)
-  let issues = hot(72 * HOUR)
-  if (issues.length < 5) issues = hot(7 * DAY)
+  // 3일 창 결과가 5건 미만이면 7일 창 결과로 8개까지 채운다 (3일 창 글이 항상 먼저)
+  let issues = hot(72 * HOUR).slice(0, 8)
+  if (issues.length < 5) {
+    const have = new Set(issues.map((r) => r.id))
+    issues = [...issues, ...hot(7 * DAY).filter((r) => !have.has(r.id))].slice(0, 8)
+  }
 
   return {
     v: 1,

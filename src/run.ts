@@ -234,7 +234,7 @@ async function collectAll(store: Store, opts: RunOptions): Promise<RunResult> {
   if (JSON.stringify(cache) !== before) await store.writeTranslations(cache)
   const feedChanged = !sameFeed(await store.readFeed(), feed)
   if (feedChanged) await store.writeFeed(`${JSON.stringify(feed, null, 2)}\n`)
-  // writeFeed 뒤: 아카이브가 실패해도 피드는 이미 저장됐고, 다음 변경 run에 같은 항목이 들어와 회복된다
-  if (feedChanged) await archiveFeed(store, feed).catch((e) => console.log(`archive: ${e instanceof Error ? e.message.slice(0, 120) : 'error'}`))
+  // writeFeed 뒤: 아카이브가 실패해도 피드는 이미 저장됐고, 다음 run에서 같은 피드로 다시 병합해 회복된다(쓰기는 바뀐 문자열만)
+  await archiveFeed(store, feed).catch((e) => console.log(`archive: ${e instanceof Error ? e.message.slice(0, 120) : 'error'}`))
   return { feed, feedChanged, requests, results }
 }
