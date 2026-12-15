@@ -44,6 +44,14 @@ npm run typecheck      # tsc --noEmit
 
 한 번 실행하면 요청 사이 2초를 두고 19건(robots.txt가 만료됐으면 +1건)을 순차로 보낸다. 약 45초 걸린다.
 
+## PBT
+
+`tests/pbt/collector.test.ts`: 속성 기반 테스트(`@anomaly/tear` 0.3.1, 고정 버전). 아카이브 병합·KV 행동 시퀀스(`runAll`+`kvStore`, 쓰기 실패·겹침·레거시 키)·`mergeReleases`의 불변식을 무작위 입력으로 확인한다. `npm test`에 포함된다.
+
+- 실행: `npx vitest run tests/pbt`. 깊게 탐색: `PBT_PROFILE=nightly npx vitest run tests/pbt`(게이트 밖, 수동).
+- seed: 파일 상단 `SEED`로 고정(`maxRuns` 25). 실행마다 같은 입력이라 새 반례는 nightly 수동 실행에서만 나온다.
+- 실패하면: 출력의 `PBT_REPLAY=…` 로 재생하고(`.tear-failures/`는 gitignore) 반례를 `.example([...])`로 고정한 뒤, 코드 결함이면 고치고 일반 vitest 회귀 테스트를 추가한다. 의도된 동작이면 property를 정책대로 고쳐 쓴다. 불가피하면 `.skip` + 사유 주석. 빨간 채로 두지 않는다.
+
 ## 동작
 
 - `src/worker.ts`: cron `*/30 * * * *`이 `runAll`을 돌려 KV(`sources`(소스 상태 묶음, 실행당 1회 put; 구 `src:<id>`는 읽기 fallback), `robots:<host>`, `translations`, `feed`, `run:at`)를 갱신한다. fetch 핸들러는 KV `feed`를 서빙한다.
