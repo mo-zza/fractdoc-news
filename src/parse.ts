@@ -63,8 +63,39 @@ function forumOf(item: string): ForumRef | undefined {
   return m ? { id: Number(m[1]), name: text(m[2] as string) } : undefined
 }
 
-/** XenForo 포럼 RSS. 주의: 실측상 `pubDate`는 시작일이 아니라 마지막 글 시각이다 */
-export function parseForumRss(xml: string, fallback?: ForumRef): NewsItem[] {
+export const EXCERPT_LEN = 240
+
+/** 본문 HTML → 태그 제거·공백 정리한 앞 240자 (번역 맥락용, 저장하지 않는다) */
+export function excerptOf(body: string): string {
+  // 앞 4,000자만 본다(긴 글의 O(n²) 방지). 태그를 먼저 지우고 엔티티를 풀어야 본문의 `&lt;`가 태그로 오인되지 않는다
+  const text = decodeEntities(unCdata(body).slice(0, 4000).replace(/<[^>]*>/g, ' '))
+    .replace(/\s+/g, ' ')
+    .trim()
+  // 코드 포인트 단위로 잘라 서로게이트 쌍(이모지)이 반 토막 나지 않게 한다
+  return Array.from(text).slice(0, EXCERPT_LEN).join('')
+}
+
+/** XenForo 스레드 HTML → 첫 글 본문 발췌(인용 제거). 못 찾으면 undefined */
+export function excerptOfThread(html: string): string | undefined {
+  const a = html.indexOf('<article class="message-body')
+  if (a < 0) return undefined
+  const end = html.indexOf('</article>', a)
+  const w = html.indexOf('<div class="bbWrapper">', a)
+  // 첫 글 안에 본문이 없으면 다음 글을 잡지 않는다
+  if (w < 0 || (end >= 0 && w > end)) return undefined
+  const raw = html.slice(w + 23, end < 0 ? w + 23 + 20_000 : end)
+  // 인용은 안쪽부터 반복 제거(중첩 인용 대비)
+  let body = raw
+  for (let prev = ''; prev !== body; ) {
+    prev = body
+    body = body.replace(/<blockquote(?:(?!<blockquote)[\s\S])*?<\/blockquote>/gi, ' ')
+  }
+  const ex = excerptOf(body)
+  return ex || undefined
+}
+
+/** XenForo 포럼 RSS. excerpts를 주면 id별 본문 발췌를 채운다(NewsItem에는 싣지 않음). 주의: 실측상 `pubDate`는 시작일이 아니라 마지막 글 시각이다 */
+export function parseForumRss(xml: string, fallback?: ForumRef, excerpts?: Map<string, string>): NewsItem[] {
   const out: NewsItem[] = []
   let pos = 0
   for (;;) {
@@ -81,6 +112,8 @@ export function parseForumRss(xml: string, fallback?: ForumRef): NewsItem[] {
     if (!title || !link || !at || !tid) continue
     const body = tagBody(item, 'content:encoded')
     const forum = forumOf(item) ?? fallback
+    const ex = body ? excerptOf(body) : ''
+    if (excerpts && ex) excerpts.set(`forum:${tid}`, ex)
     out.push({
       source: 'forum',
       id: `forum:${tid}`,

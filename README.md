@@ -58,6 +58,7 @@ npm run typecheck      # tsc --noEmit
 - 변경 판정은 `generatedAt`을 제외하고 비교한다. 소스별 `okAt`은 6시간마다만 갱신해 KV 쓰기를 억제한다.
 - 번역: 뉴스·이슈 제목(릴리스 제외)을 Claude API(`claude-haiku-5-5`)로 ko·ja 번역해 항목의 `tr: { ko?, ja? }`에 싣는다(`title`은 영어 원문 그대로).
   캐시(KV `translations`)에 없는 제목만 한 번에 최대 60건 1회 호출하며, 응답 검증에 하나라도 실패하면 그 배치는 버린다. 키가 없거나 실패하면 `tr` 없이 피드를 낸다.
+  요청에는 포럼명과 RSS 본문 앞 240자(발췌)를 맥락으로 함께 보내되(RSS에 본문이 없는 화제 글은 번역 대상일 때만 스레드 첫 글을 받아 쓴다: robots 허용 시, 5초 간격, run당 10건), 저장·로그하지 않는다. 캐시 항목의 `pv`(프롬프트 버전)가 다르면 재번역하며, 성공 전까지 옛 번역을 쓴다.
   하루 약 50건 기준 월 $0.3 이하. Worker secret 이름은 `ANTHROPIC_API_KEY`. 현재 피드에 없고 14일 지난 캐시는 지운다.
 - 첫 실행(KV 비어 있음)은 전부 새로 수집한다.
 - 위키 동기화는 아래 '위키 동기화' 절.
@@ -85,7 +86,7 @@ npx wrangler secret put SLACK_WEBHOOK   # https://hooks.slack.com/services/… (
   - `failing` = 마지막 시도가 실패한 소스 수. 실패해도 마지막 성공본을 유지한다.
 - KV `src:<id>`: 소스 19개(`rss-59`, `list-*`, `rel-*`)별 `{ rows, raw, okAt?, err?, errAt?, probe? }`.
 - KV `robots:<host>`: 호스트별 robots.txt Disallow 캐시(7일).
-- KV `translations`: `{ v: 1, items: { [id]: { ko, ja, at } } }` 제목 번역 캐시.
+- KV `translations`: `{ v: 1, items: { [id]: { ko, ja, at, pv } } }` 제목 번역 캐시.
 - KV `archive:<YYYY-MM>:w1..w5`: 주 단위 chunk(UTC 일 1–7 / 8–14 / 15–21 / 22–28 / 29–31). 3줄 텍스트 — 1줄 news, 2줄 issues, 3줄 releases, 각 줄은 compact JSON 배열. 라우트는 JSON 파싱 없이 줄을 이어 붙여 월 문서를 만든다(w5 → w1 = 최신순).
 - KV `archive:<YYYY-MM>:ids`: `{ id: [chunk 번호, 섹션] }`. 월 안 id는 유일하다 — 이미 있는 id는 처음 기록된 chunk·publishedAt을 유지한다(월 간 중복은 `archive:months`로 막는다).
 - KV `archive:months`: `{ id: 'YYYY-MM' }` 최초 관측 월. 피드 publishedAt이 다른 달로 움직여도 id는 이 월에만 기록한다(months → chunk → ids → index 순, 바뀔 때만 쓴다).

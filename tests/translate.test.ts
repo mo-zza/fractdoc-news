@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest'
 import { runAll } from '../src/run.ts'
-import { emptyCache, type TranslateFetch, translateFeed } from '../src/translate.ts'
+import { emptyCache, PROMPT_V, type TranslateFetch, translateFeed } from '../src/translate.ts'
 import type { NewsFeed, NewsItem, TranslationCache } from '../src/types.ts'
 import { FIXTURE_ROUTES, fakeFetch, fx, memoryStore } from './helpers.ts'
 
@@ -26,8 +26,9 @@ const feedOf = (news: NewsItem[], issues: NewsItem[] = [], releases: NewsItem[] 
 })
 const cacheOf = (items: TranslationCache['items']): TranslationCache => ({ v: 1, items })
 const bodyOf = (init: Parameters<TranslateFetch>[1] | undefined) => JSON.parse(init?.body ?? '{}')
-const titlesOf = (init: Parameters<TranslateFetch>[1] | undefined): string[] =>
-  JSON.parse(bodyOf(init).messages[0].content).titles
+const itemsOf = (init: Parameters<TranslateFetch>[1] | undefined): { title: string; forum?: string; excerpt?: string }[] =>
+  JSON.parse(bodyOf(init).messages[0].content).items
+const titlesOf = (init: Parameters<TranslateFetch>[1] | undefined): string[] => itemsOf(init).map((i) => i.title)
 
 /** 요청을 기록하고 reply를 돌려주는 가짜 번역 fetch */
 const mockApi = (text: string | ((titles: string[]) => string), status = 200) => {
@@ -45,7 +46,7 @@ const echo = (titles: string[]) =>
 describe('translateFeed', () => {
   it('키가 없으면 호출 0, 캐시 히트는 tr로 채운다', async () => {
     const api = mockApi(echo)
-    const cache = cacheOf({ a: { ko: '가', ja: 'あ', at: new Date(NOW).toISOString() } })
+    const cache = cacheOf({ a: { ko: '가', ja: 'あ', at: new Date(NOW).toISOString(), pv: PROMPT_V } })
     const out = await translateFeed(feedOf([item('a', 'A'), item('b', 'B')]), { cache, fetchFn: api, now: NOW })
     expect(api.calls).toHaveLength(0)
     expect(out.news.items[0]?.tr).toEqual({ ko: '가', ja: 'あ' })
@@ -55,7 +56,7 @@ describe('translateFeed', () => {
 
   it('캐시에 없는 id만 1회 호출한다 (영어 제목 본문, 키는 헤더)', async () => {
     const api = mockApi(echo)
-    const cache = cacheOf({ a: { ko: '가', ja: 'あ', at: new Date(NOW).toISOString() } })
+    const cache = cacheOf({ a: { ko: '가', ja: 'あ', at: new Date(NOW).toISOString(), pv: PROMPT_V } })
     const out = await translateFeed(feedOf([item('a', 'A')], [item('b', 'FM9 firmware 12 bug')]), {
       apiKey: KEY,
       cache,
@@ -151,7 +152,61 @@ describe('translateFeed', () => {
   })
 })
 
+describe('맥락·프롬프트 버전', () => {
+  it('forum·excerpt가 요청 items에 실리고 없으면 생략한다', async () => {
+    const api = mockApi(echo)
+    const a = { ...item('a', 'New FM3 on the way'), forum: { id: 1, name: 'FM3 Discussion' } }
+    await translateFeed(feedOf([a, item('b', 'B')]), {
+      apiKey: KEY,
+      cache: emptyCache(),
+      fetchFn: api,
+      now: NOW,
+      excerpts: new Map([['a', 'sold my Helix']]),
+    })
+    expect(itemsOf(api.calls[0]?.init)).toEqual([
+      { title: 'New FM3 on the way', forum: 'FM3 Discussion', excerpt: 'sold my Helix' },
+      { title: 'B' },
+    ])
+  })
+
+  it('pv 불일치 항목은 재번역하고 성공 시 pv를 갱신한다', async () => {
+    const api = mockApi(echo)
+    const at = new Date(NOW).toISOString()
+    const cache = cacheOf({ a: { ko: '옛', ja: '旧', at } })
+    const out = await translateFeed(feedOf([item('a', 'A')]), { apiKey: KEY, cache, fetchFn: api, now: NOW })
+    expect(titlesOf(api.calls[0]?.init)).toEqual(['A'])
+    expect(out.news.items[0]?.tr).toEqual({ ko: 'ko:A', ja: 'ja:A' })
+    expect(cache.items.a?.pv).toBe(PROMPT_V)
+  })
+
+  it('재번역 실패 시 옛 번역을 유지한다', async () => {
+    const log = vi.spyOn(console, 'log').mockImplementation(() => {})
+    const at = new Date(NOW).toISOString()
+    const cache = cacheOf({ a: { ko: '옛', ja: '旧', at } })
+    const out = await translateFeed(feedOf([item('a', 'A')]), { apiKey: KEY, cache, fetchFn: mockApi('x', 500), now: NOW })
+    expect(out.news.items[0]?.tr).toEqual({ ko: '옛', ja: '旧' })
+    expect(cache.items.a?.pv).toBeUndefined()
+    log.mockRestore()
+  })
+})
+
 describe('runAll 통합', () => {
+  it('본문 발췌는 요청에만 실리고 feed.json·캐시에는 없다', async () => {
+    const store = memoryStore()
+    const fetchFn = fakeFetch((u) => (FIXTURE_ROUTES[u] ? { body: fx(FIXTURE_ROUTES[u]) } : undefined))
+    const api = mockApi(echo)
+    await runAll(store, { now: NOW, sleep: async () => {}, apiKey: KEY, translateFetchFn: api, fetchFn })
+    const sent = itemsOf(api.calls[0]?.init)
+    const ex = sent.find((i) => i.excerpt)?.excerpt as string
+    expect(ex).toBeTruthy()
+    expect(ex.length).toBeLessThanOrEqual(240)
+    expect(ex).not.toMatch(/<[a-z/]/i)
+    expect(sent.some((i) => i.forum)).toBe(true)
+    expect(store.feed()).not.toContain(ex.slice(0, 40))
+    expect(JSON.stringify(store.translations())).not.toContain(ex.slice(0, 40))
+    expect(store.feed()).not.toContain('excerpt')
+  })
+
   it('키를 주입하면 feed.json에 tr이 실리고 캐시가 저장된다. 두 번째 실행은 호출 0', async () => {
     const store = memoryStore()
     const forum = () => fakeFetch((u) => (FIXTURE_ROUTES[u] ? { body: fx(FIXTURE_ROUTES[u]) } : undefined))

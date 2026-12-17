@@ -3,6 +3,7 @@ import {
   isAllowed,
   parseCount,
   parseForumList,
+  excerptOf,
   parseForumRss,
   parseRobots,
 } from '../src/parse.ts'
@@ -111,5 +112,15 @@ describe('news parse — 보조', () => {
     const txt = 'User-agent: *\nDisallow: /\n\nUser-agent: fractdoc-news\nDisallow: /private/\n'
     expect(parseRobots(txt)).toEqual(['/private/'])
     expect(parseRobots('User-agent: FractdocNewsBot\nDisallow: /\n')).toEqual([])
+  })
+})
+
+describe('excerptOf', () => {
+  it('태그 제거·공백 정리·240자 절단', () => {
+    const html = `<![CDATA[<p>Hi&nbsp;<b>all</b></p>\n<p>${'x'.repeat(300)}</p>]]>`
+    const e = excerptOf(html)
+    expect(e.startsWith('Hi all x')).toBe(true)
+    expect(e).toHaveLength(240)
+    expect(e).not.toContain('<')
   })
 })

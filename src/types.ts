@@ -61,7 +61,8 @@ export interface RobotsState {
 /** 제목 번역 캐시 (`state/translations.json`, id별) */
 export interface TranslationCache {
   v: 1
-  items: Record<string, { ko: string; ja: string; at: string }>
+  /** pv = 번역 프롬프트 버전. 없으면(구 캐시) 재번역 대상 */
+  items: Record<string, { ko: string; ja: string; at: string; pv?: number }>
 }
 
 // 아카이브(설계서 23.2.6). 항목 = 피드 항목 − views·score·sticky

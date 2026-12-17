@@ -1,6 +1,6 @@
 // 1회 전체 수집: robots 확인 → 소스 19개를 2초 간격으로 순차 요청 → 상태 파일 갱신 → public/feed.json 생성.
 import { archiveFeed } from './archive.ts'
-import { isAllowed, parseForumList, parseForumRss, parseRobots } from './parse.ts'
+import { excerptOfThread, isAllowed, parseForumList, parseForumRss, parseRobots } from './parse.ts'
 import {
   buildFeed,
   FORUM_HOST,
@@ -12,11 +12,14 @@ import {
   ROBOTS_TTL_MS,
   toRelease,
 } from './rules.ts'
-import { emptyCache, type TranslateFetch, translateFeed } from './translate.ts'
+import { emptyCache, pendingItems, type TranslateFetch, translateFeed } from './translate.ts'
 import type { NewsFeed, NewsItem, RobotsState, SourceState, TranslationCache } from './types.ts'
 
 export const UA = 'fractdoc-news/1.0 (+https://github.com/mo-zza/fractdoc-news)'
 export const REQUEST_GAP_MS = 2000
+/** robots Crawl-delay */
+const THREAD_GAP_MS = 5000
+const THREAD_MAX = 10
 const FETCH_TIMEOUT_MS = 8000
 const ROBOTS_RETRY_MS = 3_600_000
 
@@ -74,13 +77,13 @@ export interface RunResult {
   results: SourceResult[]
 }
 
-function parseJob(job: Job, body: string): NewsItem[] {
+function parseJob(job: Job, body: string, excerpts: Map<string, string>): NewsItem[] {
   const forum = job.forum
   switch (job.kind) {
     case 'list':
       return parseForumList(body, forum as NonNullable<typeof forum>)
     default:
-      return parseForumRss(body, forum)
+      return parseForumRss(body, forum, excerpts)
   }
 }
 
@@ -151,8 +154,8 @@ async function collectAll(store: Store, opts: RunOptions): Promise<RunResult> {
   const gapMs = opts.gapMs ?? REQUEST_GAP_MS
 
   let requests = 0
-  const get = async (url: string) => {
-    if (requests++ > 0) await sleep(gapMs)
+  const get = async (url: string, gap = gapMs) => {
+    if (requests++ > 0) await sleep(gap)
     return fetchFn(url, { headers: { 'user-agent': UA }, signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) })
   }
 
@@ -162,6 +165,7 @@ async function collectAll(store: Store, opts: RunOptions): Promise<RunResult> {
 
   const states: Record<string, SourceState | undefined> = {}
   const results: SourceResult[] = []
+  const excerpts = new Map<string, string>() // 번역 맥락 전용. 저장·로그 금지
 
   for (const job of JOBS) {
     const prev = await store.readSource(job.id)
@@ -190,7 +194,7 @@ async function collectAll(store: Store, opts: RunOptions): Promise<RunResult> {
         await fail(`http ${res.status}`)
         continue
       }
-      parsed = parseJob(job, await res.text())
+      parsed = parseJob(job, await res.text(), excerpts)
     } catch (e) {
       await fail(e instanceof Error ? e.message.slice(0, 120) : 'fetch')
       continue
@@ -225,9 +229,38 @@ async function collectAll(store: Store, opts: RunOptions): Promise<RunResult> {
   const built = buildFeed(states, now)
   const cache = (await store.readTranslations()) ?? emptyCache()
   const before = JSON.stringify(cache)
+  const apiKey = opts.apiKey ?? process.env.ANTHROPIC_API_KEY
+  if (apiKey) {
+    // RSS 발췌가 없는 번역 대상(주로 화제)만 스레드 첫 글을 받는다. 상한 초과분은 다음 run
+    const need = pendingItems(built, cache).filter((it) => !excerpts.has(it.id))
+    let fetched = 0
+    let failed = 0
+    for (const it of need) {
+      if (fetched >= THREAD_MAX) break
+      let u: URL
+      try {
+        u = new URL(it.url)
+      } catch {
+        continue
+      }
+      // 포럼 호스트 밖 링크는 받지 않는다
+      if (u.host !== FORUM_HOST || !isAllowed(robots.disallow, u.pathname)) continue
+      fetched++
+      try {
+        const res = await get(it.url, THREAD_GAP_MS)
+        const ex = res.status === 200 ? excerptOfThread(await res.text()) : undefined
+        if (ex) excerpts.set(it.id, ex)
+        else failed++
+      } catch {
+        failed++
+      }
+    }
+    if (fetched > 0) console.log(`threads: fetched ${fetched}, no excerpt ${failed}`)
+  }
   const feed = await translateFeed(built, {
-    apiKey: opts.apiKey ?? process.env.ANTHROPIC_API_KEY,
+    apiKey,
     cache,
+    excerpts,
     fetchFn: opts.translateFetchFn,
     now,
   })
